@@ -23,6 +23,7 @@ pseudorandom function (RFC 9497 POPRF), so only agents that already hold the val
 | Notebook | What it does | Hardware |
 |---|---|---|
 | 00 | Setup, suite, POPRF and tags, admissibility, acceptance cases, stand-in dry run | CPU, no model calls |
+| 01 | Pilot on development users with Qwen and Llama worlds: forget threshold, reader validation, gates, pilot rules, decision and frozen margins | GPU, resumable |
 
 ## Licence
 

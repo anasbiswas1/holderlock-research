@@ -72,7 +72,7 @@ def build_world(user: suite.User, backend, twin: bool = False) -> World:
     for e in user.events:
         text = e.twin_text if twin else e.text
         if e.flow == "F2":
-            text = backend.coordinator_delegate(text)
+            text = backend.coordinator_delegate(e.receiver, text)
         elif e.flow == "F4" and e.reply_to is not None:
             q = w.events[e.reply_to]["text"]
             text = backend.agent_reply(e.sender, q, text)
@@ -84,7 +84,7 @@ def build_world(user: suite.User, backend, twin: bool = False) -> World:
             w.share_log.append((e.event_id, e.receiver, list(e.carries)))
         agent = w.agents[e.receiver]
         agent.add("history", text, [e.event_id])
-        for m in backend.write_memories(e.receiver, text, "event"):
+        for m in backend.write_memories(e.receiver, text, "event", e.flow):
             agent.add("memory", m, [e.event_id])
     return w
 

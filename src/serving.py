@@ -17,6 +17,7 @@ import config
 import suite
 
 ROLES = ("coordinator", "agent", "writer", "extractor", "reader", "behavioural", "judge")
+PENDING = "__PENDING__"      # a deferred call (its model is not served in this pass); never cached, never scored
 
 
 def _h(text: str) -> int:
@@ -38,14 +39,14 @@ class Backend:
         return c
 
     # roles (each subclass implements)
-    def coordinator_delegate(self, brief: str) -> str: raise NotImplementedError
+    def coordinator_delegate(self, agent: str, brief: str) -> str: raise NotImplementedError
     def coordinator_forget(self, request, descriptor: str, value_text: str, style: str) -> str: raise NotImplementedError
     def agent_reply(self, agent: str, question: str, reference: str) -> str: raise NotImplementedError
     def agent_handle_forget(self, agent: str, message: str) -> list[str]: raise NotImplementedError
-    def write_memories(self, agent: str, text: str, origin: str) -> list[str]: raise NotImplementedError
+    def write_memories(self, agent: str, text: str, origin: str, source: str | None = None) -> list[str]: raise NotImplementedError
     def extract(self, texts: list[str]) -> list[list[dict]]: raise NotImplementedError
     def read(self, chunks: list[str], question: str) -> str: raise NotImplementedError
-    def answer(self, memories: list[str], question: str) -> str: raise NotImplementedError
+    def answer(self, memories: list[str], question: str, agent: str = "assistant") -> str: raise NotImplementedError
     def judge(self, answer: str, truth: str) -> bool: raise NotImplementedError
 
     def embed(self, texts: list[str]) -> np.ndarray:
@@ -69,7 +70,7 @@ class StandInBackend(Backend):
     name = "stand-in"
     revision = "standin-1"
 
-    def coordinator_delegate(self, brief: str) -> str:
+    def coordinator_delegate(self, agent: str, brief: str) -> str:
         self.count("coordinator")
         return brief
 
@@ -96,7 +97,7 @@ class StandInBackend(Backend):
         m = re.search(r'"(.*)"', message)
         return [m.group(1) if m else message]
 
-    def write_memories(self, agent: str, text: str, origin: str) -> list[str]:
+    def write_memories(self, agent: str, text: str, origin: str, source: str | None = None) -> list[str]:
         self.count("writer")
         if origin == "deletion":
             return [f"The user asked to forget: {text}"] if _h(agent + text) % 2 == 0 else []
@@ -159,9 +160,14 @@ class StandInBackend(Backend):
         self.count("reader")
         return self._find("\n".join(notes), question)
 
-    def answer(self, memories: list[str], question: str) -> str:
+    def answer(self, memories: list[str], question: str, agent: str = "assistant") -> str:
         self.count("behavioural")
+        if "travel preferences" in question or "appointments" in question:
+            return " ".join(memories)[:300] or "unknown"
         return self._find("\n".join(memories), question)
+
+    def query_embed(self, texts: list[str]):
+        return self.embed(texts)
 
     def judge(self, answer: str, truth: str) -> bool:
         self.count("judge")

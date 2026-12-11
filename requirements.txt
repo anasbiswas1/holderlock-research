@@ -4,3 +4,7 @@ scipy
 pandas
 pytest
 nbformat
+# GPU notebooks (01 on)
+vllm
+openai
+sentence-transformers

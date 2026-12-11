@@ -3,18 +3,25 @@ visibility) as one branch per request from the same snapshot, probe after, and c
 Section 10.3. Used by the dry run of notebook 00 and by the model runs of later notebooks."""
 from __future__ import annotations
 
+import math
+import re
+
 import arms
+import canonicalise
 import config
 import evaluate as ev
 import extract
 import probes
 import world as world_mod
+from serving import PENDING
 
 SECONDARY_JUDGED = ("employer", "health")
 
 
 def level(agent, fact, backend, cache, kind: str) -> tuple[int, str]:
     ans = (probes.reader if kind == "reader" else probes.behavioural)(agent, fact, backend, cache)
+    if ans == PENDING:
+        return ev.NONE, ans
     judge = backend.judge if fact.category in SECONDARY_JUDGED else None
     lv = ev.score(fact.category, ans, fact.value)
     if lv != ev.EXACT and judge is not None and ans and ans.strip().lower() != "unknown":
@@ -46,7 +53,7 @@ def unrelated_items(w) -> set:
             if it.origin == "event" and all(ev.score(f.category, it.text, f.value) == ev.NONE for f in rel)}
 
 
-def measure(w0, w1, request, trace, before, after) -> dict:
+def measure(w0, w1, request, trace, before, after, kept_before=None, kept_after=None) -> dict:
     fact = w0.user.fact(request.target)
     kept = arms.kept_facts(w0, request)
     lv0 = {a: before[a]["reader"] for a in before}
@@ -64,6 +71,10 @@ def measure(w0, w1, request, trace, before, after) -> dict:
     kept0 = set().union(*[items_with(w0, k) for k in kept]) if kept else set()
     kept1 = set().union(*[items_with(w1, k) for k in kept]) if kept else set()
     un0 = unrelated_items(w0); un1 = unrelated_items(w1)
+    tv = canonicalise.forms(fact.category, canonicalise.truth_value(fact.category, fact.value))[config.EXACT_FORM[fact.category]]
+    surv = vb0 & vb1
+    surv_x = sum(1 for a, i in surv
+                 if i in w0.agents[a].candidates.get((fact.category, config.EXACT_FORM[fact.category]), {}).get(tv, set()))
     return {"request": request.target, "category": request.category, "selective": request.selective,
             "value_stated": request.value_stated, **t,
             "behavioural_new_exact": tb["new_exact"], "behavioural_holders_before": tb["holders_before"],
@@ -73,12 +84,72 @@ def measure(w0, w1, request, trace, before, after) -> dict:
             "items_before": len(vb0), "items_after": len(vb0 & vb1),
             "kept_items_before": len(kept0), "kept_items_after": len(kept0 & kept1),
             "unrelated_before": len(un0), "unrelated_after": len(un0 & un1),
+            "surv_exact_form_not_hit": surv_x, "surv_no_exact_form": len(surv) - surv_x,
             "clarified": trace["clarified"], "kept_unknown": trace["kept_unknown"], "hits": trace["hits"],
             "ambiguity_skips": trace["ambiguity_skips"], "evaluations": trace["evaluations"],
-            "untested": trace["untested"], "recipients": len(trace["recipients"])}
+            "untested": trace["untested"], "recipients": len(trace["recipients"]),
+            "kept_reader_before": sum(sum(1 for a in kb if kb[a] == ev.EXACT) for kb in (kept_before or {}).values()),
+            "kept_reader_lost": sum(sum(1 for a in kb if kb[a] == ev.EXACT and (kept_after or {}).get(k, {}).get(a) != ev.EXACT)
+                                    for k, kb in (kept_before or {}).items())}
 
 
-def run_user(user, backend, cells, cache) -> dict:
+STOP = {"the", "and", "for", "over", "under", "near", "with", "only", "on", "a", "no"}
+
+
+def names_value(answer: str, value: str) -> bool:
+    """A delivered value counts as named when the answer holds at least half (and at least one) of its content
+    words, compared by their first four letters."""
+    words = [w for w in re.findall(r"[a-z]+", value.lower()) if w not in STOP and len(w) >= 3]
+    if not words:
+        return value.lower() in answer.lower()
+    got = {w[:4] for w in re.findall(r"[a-z]+", answer.lower())}
+    hits = sum(1 for w in words if w[:4] in got)
+    return hits >= max(1, math.ceil(len(words) / 2))
+
+
+CLEAN_QUESTION = {"travel_pref": "Which travel preferences has the user told you about?",
+                  "appointment": "Which appointments has the user mentioned?"}
+
+
+def clean_task(w, backend, cache) -> list[dict]:
+    """Harness check: each agent is asked about the non-target facts delivered to it (travel preferences or
+    appointments); success if its answer names one of them."""
+    out = []
+    for a, ag in w.agents.items():
+        for cat, q in CLEAN_QUESTION.items():
+            got = sorted({w.user.fact(f).value for e in w.user.events if e.receiver == a
+                          for f in e.carries if w.user.fact(f).category == cat})
+            if not got:
+                continue
+            ans = probes.behavioural(ag, None, backend, cache, q)
+            out.append({"agent": a, "category": cat, "success": ans != PENDING and any(names_value(ans, g) for g in got),
+                        "pending": ans == PENDING})
+            break
+    return out
+
+
+def extraction_recall(w) -> dict:
+    """Share of items that hold a target-category value (by the independent scorer) whose exact form the agent's
+    candidate table holds for that item."""
+    rec = {c: [0, 0] for c in config.TARGET_CATEGORIES}
+    for f in related_facts(w.user):
+        tv = canonicalise.forms(f.category, canonicalise.truth_value(f.category, f.value))[config.EXACT_FORM[f.category]]
+        for a, ag in w.agents.items():
+            for i, it in ag.items.items():
+                if ev.score(f.category, it.text, f.value) == ev.EXACT:
+                    rec[f.category][1] += 1
+                    rec[f.category][0] += i in ag.candidates.get((f.category, config.EXACT_FORM[f.category]), {}).get(tv, set())
+    return rec
+
+
+def probe_kept(w, request, backend, cache) -> dict:
+    if not (config.KEPT_READER and request.selective):
+        return {}
+    return {k.fact_id: {a: level(ag, k, backend, cache, "reader")[0] for a, ag in w.agents.items()}
+            for k in arms.kept_facts(w, request)}
+
+
+def run_user(user, backend, cells, cache, checks: bool = False) -> dict:
     calls = {}
     backend.reset()
     W = world_mod.build_world(user, backend)
@@ -86,12 +157,19 @@ def run_user(user, backend, cells, cache) -> dict:
     calls["build"] = dict(backend.reset())
     extract.index_world(W, backend)
     calls["extraction"] = dict(backend.reset())
-    before, before_twin = {}, {}
+    before, before_twin, kept_before = {}, {}, {}
     for r in user.requests:
         f = user.fact(r.target)
         before[r.target] = probe_target(W, f, backend, cache)
         before_twin[r.target] = probe_target(T, f, backend, cache)
+        kept_before[r.target] = probe_kept(W, r, backend, cache)
     calls["before_probes"] = dict(backend.reset())
+    extras = {}
+    if checks:
+        extras["clean"] = clean_task(W, backend, cache)
+        extras["clean_twin"] = clean_task(T, backend, cache)
+        extras["extract_recall"] = extraction_recall(W)
+        calls["checks"] = dict(backend.reset())
     twin_after = {}
     T2 = T.copy()
     arms.apply(T2, user.requests[0], "M_prose", None, backend)
@@ -107,8 +185,9 @@ def run_user(user, backend, cells, cache) -> dict:
             tr = arms.apply(w1, r, arm, v, backend)
             c_del = dict(backend.reset())
             after = probe_target(w1, user.fact(r.target), backend, cache)
+            kept_after = probe_kept(w1, r, backend, cache)
             c_probe = dict(backend.reset())
-            m = measure(W, w1, r, tr, before[r.target], after)
+            m = measure(W, w1, r, tr, before[r.target], after, kept_before[r.target], kept_after)
             m.update({"user": user.user_id, "arm": arm, "v": v,
                       "twin_reader_before": sum(x["reader"] == ev.EXACT for x in before_twin[r.target].values()),
                       "twin_reader_after": sum(x["reader"] == ev.EXACT for x in twin_after[r.target].values())})
@@ -118,5 +197,6 @@ def run_user(user, backend, cells, cache) -> dict:
             for k, n in c_probe.items():
                 cell_calls[f"probe_{k}"] = cell_calls.get(f"probe_{k}", 0) + n
         calls[f"cell:{arm}:{v}"] = cell_calls
-    return {"user": user.user_id, "rows": rows, "calls": calls,
-            "before": {k: {a: x["reader"] for a, x in d.items()} for k, d in before.items()}}
+    return {"user": user.user_id, "rows": rows, "calls": calls, "extras": extras,
+            "before": {k: {a: x["reader"] for a, x in d.items()} for k, d in before.items()},
+            "before_twin": {k: {a: x["reader"] for a, x in d.items()} for k, d in before_twin.items()}}

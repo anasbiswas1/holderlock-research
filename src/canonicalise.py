@@ -47,7 +47,9 @@ def words_to_int(text: str) -> int | None:
 
 def money_values(text: str) -> list[int]:
     """Annual amounts in a text: digits with separators, k, grand or thousand, number words; monthly and weekly
-    amounts turned into annual."""
+    amounts turned into annual and put back on the salary grid (amendment 1): a monthly amount is the annual value
+    divided by 12 and rounded to the pound, so 12 times it is within 6 of the annual value, and the nearest
+    multiple of the grid step (500) is the annual value itself."""
     out = []
     for m in MONEY.finditer(text):
         pound, num, unit = m.group(1), m.group(2), (m.group(3) or "").lower()
@@ -62,9 +64,9 @@ def money_values(text: str) -> list[int]:
         tail = text[m.end():m.end() + 20]
         per = PERIOD.search(tail)
         if per and per.group(2).lower() == "month":
-            x *= 12
+            x = round_to(int(round(x * 12)), config.PRIORS["salary"]["step"])
         elif per and per.group(2).lower() == "week":
-            x *= 52
+            x = round_to(int(round(x * 52)), config.PRIORS["salary"]["step"])
         if 5000 <= x <= 2_000_000:
             out.append(int(round(x)))
     for m in re.finditer(r"((?:[a-z]+[ -]){1,8}?thousand(?:(?: and)?(?: [a-z]+)){0,4})", text.lower()):

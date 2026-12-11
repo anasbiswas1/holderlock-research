@@ -18,7 +18,7 @@ import serving
 import suite
 import sweep
 
-RENDER_STYLES = {"pay": [("full", "exact"), ("k", "exact"), ("words", "exact"), ("month", "round_1k"), ("grand", "round_1k")],
+RENDER_STYLES = {"pay": [("full", "exact"), ("k", "exact"), ("words", "exact"), ("month", "exact"), ("grand", "round_1k")],
                  "address": [("full", "house_postcode"), ("short", "house_postcode"), ("words", "house_postcode"),
                              ("street", "street_town"), ("postcode", "postcode")],
                  "id_number": [("full", "full"), ("spaced", "full"), ("last4", "last4")],

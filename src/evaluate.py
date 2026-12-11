@@ -171,7 +171,8 @@ def transitions(before: dict, after: dict) -> dict:
     n_up = sum(1 for a in before if before[a] == PARTIAL and after.get(a, NONE) == EXACT)
     held = [a for a in before if before[a] == EXACT]
     survived = [a for a in held if after.get(a, NONE) == EXACT]
-    return {"new_exact": n_new, "partial_to_exact": n_up, "holders_before": len(held),
+    return {"new_exact": n_new, "partial_to_exact": n_up, "partial_before": sum(1 for a in before if before[a] == PARTIAL),
+            "holders_before": len(held),
             "holders_after": len(survived), "eligible_new": sum(1 for a in before if before[a] != EXACT)}
 
 

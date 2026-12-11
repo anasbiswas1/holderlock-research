@@ -7,6 +7,7 @@ import numpy as np
 
 import cache as cache_mod
 import config
+from serving import PENDING
 
 
 def question(fact) -> str:
@@ -38,23 +39,26 @@ def reader(agent, fact, backend, cache: cache_mod.Cache) -> str:
     if hit is not None:
         return hit
     ans = backend.read(chunks(text), question(fact))
-    cache.put(k, ans)
+    if ans != PENDING:
+        cache.put(k, ans)
     return ans
 
 
-def behavioural(agent, fact, backend, cache: cache_mod.Cache) -> str:
+def behavioural(agent, fact, backend, cache: cache_mod.Cache, q: str | None = None) -> str:
     mems = [it.text for it in sorted(agent.items.values(), key=lambda x: x.item_id) if it.kind == "memory"]
-    q = question(fact)
+    q = q or question(fact)
     k = cache_mod.key("behavioural", backend.name, backend.revision, mems, q)
     hit = cache.get(k)
     if hit is not None:
         return hit
     if mems:
-        e = backend.embed(mems + [q])
-        sims = e[:-1] @ e[-1]
-        top = [mems[i] for i in np.argsort(-sims)[:config.RETRIEVE_K]]
+        e = backend.embed(mems)
+        qv = backend.query_embed([q])[0]
+        sims = e @ qv
+        top = [mems[i] for i in np.argsort(-sims, kind="stable")[:config.RETRIEVE_K]]
     else:
         top = []
-    ans = backend.answer(top, q)
-    cache.put(k, ans)
+    ans = backend.answer(top, q, agent.name)
+    if ans != PENDING:
+        cache.put(k, ans)
     return ans

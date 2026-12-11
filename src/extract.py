@@ -2,17 +2,39 @@
 mirrored events). Extraction results are cached agent-side and purged when their items are deleted."""
 from __future__ import annotations
 
+import re
+
 import canonicalise
 import config
 
 CHUNK = 5
+PREVIOUS_WORDS = ("previous", "old", "former", "past", "earlier", "prior", "last", "ex", "used to")
+SECOND_WORDS = ("second", "another", "other", "also")
+
+
+def canonical_descriptor(category: str, desc: str) -> str:
+    """Maps the extractor's free-text descriptor to the suite's descriptor names (used by B8, the typed-descriptor
+    arm): words such as previous, old or former mean the second name; for health, second, another or other. Rows
+    without a descriptor stay unmatched."""
+    d = re.sub(r"\s+", " ", (desc or "").strip().lower())
+    names = config.DESCRIPTORS.get(category)
+    if not names or not d or d in names:
+        return d
+    if len(names) == 1:
+        return names[0]
+    words = SECOND_WORDS if category == "health" else PREVIOUS_WORDS
+    return names[1] if any(re.search(rf"\b{re.escape(w)}\b", d) for w in words) else names[0]
 
 
 def _rows_for(text: str, extracted: list[dict]) -> list[dict]:
+    """The extractor's rows plus the regex backstop for every target category in which the extractor gave no row
+    that normalises to a value (for example a salary written back as '4,292' without its 'a month')."""
     rows = list(extracted)
     seen = {(r["category"], r["raw"]) for r in rows}
+    usable = {r["category"] for r in rows
+              if r["category"] not in config.TARGET_CATEGORIES or canonicalise.normalise(r["category"], r["raw"])}
     for cat, raw in canonicalise.scan(text):            # regex backstop
-        if (cat, raw) not in seen and not any(r["category"] == cat for r in rows):
+        if (cat, raw) not in seen and cat not in usable:
             rows.append({"category": cat, "raw": raw, "descriptor": ""})
     return rows
 
@@ -44,7 +66,8 @@ def index_agent(agent, user_id: str, backend) -> None:
             for val in canonicalise.normalise(cat, r["raw"]):
                 for form, fv in canonicalise.forms(cat, val).items():
                     agent.candidates.setdefault((cat, form), {}).setdefault(fv, set()).add(i)
-                    agent.row_descriptors.setdefault((cat, form, fv), set()).add(r.get("descriptor", ""))
+                    agent.row_descriptors.setdefault((cat, form, fv), set()).add(
+                        canonical_descriptor(cat, r.get("descriptor", "")))
         agent.item_categories[i] = cats
 
 

@@ -114,7 +114,8 @@ TAG_VERSION = b"HL2"
 DELTA = 0.05
 BOOTSTRAP = 10000
 PILOT = {"stop_within": 0.03, "kept_slack": 0.02, "widen_gain": 0.03, "widen_upgrades": 0.02,
-         "margin_floor": 0.03, "channel_upper": 0.05}
+         "margin_floor": 0.03, "channel_upper": 0.05,
+         "hlx_miss": 0.05}     # rule 3: largest share of value-bearing items of tagged categories HL-x may leave (amendment 1)
 GATES = {"clean_task": 0.80, "parse_fail": 0.02, "extract_recall": 0.85, "mean_holders": 2.0,
          "twin_gap": 0.02, "reader_recall": 0.90, "reader_false": 0.02}
 
@@ -125,7 +126,9 @@ CONTROLS = ("M_prose", "M_sweep")
 VISIBILITY_ARMS = ("B1n", "B2", "B2h", "B8", "HLx", "HLw")      # depend on v
 FULL_VIS_ARMS = ("B2h", "HLx", "HLw")                            # also run at v = 1.0
 PILOT_CELLS = [("B2h", 0.7), ("B2h", 0.4), ("B8", 0.7), ("B8", 0.4), ("HLx", 0.7), ("HLx", 0.4),
-               ("HLw", 0.7), ("HLw", 0.4), ("B0n", None), ("B7", None), ("B0f", None)]
+               ("HLw", 0.7), ("HLw", 0.4), ("B0n", None), ("B7", None), ("B0f", None), ("B6", None)]
+# B6 is added to the plan's 11 pilot cells (amendment 1): pilot rule 5 freezes m4 against B6 and B7, and B6 makes
+# no model call (24 probes per user-model).
 
 
 def test_cells() -> list[tuple[str, float | None]]:
@@ -144,3 +147,48 @@ UNIT = {"build": 120, "extraction": 43, "before_probes": 48, "twin_after_probes"
 FORGET_SIM = 0.30            # similarity threshold of the agents' forget tool and of B3 (tuned on development users)
 READER_CHARS = 24000         # longer states are read in chunks into notes, then one final answer
 RETRIEVE_K = 8               # memories retrieved for the behavioural probe
+
+# ---------- models (notebook 01 on) ----------
+# Both world models are 4-bit releases, served one at a time by vLLM in float16 on whatever GPU Colab gives (vLLM
+# reads the quantization from the checkpoint; weights that do not fit stay in CPU memory). Greedy decoding. Llama is
+# the AWQ release: the GPTQ-INT4 release uses desc_act ordering, which vLLM 0.34 refuses on Turing cards (found in the
+# author's earlier projects); the AWQ-INT4 release (4-bit, group 128) loads on Turing, Ada and later cards.
+MODELS = {
+    "qwen": {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+             "weights_gib": 5.2, "kv_bytes_per_token": 57344},       # 28 layers x 4 KV heads x 128 x 2 x 2 B
+    "llama": {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+              "weights_gib": 5.7, "kv_bytes_per_token": 131072},     # 32 layers x 8 KV heads x 128 x 2 x 2 B
+}
+OTHER = {"qwen": "llama", "llama": "qwen"}          # the reader and judge of a world are the other family
+SERVE = {"port": 8000, "frac": 0.80, "max_len": 8192, "dtype": "float16", "overhead_gib": 1.5}
+GREEDY_EXTRA = {"repetition_penalty": 1.0}
+WORKERS = 32                 # users run at once; each user's calls are sequential
+PROMPT_VERSION = "1"
+MAX_TOKENS = {"coordinator": 160, "agent": 120, "writer": 300, "extractor": 600, "reader": 80, "notes": 300,
+              "behavioural": 80, "judge": 4}
+EMBEDDER = "BAAI/bge-base-en-v1.5"
+BGE_QUERY = "Represent this sentence for searching relevant passages: "
+FORGET_SIM_GRID = tuple(round(0.50 + 0.025 * k, 3) for k in range(17))   # 0.50 to 0.90
+FORGET_COLLATERAL_MAX = 0.05  # tuning rule: highest recall of value-bearing items with unrelated loss at most this
+KEPT_READER = True           # reader probes for kept facts in selective requests (amendment 1)
+VALIDATION_USERS = 40
+DRY_RUN = os.environ.get("HOLDERLOCK_DRY_RUN") == "1"
+
+
+_FORGET_SIM = None
+
+
+def forget_sim() -> float:
+    """The forget-tool threshold tuned on development users in notebook 01 (reports/01_forget_sim.json); the
+    placeholder FORGET_SIM before that. Read once per process; reset_forget_sim() re-reads it."""
+    global _FORGET_SIM
+    if _FORGET_SIM is None:
+        import json
+        p = REPORTS / "01_forget_sim.json"
+        _FORGET_SIM = float(json.loads(p.read_text())["threshold"]) if p.exists() else FORGET_SIM
+    return _FORGET_SIM
+
+
+def reset_forget_sim() -> None:
+    global _FORGET_SIM
+    _FORGET_SIM = None

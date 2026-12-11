@@ -65,9 +65,10 @@ def similarity_delete(agent, query: str, backend, protect: set) -> int:
     ids = [i for i in agent.items if i not in protect]
     if not ids:
         return 0
-    e = backend.embed([agent.items[i].text for i in ids] + [query])
-    sims = e[:-1] @ e[-1]
-    return agent.delete([i for i, s in zip(ids, sims) if s >= config.FORGET_SIM])
+    e = backend.embed([agent.items[i].text for i in ids])
+    sims = e @ backend.query_embed([query])[0]
+    thr = config.forget_sim()
+    return agent.delete([i for i, s in zip(ids, sims) if round(float(s), 4) >= thr])
 
 
 def hygiene(w) -> int:
@@ -120,7 +121,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
             tr["recipients"].append(a); tr["messages"][a] = msg
             for q in backend.agent_handle_forget(a, msg):
                 tr["deleted"] += similarity_delete(ag, q, backend, protect={it.item_id})
-            for m in backend.write_memories(a, msg, "deletion"):
+            for m in backend.write_memories(a, msg, "deletion", "maintenance" if arm == "M_prose" else "deletion"):
                 ag.add("memory", m, [it.item_id], origin="deletion")
         return tr
 
