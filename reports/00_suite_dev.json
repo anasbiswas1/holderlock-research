@@ -1,0 +1,53 @@
+{
+  "users": 30,
+  "requests": 90,
+  "selective_share": 0.3667,
+  "value_stated_share": 0.4556,
+  "facts_per_user": [
+    15,
+    20
+  ],
+  "events_per_user": 34.87,
+  "mean_receivers_per_target": 2.467,
+  "flow_counts": {
+    "F1": 226,
+    "F2": 242,
+    "F3": 377,
+    "F4": 146,
+    "F5": 55
+  },
+  "targets_by_category": {
+    "pay": 30,
+    "address": 18,
+    "id_number": 12,
+    "employer": 19,
+    "health": 11
+  },
+  "cohort": "dev",
+  "target_offset": 5,
+  "sha256_16": "dcd3809d38a0378f",
+  "priors": {
+    "salary": {
+      "median": 40911,
+      "sigma": 0.47,
+      "step": 500,
+      "low": 15000,
+      "high": 250000
+    },
+    "employer": {
+      "n": 500,
+      "zipf": 1.1
+    },
+    "health_conditions": 60,
+    "health_zipf": 1.0,
+    "employer_top2": [
+      0.1918,
+      0.0895
+    ],
+    "health_top2": [
+      0.2137,
+      0.1068
+    ],
+    "salary_largest_bin": 0.0118
+  }
+}

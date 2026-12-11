@@ -1,0 +1,53 @@
+{
+  "dry_run": true,
+  "backend": "stand-in",
+  "users": 30,
+  "cells": 23,
+  "rows": 2070,
+  "seconds": 215.2,
+  "calls_per_user_model": {
+    "build": {
+      "writer": 69.73,
+      "coordinator": 16.13,
+      "agent": 4.87
+    },
+    "extraction": {
+      "extractor": 23.37
+    },
+    "before_probes": {
+      "reader": 23.3,
+      "behavioural": 23.3,
+      "judge": 2.9
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 9.0,
+      "judge": 1.9
+    },
+    "cells": {
+      "deletion_coordinator": 18.0,
+      "deletion_agent": 59.53,
+      "deletion_writer": 59.53,
+      "probe_reader": 86.53,
+      "probe_behavioural": 59.27,
+      "probe_judge": 24.07
+    },
+    "total_per_user_model": 502.4,
+    "written_unit": {
+      "build": 120,
+      "extraction": 43,
+      "before_probes": 48,
+      "twin_after_probes": 24,
+      "probes_per_cell": 24,
+      "prose_broadcast": 27,
+      "b1n": 15,
+      "judge_frac": 0.2
+    },
+    "n_cells": 23
+  }
+}

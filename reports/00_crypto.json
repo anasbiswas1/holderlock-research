@@ -1,0 +1,11 @@
+{
+  "rfc9497_vectors_and_tag_tests": "passed",
+  "pytest_tail": [
+    "9 passed in 0.75s"
+  ],
+  "wrong_candidates_tested": 100000,
+  "wrong_candidate_matches": 0,
+  "cover_vs_real_byte_chi2_p": 0.7292,
+  "note": "implementation checks only; security rests on RFC 9497 and the argument of plan v2, Section 7.1",
+  "seconds": 21.2
+}

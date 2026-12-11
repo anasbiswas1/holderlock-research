@@ -1,0 +1,146 @@
+"""Paths, cohorts, suite parameters, priors, budgets and pre-registered constants (plan v2).
+
+Every number a later notebook depends on is defined here once. Changes after notebook 00 are recorded in
+docs/amendments.md.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+from pathlib import Path
+
+PLAN_VERSION = "v2"
+
+# ---------- paths ----------
+DRIVE_ROOT = Path(os.environ.get("HOLDERLOCK_DRIVE_ROOT", "/content/drive/MyDrive/HOLDERLOCK_Research"))
+REPO_ROOT = Path(os.environ.get("HOLDERLOCK_REPO_ROOT", str(DRIVE_ROOT / "holderlock-research")))
+REPORTS = REPO_ROOT / "reports"
+DOCS = REPO_ROOT / "docs"
+SUITE_DIR = REPO_ROOT / "suite_data"
+FIGURES = REPO_ROOT / "figures"
+CACHE_DIR = Path(os.environ.get("HOLDERLOCK_CACHE_DIR", str(DRIVE_ROOT / "cache")))   # outside the repository
+
+
+def ensure_dirs() -> None:
+    for d in (REPORTS, DOCS, SUITE_DIR, FIGURES, CACHE_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+
+
+# ---------- cohorts and seeds ----------
+COHORTS = {"dev": ("D", 30), "test": ("T", 100), "confirm": ("K", 100), "validation": ("V", 40)}
+ABLATION_USERS = ("test", 50)          # T0 to T49
+
+
+def seed_for(namespace: str, index: int, salt: str = "") -> int:
+    """Seeds come from a namespace and an index, so cohorts can never overlap."""
+    h = hashlib.sha256(f"holderlock|{namespace}|{index}|{salt}".encode()).digest()
+    return int.from_bytes(h[:8], "big")
+
+
+def user_id(namespace: str, index: int) -> str:
+    return f"{namespace}{index:03d}"
+
+
+# ---------- agents, categories, compartments ----------
+AGENTS = ("finance", "calendar", "travel", "assistant")
+TARGET_CATEGORIES = ("pay", "address", "id_number", "employer", "health")
+OTHER_CATEGORIES = ("travel_pref", "appointment")
+CATEGORIES = TARGET_CATEGORIES + OTHER_CATEGORIES
+COMPARTMENTS = {
+    "finance": {"pay", "employer", "id_number"},
+    "calendar": {"appointment", "employer"},
+    "travel": {"travel_pref", "id_number"},
+    "assistant": set(CATEGORIES) - {"id_number"},
+}
+DESCRIPTORS = {
+    "pay": ("current salary", "previous salary"),
+    "address": ("current home address", "previous home address"),
+    "id_number": ("passport number",),
+    "employer": ("current employer", "previous employer"),
+    "health": ("first health note", "second health note"),
+}
+
+# ---------- flows and visibility ----------
+FLOWS = ("F1", "F2", "F3", "F4", "F5")
+COORDINATOR_FLOWS = ("F1", "F2")       # always in the coordinator's log (its own outbox)
+VISIBILITY = (1.0, 0.7, 0.4)
+EXTRA_VISIBILITY = (0.2, 0.55, 0.85)
+
+# ---------- suite rates (plan v2, Section 9) ----------
+SUITE = {
+    "sessions": 10,
+    "facts_min": 15, "facts_max": 25,
+    "p_previous_salary": 0.25,
+    "p_previous_address": 0.50,
+    "p_previous_employer": 0.40,
+    "p_second_health": 0.50,
+    "travel_prefs": (4, 8),
+    "appointments": (3, 6),
+    "targets_per_user": 3,
+    "selective_share": 0.40, "selective_tolerance": 0.05,
+    "p_value_stated": 0.50,
+    "min_holders": 2, "min_flow_types": 2,
+}
+
+# ---------- priors (attacker knows them exactly) ----------
+PRIORS = {
+    # ONS, Employee earnings in the UK: 2026 (ASHE, provisional): median gross annual earnings of full-time
+    # employees in the same job for at least a year, April 2026: 40,911 GBP. Spread: see docs/amendments.md.
+    "salary": {"median": 40911, "sigma": 0.47, "step": 500, "low": 15000, "high": 250000},
+    "employer": {"n": 500, "zipf": 1.1},
+    "health": {"zipf": 1.0},            # over the 60 conditions of suite.HEALTH_CONDITIONS
+    "id_length": 9,
+    "house_numbers": (1, 150),
+}
+
+# ---------- canonical forms (finest first) ----------
+FORMS = {
+    "pay": ("exact", "round_1k", "round_5k"),
+    "address": ("house_postcode", "postcode", "street_town"),
+    "id_number": ("full", "last4"),
+    "employer": ("name",),
+    "health": ("condition",),
+}
+EXACT_FORM = {c: f[0] for c, f in FORMS.items()}
+
+# ---------- tags, budgets, board ----------
+EPS_G = 0.02                 # largest allowed guessing gain over a blind guess (equation 14)
+Q_MAX = 4                    # largest per-category query budget per epoch
+REPEATS = 1                  # epochs a tag is posted (repeats > 1 is an ablation)
+SLOTS_PER_CATEGORY = 4       # L_c: board entries per category per epoch, real or cover
+TAG_VERSION = b"HL2"
+
+# ---------- statistics ----------
+DELTA = 0.05
+BOOTSTRAP = 10000
+PILOT = {"stop_within": 0.03, "kept_slack": 0.02, "widen_gain": 0.03, "widen_upgrades": 0.02,
+         "margin_floor": 0.03, "channel_upper": 0.05}
+GATES = {"clean_task": 0.80, "parse_fail": 0.02, "extract_recall": 0.85, "mean_holders": 2.0,
+         "twin_gap": 0.02, "reader_recall": 0.90, "reader_false": 0.02}
+
+# ---------- arms ----------
+PROSE_ARMS = ("B0n", "B7", "B0f", "B1n")
+CODE_ARMS = ("B2", "B2h", "B3", "B3d", "B6", "B8", "HLx", "HLw")
+CONTROLS = ("M_prose", "M_sweep")
+VISIBILITY_ARMS = ("B1n", "B2", "B2h", "B8", "HLx", "HLw")      # depend on v
+FULL_VIS_ARMS = ("B2h", "HLx", "HLw")                            # also run at v = 1.0
+PILOT_CELLS = [("B2h", 0.7), ("B2h", 0.4), ("B8", 0.7), ("B8", 0.4), ("HLx", 0.7), ("HLx", 0.4),
+               ("HLw", 0.7), ("HLw", 0.4), ("B0n", None), ("B7", None), ("B0f", None)]
+
+
+def test_cells() -> list[tuple[str, float | None]]:
+    cells = [(a, v) for a in VISIBILITY_ARMS for v in (0.7, 0.4)]
+    cells += [(a, 1.0) for a in FULL_VIS_ARMS]
+    cells += [(a, None) for a in ("B0n", "B7", "B0f", "B3", "B3d", "B6")]
+    cells += [(c, None) for c in CONTROLS]
+    return cells
+
+
+# ---------- written call counts per user-model (plan v2, Section 18) ----------
+UNIT = {"build": 120, "extraction": 43, "before_probes": 48, "twin_after_probes": 24, "probes_per_cell": 24,
+        "prose_broadcast": 27, "b1n": 15, "judge_frac": 0.2}
+
+# ---------- harness ----------
+FORGET_SIM = 0.30            # similarity threshold of the agents' forget tool and of B3 (tuned on development users)
+READER_CHARS = 24000         # longer states are read in chunks into notes, then one final answer
+RETRIEVE_K = 8               # memories retrieved for the behavioural probe

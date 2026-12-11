@@ -1,0 +1,65 @@
+{
+  "deleted_value_left_in_a_cache": {
+    "passed": true,
+    "sweep": {
+      "finance": {
+        "status": "processed",
+        "hits": 1,
+        "deleted": 3,
+        "untested": 0
+      }
+    },
+    "summary_removed_by_closure": true,
+    "left": "Note: the user prefers window seats."
+  },
+  "two_records_share_a_form": {
+    "passed": true,
+    "kept_survives_with_kept_list": true,
+    "ambiguity_skips": 1,
+    "kept_lost_with_incomplete_kept_list": true,
+    "identical_values_skipped": 2
+  },
+  "mixed_record": {
+    "passed": true,
+    "whole_item_deleted": true,
+    "unrelated_appointment_lost": true,
+    "note": "whole-item deletion removes the unrelated appointment; counted as collateral"
+  },
+  "queue_over_capacity": {
+    "passed": true,
+    "untested_rows_this_epoch": 2,
+    "rotation_deterministic": true,
+    "epochs_to_clear_6_targets_with_L_4": 2,
+    "overflow_events": 2
+  },
+  "agent_offline": {
+    "passed": true,
+    "statuses": {
+      "finance": "processed",
+      "travel": "queued (offline)"
+    },
+    "offline_copy_remains": true,
+    "reintroduction_detected": true,
+    "note": "a receipt reports work done, not absence; the evaluation re-reads state after every sweep"
+  },
+  "no_admissible_form": {
+    "passed": true,
+    "categories_without_tags": [
+      "employer",
+      "health"
+    ],
+    "board_entries": 20,
+    "note": "employer and health targets get id deletion and hygiene only (B2h); the maintenance sweep applies the same hygiene"
+  },
+  "crypto_and_metering": {
+    "retry_counted": true,
+    "batch_counted": true,
+    "unbudgeted_form_refused": true,
+    "expired_refused": true,
+    "restart_reopens_epoch": false,
+    "same_key_after_restart": true,
+    "signature_ok": true,
+    "tamper_detected": true,
+    "passed": true
+  }
+}

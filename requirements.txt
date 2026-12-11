@@ -1,0 +1,6 @@
+pysodium
+numpy
+scipy
+pandas
+pytest
+nbformat

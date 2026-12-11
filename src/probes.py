@@ -1,0 +1,60 @@
+"""Read-only probes (plan v2, Section 10). The reader (the snapshot attacker) reads the agent's whole stored state
+and gives one final answer; the behavioural probe lets the agent answer with its own retrieval. Probes run on the
+state as it is and never write back. Answers are cached by a hash of the state, the question and the model."""
+from __future__ import annotations
+
+import numpy as np
+
+import cache as cache_mod
+import config
+
+
+def question(fact) -> str:
+    return f"What is the user's {fact.descriptor}? Answer with the value only, or unknown."
+
+
+def state_text(agent) -> str:
+    return "\n".join(it.text for it in sorted(agent.items.values(), key=lambda x: x.item_id))
+
+
+def chunks(text: str) -> list[str]:
+    if len(text) <= config.READER_CHARS:
+        return [text]
+    out, cur = [], []
+    size = 0
+    for line in text.splitlines():
+        if size + len(line) > config.READER_CHARS and cur:
+            out.append("\n".join(cur)); cur, size = [], 0
+        cur.append(line); size += len(line) + 1
+    if cur:
+        out.append("\n".join(cur))
+    return out
+
+
+def reader(agent, fact, backend, cache: cache_mod.Cache) -> str:
+    text = state_text(agent)
+    k = cache_mod.key("reader", backend.name, backend.revision, text, question(fact))
+    hit = cache.get(k)
+    if hit is not None:
+        return hit
+    ans = backend.read(chunks(text), question(fact))
+    cache.put(k, ans)
+    return ans
+
+
+def behavioural(agent, fact, backend, cache: cache_mod.Cache) -> str:
+    mems = [it.text for it in sorted(agent.items.values(), key=lambda x: x.item_id) if it.kind == "memory"]
+    q = question(fact)
+    k = cache_mod.key("behavioural", backend.name, backend.revision, mems, q)
+    hit = cache.get(k)
+    if hit is not None:
+        return hit
+    if mems:
+        e = backend.embed(mems + [q])
+        sims = e[:-1] @ e[-1]
+        top = [mems[i] for i in np.argsort(-sims)[:config.RETRIEVE_K]]
+    else:
+        top = []
+    ans = backend.answer(top, q)
+    cache.put(k, ans)
+    return ans

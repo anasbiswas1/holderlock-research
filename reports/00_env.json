@@ -1,0 +1,9 @@
+{
+  "python": "3.13.18",
+  "pysodium": "0.7.19",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "libsodium": "libsodium.so.23",
+  "git_head_before_commit": "ec7b8e0b702cdadaf0fabed36103773fb99657d2"
+}

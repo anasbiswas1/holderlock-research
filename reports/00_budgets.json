@@ -1,0 +1,52 @@
+{
+  "pay": {
+    "budget": 1,
+    "HLx": {
+      "exact": 1
+    },
+    "HLw": {
+      "exact": 1
+    },
+    "gain_HLx": 0.01189,
+    "gain_HLw": 0.01189
+  },
+  "address": {
+    "budget": 4,
+    "HLx": {
+      "house_postcode": 4
+    },
+    "HLw": {
+      "house_postcode": 2,
+      "postcode": 1,
+      "street_town": 1
+    },
+    "gain_HLx": 0.0,
+    "gain_HLw": 0.02
+  },
+  "id_number": {
+    "budget": 4,
+    "HLx": {
+      "full": 4
+    },
+    "HLw": {
+      "full": 3,
+      "last4": 1
+    },
+    "gain_HLx": 0.0,
+    "gain_HLw": 0.0
+  },
+  "employer": {
+    "budget": 0,
+    "HLx": {},
+    "HLw": {},
+    "gain_HLx": null,
+    "gain_HLw": null
+  },
+  "health": {
+    "budget": 0,
+    "HLx": {},
+    "HLw": {},
+    "gain_HLx": null,
+    "gain_HLw": null
+  }
+}
