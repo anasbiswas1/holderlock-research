@@ -13,6 +13,19 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 21:33",
+      "seconds": 580.1,
+      "info": {
+        "llama": {
+          "live": {
+            "behavioural": 6201
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
