@@ -1,0 +1,132 @@
+{
+  "dry_run": false,
+  "thresholds": {
+    "clean_task": 0.8,
+    "parse_fail": 0.02,
+    "extract_recall": 0.85,
+    "mean_holders": 2.0,
+    "twin_gap": 0.02,
+    "reader_recall": 0.9,
+    "reader_false": 0.02
+  },
+  "per_model": {
+    "qwen": {
+      "clean_task": 0.9101,
+      "clean_probes": 89,
+      "clean_task_twin": 0.9213,
+      "parse_fail": 0.002,
+      "parse_fail_by_role": {
+        "agent_forget": [
+          0,
+          1200
+        ],
+        "extractor": [
+          10,
+          625
+        ],
+        "writer": [
+          0,
+          3292
+        ]
+      },
+      "extract_recall": {
+        "address": 1.0,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.9764
+      },
+      "extract_items": {
+        "address": 163,
+        "employer": 192,
+        "health": 210,
+        "id_number": 162,
+        "pay": 127
+      },
+      "mean_holders": 2.0,
+      "mean_delivered": 2.4667,
+      "overflow": 0,
+      "pass": {
+        "clean_task": true,
+        "parse_fail": true,
+        "extract_recall": true,
+        "mean_holders": true
+      }
+    },
+    "llama": {
+      "clean_task": 0.9438,
+      "clean_probes": 89,
+      "clean_task_twin": 0.9663,
+      "parse_fail": 0.0058,
+      "parse_fail_by_role": {
+        "agent_forget": [
+          31,
+          1200
+        ],
+        "extractor": [
+          0,
+          895
+        ],
+        "writer": [
+          0,
+          3292
+        ]
+      },
+      "extract_recall": {
+        "address": 1.0,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.9826
+      },
+      "extract_items": {
+        "address": 173,
+        "employer": 207,
+        "health": 267,
+        "id_number": 154,
+        "pay": 172
+      },
+      "mean_holders": 2.0111,
+      "mean_delivered": 2.4667,
+      "overflow": 0,
+      "pass": {
+        "clean_task": true,
+        "parse_fail": true,
+        "extract_recall": true,
+        "mean_holders": true
+      }
+    }
+  },
+  "twin_gap": {
+    "exposed": 0.927,
+    "twin": 0.9438,
+    "gap": 0.0169,
+    "probes": 178,
+    "pooled_over": "both models",
+    "pass": true
+  },
+  "reader_validation": {
+    "qwen": {
+      "recall": 0.9292,
+      "false_recovery": 0.0,
+      "pass": true
+    },
+    "llama": {
+      "recall": 0.9604,
+      "false_recovery": 0.0,
+      "pass": true
+    }
+  },
+  "overflow": {
+    "count": 0,
+    "pass": true
+  },
+  "all_pass": true,
+  "failed": [],
+  "reads": {
+    "states": 6799,
+    "chunked": 0,
+    "max_chars": 5493,
+    "max_prompt_tokens": 320
+  }
+}

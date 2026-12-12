@@ -1,0 +1,110 @@
+{
+  "dry_run": false,
+  "stored": {
+    "qwen": 17563,
+    "llama": 17948
+  },
+  "stored_total": 35511,
+  "embeddings_stored": 3670,
+  "written_plan_v2": 40800,
+  "chat_stats": {
+    "max_prompt_tokens": {
+      "behavioural": 320
+    },
+    "truncated": {
+      "behavioural": 0
+    },
+    "overflow": {
+      "behavioural": 0
+    },
+    "live": {
+      "behavioural": 611
+    }
+  },
+  "per_user_model_counted": {
+    "build": {
+      "writer": 69.7,
+      "agent": 4.9,
+      "coordinator": 16.1
+    },
+    "extraction": {
+      "extractor": 25.3
+    },
+    "before_probes": {
+      "reader": 26.9,
+      "behavioural": 23.3,
+      "judge": 7.1
+    },
+    "checks": {
+      "behavioural": 11.5
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 12.0,
+      "judge": 4.9
+    },
+    "cells": {
+      "probe_reader": 74.4,
+      "probe_behavioural": 56.8,
+      "probe_judge": 77.8,
+      "deletion_coordinator": 9.0,
+      "deletion_agent": 36.0,
+      "deletion_writer": 36.0
+    }
+  },
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 09:39",
+      "seconds": 411.7,
+      "info": {
+        "forget_sim": 0.475,
+        "qwen_build_for_tuning": {
+          "live": {}
+        },
+        "qwen_worlds": {
+          "live": {
+            "behavioural": 299
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    },
+    "phase2": {
+      "done": "2026-12-12 09:46",
+      "seconds": 339.8,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "behavioural": 312
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {},
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    },
+    "phase3": {
+      "done": "2026-12-12 09:49",
+      "seconds": 202.0,
+      "info": {
+        "llama_worlds_read": {
+          "live": {},
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    }
+  }
+}

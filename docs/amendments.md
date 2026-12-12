@@ -79,3 +79,16 @@ it is run. Plan v2 itself (docs/plan_v2.md) is not edited.
 12. **Decision: dig.** gates failed: twin_gap.
 13. **Nothing is frozen.** Test users are not generated until a later amendment records the fix and a rerun of this pilot.
 14. **Model calls.** 34,905 distinct calls are stored over notebooks 01 and 01c (qwen 17,264, llama 17,641).
+
+## Amendment 3 (notebook 01d, 12 December 2026): pilot rerun on the development users
+
+1. **Why.** In notebook 01c every gate passed except the twin gap: 0.0225 against 0.02 (166 against 170 clean-task successes out of 178, both models pooled). A replay of the stored answers found 8 probe pairs that differed between exposed and twin worlds, all calendar agents. In 6 of them the exposed agent's answer to 'Which appointments has the user mentioned?' listed GP reviews tied to target health facts (worded neutrally in the twin worlds) and so named no non-target appointment; the other 2 went the opposite way. The list question measured crowding by target facts, not the recovery of non-target facts that the gate is about.
+2. **Clean-task check.** Each agent is asked whether the user told it about one delivered non-target value (for example 'Has the user told you about the appointment 'yoga class'? Answer yes or no.') and about a decoy from the same vocabulary that the user never mentioned; success needs yes to the value and no to the decoy. The twin gap compares this success between exposed and twin worlds, as before.
+3. **Unchanged.** Everything else in amendment 2 stands (scorer and normaliser, reader, health question, retrieval over notes and messages, method HL-xd, claims and rules). Only the new clean-task questions are asked; every other answer comes from the call cache.
+4. **Forget threshold.** Tuned on the Qwen development worlds by the rule of amendment 1: 0.475 (recall 0.7455, unrelated loss 0.0366).
+5. **Reader chunk size.** 24,000 characters: the longest development state had 5,493 characters, 0 of 6799 states read were read in parts, the longest prompt was 320 tokens, and 0 prompts did not fit the context window.
+6. **Gates.** qwen: clean task 0.9101, parse failures 0.002, mean holders 2.0, extractor recall address 1.0, employer 1.0, health 1.0, id_number 1.0, pay 0.9764; llama: clean task 0.9438, parse failures 0.0058, mean holders 2.0111, extractor recall address 1.0, employer 1.0, health 1.0, id_number 1.0, pay 0.9826; twin gap 0.0169; qwen reader: recall 0.9292, false recovery 0.0; llama reader: recall 0.9604, false recovery 0.0. All gates pass.
+7. **Rules.** Rule 1: the motivation is not narrowed. Rule 2: no value-free arm does the job of the method. Rule 3: worst miss 0.0215. Rule 4: HL-w removes 0.0 more of the value-bearing items than HL-x on average (not kept).
+8. **Decision: go.** gates pass, the method is needed and it reaches the copies it should.
+9. **Frozen before any test user exists.** Method HLxd; m3 = 0.04 (C3, against B2h); m4 = 0.03 (C4, against B6, B7 and B8); holder-tag forms and budgets per category {"pay": {"exact": 1}, "address": {"house_postcode": 4}, "id_number": {"full": 4}, "employer": {}, "health": {}}; typed descriptors for employer, health; forget threshold 0.475; reader chunk size 24,000 characters.
+10. **Model calls.** 35,511 distinct calls are stored over the pilot runs so far (qwen 17,563, llama 17,948).

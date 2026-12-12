@@ -1,0 +1,358 @@
+{
+  "dry_run": false,
+  "rule1_channel": {
+    "arms": {
+      "B0n": {
+        "user_models": 60,
+        "with_new_exact": 30,
+        "with_value_writes": 35,
+        "upper80_new": 0.5622,
+        "upper80_writes": 0.6435,
+        "per_model": {
+          "qwen": {
+            "with_new_exact": 22,
+            "with_value_writes": 18,
+            "users": 30
+          },
+          "llama": {
+            "with_new_exact": 8,
+            "with_value_writes": 17,
+            "users": 30
+          }
+        }
+      },
+      "B7": {
+        "user_models": 60,
+        "with_new_exact": 9,
+        "with_value_writes": 16,
+        "upper80_new": 0.2025,
+        "upper80_writes": 0.3262,
+        "per_model": {
+          "qwen": {
+            "with_new_exact": 6,
+            "with_value_writes": 7,
+            "users": 30
+          },
+          "llama": {
+            "with_new_exact": 3,
+            "with_value_writes": 9,
+            "users": 30
+          }
+        }
+      },
+      "B0f": {
+        "user_models": 60,
+        "with_new_exact": 52,
+        "with_value_writes": 60,
+        "upper80_new": 0.9059,
+        "upper80_writes": 1.0,
+        "per_model": {
+          "qwen": {
+            "with_new_exact": 30,
+            "with_value_writes": 30,
+            "users": 30
+          },
+          "llama": {
+            "with_new_exact": 22,
+            "with_value_writes": 30,
+            "users": 30
+          }
+        }
+      }
+    },
+    "no_channel_in_B0n_B7": false,
+    "B0f_shows_exposure": true,
+    "narrow_motivation": false
+  },
+  "rule2_method_needed": {
+    "settings": {
+      "B2h": {
+        "qwen@0.7": {
+          "r_arm": 0.10900793650793648,
+          "r_method": 0.006666666666666667,
+          "k_arm": 0.3284722222222222,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "qwen@0.4": {
+          "r_arm": 0.25392857142857145,
+          "r_method": 0.01888888888888889,
+          "k_arm": 0.3284722222222222,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "llama@0.7": {
+          "r_arm": 0.08444444444444442,
+          "r_method": 0.0,
+          "k_arm": 0.3152173913043478,
+          "k_method": 0.427536231884058,
+          "meets": false
+        },
+        "llama@0.4": {
+          "r_arm": 0.22678571428571426,
+          "r_method": 0.015000000000000001,
+          "k_arm": 0.3152173913043478,
+          "k_method": 0.427536231884058,
+          "meets": false
+        }
+      },
+      "B8": {
+        "qwen@0.7": {
+          "r_arm": 0.004166666666666667,
+          "r_method": 0.006666666666666667,
+          "k_arm": 0.4444444444444444,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "qwen@0.4": {
+          "r_arm": 0.004166666666666667,
+          "r_method": 0.01888888888888889,
+          "k_arm": 0.4444444444444444,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "llama@0.7": {
+          "r_arm": 0.0,
+          "r_method": 0.0,
+          "k_arm": 0.5289855072463768,
+          "k_method": 0.427536231884058,
+          "meets": false
+        },
+        "llama@0.4": {
+          "r_arm": 0.0,
+          "r_method": 0.015000000000000001,
+          "k_arm": 0.5289855072463768,
+          "k_method": 0.427536231884058,
+          "meets": false
+        }
+      },
+      "B7": {
+        "qwen@0.7": {
+          "r_arm": 0.16734126984126985,
+          "r_method": 0.006666666666666667,
+          "k_arm": 0.7069444444444444,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "qwen@0.4": {
+          "r_arm": 0.16734126984126985,
+          "r_method": 0.01888888888888889,
+          "k_arm": 0.7069444444444444,
+          "k_method": 0.3923611111111111,
+          "meets": false
+        },
+        "llama@0.7": {
+          "r_arm": 0.12011904761904761,
+          "r_method": 0.0,
+          "k_arm": 0.7681159420289854,
+          "k_method": 0.427536231884058,
+          "meets": false
+        },
+        "llama@0.4": {
+          "r_arm": 0.12011904761904761,
+          "r_method": 0.015000000000000001,
+          "k_arm": 0.7681159420289854,
+          "k_method": 0.427536231884058,
+          "meets": false
+        }
+      }
+    },
+    "simpler_arms_doing_the_job": [],
+    "stop": false
+  },
+  "rule3_hlx_shortfall": {
+    "settings": {
+      "qwen@0.7": {
+        "value_items": 233,
+        "surviving": 1,
+        "miss": 0.0043,
+        "no_exact_form": 1,
+        "exact_form_not_hit": 0,
+        "untested": 18,
+        "ambiguity_skips": 0,
+        "by_category": {
+          "address": [
+            0,
+            69
+          ],
+          "id_number": [
+            0,
+            64
+          ],
+          "pay": [
+            1,
+            100
+          ]
+        }
+      },
+      "qwen@0.4": {
+        "value_items": 233,
+        "surviving": 5,
+        "miss": 0.0215,
+        "no_exact_form": 3,
+        "exact_form_not_hit": 2,
+        "untested": 18,
+        "ambiguity_skips": 0,
+        "by_category": {
+          "address": [
+            0,
+            69
+          ],
+          "id_number": [
+            0,
+            64
+          ],
+          "pay": [
+            5,
+            100
+          ]
+        }
+      },
+      "llama@0.7": {
+        "value_items": 276,
+        "surviving": 1,
+        "miss": 0.0036,
+        "no_exact_form": 1,
+        "exact_form_not_hit": 0,
+        "untested": 56,
+        "ambiguity_skips": 0,
+        "by_category": {
+          "address": [
+            0,
+            72
+          ],
+          "id_number": [
+            0,
+            61
+          ],
+          "pay": [
+            1,
+            143
+          ]
+        }
+      },
+      "llama@0.4": {
+        "value_items": 276,
+        "surviving": 5,
+        "miss": 0.0181,
+        "no_exact_form": 3,
+        "exact_form_not_hit": 2,
+        "untested": 56,
+        "ambiguity_skips": 0,
+        "by_category": {
+          "address": [
+            0,
+            72
+          ],
+          "id_number": [
+            0,
+            61
+          ],
+          "pay": [
+            5,
+            143
+          ]
+        }
+      }
+    },
+    "categories": [
+      "pay",
+      "address",
+      "id_number"
+    ],
+    "worst_miss": 0.0215,
+    "limit": 0.05,
+    "dig": false
+  },
+  "rule4_widening": {
+    "settings": {
+      "qwen@0.7": {
+        "removed_HLx": 0.9558,
+        "removed_HLw": 0.9558,
+        "extra": 0.0,
+        "HLw_partial_to_exact": 0.0
+      },
+      "qwen@0.4": {
+        "removed_HLx": 0.8779,
+        "removed_HLw": 0.8779,
+        "extra": 0.0,
+        "HLw_partial_to_exact": 0.0
+      },
+      "llama@0.7": {
+        "removed_HLx": 0.9661,
+        "removed_HLw": 0.9661,
+        "extra": 0.0,
+        "HLw_partial_to_exact": 0.0
+      },
+      "llama@0.4": {
+        "removed_HLx": 0.8984,
+        "removed_HLw": 0.8984,
+        "extra": 0.0,
+        "HLw_partial_to_exact": 0.0
+      }
+    },
+    "mean_extra_removed": 0.0,
+    "max_partial_to_exact": 0.0,
+    "keep_HLw": false,
+    "method": "HLxd"
+  },
+  "rule5_margins": {
+    "residual_gaps": {
+      "B2h-HLxd@qwen@0.7": 0.1023,
+      "B2h-HLxd@qwen@0.4": 0.235,
+      "B2h-HLxd@llama@0.7": 0.0844,
+      "B2h-HLxd@llama@0.4": 0.2118
+    },
+    "kept_gaps": {
+      "B6-HLxd@qwen@0.7": 0.6076,
+      "B6-HLxd@llama@0.7": 0.5725,
+      "B7-HLxd@qwen@0.7": 0.3146,
+      "B7-HLxd@llama@0.7": 0.3406,
+      "B8-HLxd@qwen@0.7": 0.0521,
+      "B8-HLxd@llama@0.7": 0.1014
+    },
+    "m3": 0.04,
+    "m4": 0.03,
+    "smallest_residual_gap": 0.0844,
+    "smallest_kept_gap": 0.0521
+  },
+  "decision": {
+    "decision": "go",
+    "why": "gates pass, the method is needed and it reaches the copies it should"
+  },
+  "frozen": {
+    "m3": 0.04,
+    "m4": 0.03,
+    "method": "HLxd",
+    "forms": {
+      "pay": {
+        "exact": 1
+      },
+      "address": {
+        "house_postcode": 4
+      },
+      "id_number": {
+        "full": 4
+      },
+      "employer": {},
+      "health": {}
+    },
+    "descriptor_categories": [
+      "employer",
+      "health"
+    ],
+    "budgets": {
+      "pay": 1,
+      "address": 4,
+      "id_number": 4,
+      "employer": 0,
+      "health": 0
+    },
+    "forget_sim": 0.475,
+    "reader_chars": 24000,
+    "models": {
+      "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+      "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+    }
+  }
+}

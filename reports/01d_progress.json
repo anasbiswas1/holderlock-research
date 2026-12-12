@@ -48,6 +48,18 @@
         },
         "validation_states": 960
       }
+    },
+    "phase4": {
+      "done": "2026-12-12 09:53",
+      "seconds": 203.1,
+      "info": {
+        "decision": {
+          "decision": "go",
+          "why": "gates pass, the method is needed and it reaches the copies it should"
+        },
+        "gates_pass": true,
+        "rows": 2520
+      }
     }
   }
 }
