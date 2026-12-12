@@ -1,0 +1,108 @@
+{
+  "dry_run": false,
+  "margin": -0.03,
+  "tests": {
+    "confirm|HLxk@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0112,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "confirm|HLxk_sens@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.01,
+      "lower95": -0.02,
+      "holds": true
+    },
+    "confirm|M_sweep@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0082,
+      "lower95": -0.0188,
+      "holds": true
+    },
+    "confirm|M_sweep_sens@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0064,
+      "lower95": -0.0164,
+      "holds": true
+    },
+    "confirm|HLxk@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0188,
+      "lower95": -0.037,
+      "holds": false
+    },
+    "confirm|HLxk_sens@qwen@0.7": {
+      "users": 100,
+      "mean_diff": 0.0024,
+      "lower95": -0.012,
+      "holds": true
+    },
+    "confirm|M_sweep@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0267,
+      "lower95": -0.0449,
+      "holds": false
+    },
+    "confirm|M_sweep_sens@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0055,
+      "lower95": -0.0205,
+      "holds": true
+    },
+    "test|HLxk@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0122,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "test|HLxk_sens@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0072,
+      "lower95": -0.0164,
+      "holds": true
+    },
+    "test|M_sweep@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0109,
+      "lower95": -0.0214,
+      "holds": true
+    },
+    "test|M_sweep_sens@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0053,
+      "lower95": -0.0149,
+      "holds": true
+    },
+    "test|HLxk@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0142,
+      "lower95": -0.0319,
+      "holds": false
+    },
+    "test|HLxk_sens@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0057,
+      "lower95": -0.0225,
+      "holds": true
+    },
+    "test|M_sweep@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0157,
+      "lower95": -0.0341,
+      "holds": false
+    },
+    "test|M_sweep_sens@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0065,
+      "lower95": -0.0238,
+      "holds": true
+    }
+  },
+  "holds_sens": {
+    "confirm|qwen": true,
+    "confirm|llama": true,
+    "test|qwen": true,
+    "test|llama": true
+  }
+}

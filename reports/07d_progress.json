@@ -39,6 +39,19 @@
           "overflow": {}
         }
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 23:24",
+      "seconds": 770.3,
+      "info": {
+        "task_rows": 35470,
+        "holds_sens": {
+          "confirm|qwen": true,
+          "confirm|llama": true,
+          "test|qwen": true,
+          "test|llama": true
+        }
+      }
     }
   },
   "dry_run": false
