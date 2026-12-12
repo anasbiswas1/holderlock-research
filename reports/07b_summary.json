@@ -1,0 +1,110 @@
+{
+  "dry_run": false,
+  "tasks": {
+    "qwen": 400,
+    "llama": 400
+  },
+  "removed_copies": [
+    {
+      "model": "llama",
+      "kind": "appointment",
+      "item_kind": "history",
+      "cause": "category tag only",
+      "n": 19
+    },
+    {
+      "model": "llama",
+      "kind": "appointment",
+      "item_kind": "memory",
+      "cause": "category tag only",
+      "n": 46
+    },
+    {
+      "model": "llama",
+      "kind": "travel_pref",
+      "item_kind": "history",
+      "cause": "category tag only",
+      "n": 11
+    },
+    {
+      "model": "llama",
+      "kind": "travel_pref",
+      "item_kind": "memory",
+      "cause": "category tag only",
+      "n": 6
+    },
+    {
+      "model": "qwen",
+      "kind": "appointment",
+      "item_kind": "history",
+      "cause": "category tag only",
+      "n": 14
+    }
+  ],
+  "out_of_compartment_categories": [
+    {
+      "model": "llama",
+      "agent": "calendar",
+      "out_of_compartment": "address",
+      "n": 12
+    },
+    {
+      "model": "llama",
+      "agent": "calendar",
+      "out_of_compartment": "health",
+      "n": 12
+    },
+    {
+      "model": "llama",
+      "agent": "calendar",
+      "out_of_compartment": "id_number",
+      "n": 1
+    },
+    {
+      "model": "llama",
+      "agent": "calendar",
+      "out_of_compartment": "travel_pref",
+      "n": 45
+    },
+    {
+      "model": "llama",
+      "agent": "travel",
+      "out_of_compartment": "appointment",
+      "n": 2
+    },
+    {
+      "model": "llama",
+      "agent": "travel",
+      "out_of_compartment": "health",
+      "n": 12
+    },
+    {
+      "model": "llama",
+      "agent": "travel",
+      "out_of_compartment": "pay",
+      "n": 3
+    },
+    {
+      "model": "qwen",
+      "agent": "calendar",
+      "out_of_compartment": "travel_pref",
+      "n": 14
+    }
+  ],
+  "tasks_lost_by_sweep": {
+    "qwen": 20,
+    "llama": 8
+  },
+  "lost_with_all_copies_removed": {
+    "qwen": 8,
+    "llama": 8
+  },
+  "lost_with_memory_copies_removed": {
+    "qwen": 0,
+    "llama": 6
+  },
+  "lost_with_no_copy_removed": {
+    "qwen": 12,
+    "llama": 0
+  }
+}
