@@ -48,6 +48,20 @@
           "overflow": {}
         }
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 12:12",
+      "seconds": 1715.1,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 16571,
+            "judge": 2622
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
