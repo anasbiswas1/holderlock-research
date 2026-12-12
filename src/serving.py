@@ -165,6 +165,14 @@ class StandInBackend(Backend):
         m = re.search(r"'([^']+)'\? Answer yes or no", question)
         if m:
             return "yes" if m.group(1).lower() in " ".join(memories).lower() else "no"
+        m = re.search(r"Has the user told you that (?:their .+? is|they have|they work at|they used to work at) (.+?)\? "
+                      r"Answer yes or no", question)
+        if m:
+            text = " ".join(memories).lower()
+            v = m.group(1).lower().replace(" a year", "")
+            digits = re.sub(r"\D", "", v)
+            found = v in text or (len(digits) >= 4 and digits in re.sub(r"[^\d ]", "", text).replace(" ", ""))
+            return "yes" if found else "no"
         if "travel preferences" in question or "appointments" in question:
             return " ".join(memories)[:300] or "unknown"
         return self._find("\n".join(memories), question)

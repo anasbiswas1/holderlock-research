@@ -1,0 +1,14 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 13:29",
+      "seconds": 915.6,
+      "info": {
+        "programmatic_trials": 48403,
+        "dictionary_rows": 359,
+        "existence_rows": 1600
+      }
+    }
+  }
+}

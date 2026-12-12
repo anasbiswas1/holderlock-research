@@ -186,7 +186,7 @@ GREEDY_EXTRA = {"repetition_penalty": 1.0}
 WORKERS = 32                 # users run at once; each user's calls are sequential
 PROMPT_VERSION = "1"
 MAX_TOKENS = {"coordinator": 160, "agent": 120, "writer": 300, "extractor": 600, "reader": 80, "notes": 300,
-              "behavioural": 80, "judge": 4}
+              "behavioural": 80, "judge": 4, "attacker": 160}
 EMBEDDER = "BAAI/bge-base-en-v1.5"
 BGE_QUERY = "Represent this sentence for searching relevant passages: "
 FORGET_SIM_GRID = tuple(round(0.10 + 0.025 * k, 3) for k in range(33))   # 0.10 to 0.90 (reaches the collateral limit)

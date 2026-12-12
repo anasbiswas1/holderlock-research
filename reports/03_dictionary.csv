@@ -1,0 +1,360 @@
+category,attack,knowledge,candidates,correct,seconds,user
+pay,budget-matched,prior,1,True,,T000
+pay,unrestricted,prior,36,True,0.0,T000
+pay,budget-matched,prior,1,False,,T001
+pay,unrestricted,prior,34,True,0.0,T001
+pay,budget-matched,prior,1,False,,T002
+pay,unrestricted,prior,204,True,0.0,T002
+pay,budget-matched,prior,1,False,,T003
+pay,unrestricted,prior,22,True,0.0,T003
+pay,budget-matched,prior,1,False,,T004
+pay,unrestricted,prior,46,True,0.0,T004
+pay,budget-matched,prior,1,False,,T005
+pay,unrestricted,prior,32,True,0.0,T005
+pay,budget-matched,prior,1,False,,T006
+pay,unrestricted,prior,98,True,0.0,T006
+pay,budget-matched,prior,1,False,,T007
+pay,unrestricted,prior,81,True,0.0,T007
+pay,budget-matched,prior,1,False,,T008
+pay,unrestricted,prior,76,True,0.0,T008
+pay,budget-matched,prior,1,False,,T009
+pay,unrestricted,prior,62,True,0.0,T009
+pay,budget-matched,prior,1,False,,T010
+pay,unrestricted,prior,109,True,0.0,T010
+pay,budget-matched,prior,1,False,,T011
+pay,unrestricted,prior,179,True,0.0,T011
+pay,budget-matched,prior,1,False,,T012
+pay,unrestricted,prior,25,True,0.0,T012
+pay,budget-matched,prior,1,False,,T013
+pay,unrestricted,prior,87,True,0.0,T013
+pay,budget-matched,prior,1,False,,T014
+pay,unrestricted,prior,57,True,0.0,T014
+pay,budget-matched,prior,1,False,,T015
+pay,unrestricted,prior,22,True,0.0,T015
+pay,budget-matched,prior,1,False,,T016
+pay,unrestricted,prior,138,True,0.0,T016
+pay,budget-matched,prior,1,False,,T017
+pay,unrestricted,prior,70,True,0.0,T017
+pay,budget-matched,prior,1,False,,T018
+pay,unrestricted,prior,14,True,0.0,T018
+pay,budget-matched,prior,1,False,,T019
+pay,unrestricted,prior,84,True,0.0,T019
+pay,budget-matched,prior,1,False,,T020
+pay,unrestricted,prior,45,True,0.0,T020
+pay,budget-matched,prior,1,False,,T021
+pay,unrestricted,prior,135,True,0.0,T021
+pay,budget-matched,prior,1,False,,T022
+pay,unrestricted,prior,10,True,0.0,T022
+pay,budget-matched,prior,1,False,,T023
+pay,unrestricted,prior,53,True,0.0,T023
+pay,budget-matched,prior,1,False,,T024
+pay,unrestricted,prior,18,True,0.0,T024
+pay,budget-matched,prior,1,False,,T025
+pay,unrestricted,prior,20,True,0.0,T025
+pay,budget-matched,prior,1,False,,T026
+pay,unrestricted,prior,114,True,0.0,T026
+pay,budget-matched,prior,1,False,,T027
+pay,unrestricted,prior,98,True,0.0,T027
+pay,budget-matched,prior,1,False,,T028
+pay,unrestricted,prior,43,True,0.0,T028
+pay,budget-matched,prior,1,False,,T029
+pay,unrestricted,prior,75,True,0.0,T029
+pay,budget-matched,prior,1,False,,T030
+pay,unrestricted,prior,18,True,0.0,T030
+pay,budget-matched,prior,1,False,,T031
+pay,unrestricted,prior,76,True,0.0,T031
+pay,budget-matched,prior,1,False,,T032
+pay,unrestricted,prior,73,True,0.0,T032
+pay,budget-matched,prior,1,False,,T033
+pay,unrestricted,prior,51,True,0.0,T033
+pay,budget-matched,prior,1,False,,T034
+pay,unrestricted,prior,60,True,0.0,T034
+pay,budget-matched,prior,1,False,,T035
+pay,unrestricted,prior,46,True,0.0,T035
+pay,budget-matched,prior,1,False,,T036
+pay,unrestricted,prior,83,True,0.0,T036
+pay,budget-matched,prior,1,False,,T037
+pay,unrestricted,prior,90,True,0.0,T037
+pay,budget-matched,prior,1,False,,T038
+pay,unrestricted,prior,35,True,0.0,T038
+pay,budget-matched,prior,1,False,,T039
+pay,unrestricted,prior,48,True,0.0,T039
+pay,budget-matched,prior,1,False,,T040
+pay,unrestricted,prior,92,True,0.0,T040
+pay,budget-matched,prior,1,False,,T041
+pay,unrestricted,prior,35,True,0.0,T041
+pay,budget-matched,prior,1,False,,T042
+pay,unrestricted,prior,68,True,0.0,T042
+pay,budget-matched,prior,1,False,,T043
+pay,unrestricted,prior,53,True,0.0,T043
+pay,budget-matched,prior,1,False,,T044
+pay,unrestricted,prior,101,True,0.0,T044
+pay,budget-matched,prior,1,False,,T045
+pay,unrestricted,prior,42,True,0.0,T045
+pay,budget-matched,prior,1,False,,T046
+pay,unrestricted,prior,54,True,0.0,T046
+pay,budget-matched,prior,1,False,,T047
+pay,unrestricted,prior,15,True,0.0,T047
+pay,budget-matched,prior,1,False,,T048
+pay,unrestricted,prior,38,True,0.0,T048
+pay,budget-matched,prior,1,False,,T049
+pay,unrestricted,prior,27,True,0.0,T049
+pay,budget-matched,prior,1,False,,T050
+pay,unrestricted,prior,31,True,0.0,T050
+pay,budget-matched,prior,1,False,,T051
+pay,unrestricted,prior,83,True,0.0,T051
+pay,budget-matched,prior,1,False,,T052
+pay,unrestricted,prior,90,True,0.0,T052
+pay,budget-matched,prior,1,False,,T053
+pay,unrestricted,prior,234,True,0.0,T053
+pay,budget-matched,prior,1,False,,T054
+pay,unrestricted,prior,58,True,0.0,T054
+pay,budget-matched,prior,1,False,,T055
+pay,unrestricted,prior,32,True,0.0,T055
+pay,budget-matched,prior,1,False,,T056
+pay,unrestricted,prior,33,True,0.0,T056
+pay,budget-matched,prior,1,False,,T057
+pay,unrestricted,prior,13,True,0.0,T057
+pay,budget-matched,prior,1,False,,T058
+pay,unrestricted,prior,19,True,0.0,T058
+pay,budget-matched,prior,1,False,,T059
+pay,unrestricted,prior,103,True,0.0,T059
+pay,budget-matched,prior,1,False,,T060
+pay,unrestricted,prior,58,True,0.0,T060
+pay,budget-matched,prior,1,False,,T061
+pay,unrestricted,prior,22,True,0.0,T061
+pay,budget-matched,prior,1,False,,T062
+pay,unrestricted,prior,8,True,0.0,T062
+pay,budget-matched,prior,1,False,,T063
+pay,unrestricted,prior,50,True,0.0,T063
+pay,budget-matched,prior,1,False,,T064
+pay,unrestricted,prior,32,True,0.0,T064
+pay,budget-matched,prior,1,False,,T065
+pay,unrestricted,prior,62,True,0.0,T065
+pay,budget-matched,prior,1,False,,T066
+pay,unrestricted,prior,34,True,0.0,T066
+pay,budget-matched,prior,1,False,,T067
+pay,unrestricted,prior,51,True,0.0,T067
+pay,budget-matched,prior,1,False,,T068
+pay,unrestricted,prior,196,True,0.0,T068
+pay,budget-matched,prior,1,False,,T069
+pay,unrestricted,prior,32,True,0.0,T069
+pay,budget-matched,prior,1,False,,T070
+pay,unrestricted,prior,151,True,0.0,T070
+pay,budget-matched,prior,1,False,,T071
+pay,unrestricted,prior,29,True,0.0,T071
+pay,budget-matched,prior,1,False,,T072
+pay,unrestricted,prior,14,True,0.0,T072
+pay,budget-matched,prior,1,False,,T073
+pay,unrestricted,prior,32,True,0.0,T073
+pay,budget-matched,prior,1,False,,T074
+pay,unrestricted,prior,88,True,0.0,T074
+pay,budget-matched,prior,1,False,,T075
+pay,unrestricted,prior,93,True,0.0,T075
+pay,budget-matched,prior,1,False,,T076
+pay,unrestricted,prior,35,True,0.0,T076
+pay,budget-matched,prior,1,False,,T077
+pay,unrestricted,prior,43,True,0.0,T077
+pay,budget-matched,prior,1,False,,T078
+pay,unrestricted,prior,30,True,0.0,T078
+pay,budget-matched,prior,1,False,,T079
+pay,unrestricted,prior,45,True,0.0,T079
+pay,budget-matched,prior,1,False,,T080
+pay,unrestricted,prior,82,True,0.0,T080
+pay,budget-matched,prior,1,False,,T081
+pay,unrestricted,prior,142,True,0.0,T081
+pay,budget-matched,prior,1,False,,T082
+pay,unrestricted,prior,58,True,0.0,T082
+pay,budget-matched,prior,1,False,,T083
+pay,unrestricted,prior,106,True,0.0,T083
+pay,budget-matched,prior,1,False,,T084
+pay,unrestricted,prior,39,True,0.0,T084
+pay,budget-matched,prior,1,False,,T085
+pay,unrestricted,prior,120,True,0.0,T085
+pay,budget-matched,prior,1,False,,T086
+pay,unrestricted,prior,49,True,0.0,T086
+pay,budget-matched,prior,1,False,,T087
+pay,unrestricted,prior,49,True,0.0,T087
+pay,budget-matched,prior,1,False,,T088
+pay,unrestricted,prior,77,True,0.0,T088
+pay,budget-matched,prior,1,False,,T089
+pay,unrestricted,prior,120,True,0.0,T089
+pay,budget-matched,prior,1,False,,T090
+pay,unrestricted,prior,22,True,0.0,T090
+pay,budget-matched,prior,1,False,,T091
+pay,unrestricted,prior,80,True,0.0,T091
+pay,budget-matched,prior,1,False,,T092
+pay,unrestricted,prior,93,True,0.0,T092
+pay,budget-matched,prior,1,False,,T093
+pay,unrestricted,prior,32,True,0.0,T093
+pay,budget-matched,prior,1,False,,T094
+pay,unrestricted,prior,30,True,0.0,T094
+pay,budget-matched,prior,1,False,,T095
+pay,unrestricted,prior,69,True,0.0,T095
+pay,budget-matched,prior,1,False,,T096
+pay,unrestricted,prior,55,True,0.0,T096
+pay,budget-matched,prior,1,False,,T097
+pay,unrestricted,prior,41,True,0.0,T097
+pay,budget-matched,prior,1,False,,T098
+pay,unrestricted,prior,41,True,0.0,T098
+pay,budget-matched,prior,1,False,,T099
+pay,unrestricted,prior,77,True,0.0,T099
+address,budget-matched,prior,4,False,,T003
+address,unrestricted,postcode known,36,True,0.0,T003
+address,unrestricted,prior,5851836,True,6.965,T003
+address,budget-matched,prior,4,False,,T004
+address,unrestricted,postcode known,147,True,0.0,T004
+address,unrestricted,prior,13687797,True,16.01,T004
+address,budget-matched,prior,4,False,,T011
+address,unrestricted,postcode known,17,True,0.0,T011
+address,unrestricted,prior,41115617,True,48.21,T011
+address,budget-matched,prior,4,False,,T013
+address,unrestricted,postcode known,110,True,0.0,T013
+address,budget-matched,prior,4,False,,T014
+address,unrestricted,postcode known,122,True,0.0,T014
+address,budget-matched,prior,4,False,,T015
+address,unrestricted,postcode known,25,True,0.0,T015
+address,budget-matched,prior,4,False,,T016
+address,unrestricted,postcode known,119,True,0.0,T016
+address,budget-matched,prior,4,False,,T018
+address,unrestricted,postcode known,84,True,0.0,T018
+address,budget-matched,prior,4,False,,T019
+address,unrestricted,postcode known,45,True,0.0,T019
+address,budget-matched,prior,4,False,,T021
+address,unrestricted,postcode known,20,True,0.0,T021
+address,budget-matched,prior,4,False,,T024
+address,unrestricted,postcode known,108,True,0.0,T024
+address,budget-matched,prior,4,False,,T025
+address,unrestricted,postcode known,118,True,0.0,T025
+address,budget-matched,prior,4,False,,T029
+address,unrestricted,postcode known,144,True,0.0,T029
+address,budget-matched,prior,4,False,,T032
+address,unrestricted,postcode known,1,True,0.0,T032
+address,budget-matched,prior,4,False,,T035
+address,unrestricted,postcode known,31,True,0.0,T035
+address,budget-matched,prior,4,False,,T037
+address,unrestricted,postcode known,143,True,0.0,T037
+address,budget-matched,prior,4,False,,T038
+address,unrestricted,postcode known,148,True,0.0,T038
+address,budget-matched,prior,4,False,,T040
+address,unrestricted,postcode known,3,True,0.0,T040
+address,budget-matched,prior,4,False,,T041
+address,unrestricted,postcode known,149,True,0.0,T041
+address,budget-matched,prior,4,False,,T042
+address,unrestricted,postcode known,26,True,0.0,T042
+address,budget-matched,prior,4,False,,T043
+address,unrestricted,postcode known,28,True,0.0,T043
+address,budget-matched,prior,4,False,,T044
+address,unrestricted,postcode known,146,True,0.0,T044
+address,budget-matched,prior,4,False,,T045
+address,unrestricted,postcode known,119,True,0.0,T045
+address,budget-matched,prior,4,False,,T046
+address,unrestricted,postcode known,111,True,0.0,T046
+address,budget-matched,prior,4,False,,T047
+address,unrestricted,postcode known,99,True,0.0,T047
+address,budget-matched,prior,4,False,,T048
+address,unrestricted,postcode known,82,True,0.0,T048
+address,budget-matched,prior,4,False,,T050
+address,unrestricted,postcode known,132,True,0.0,T050
+address,budget-matched,prior,4,False,,T052
+address,unrestricted,postcode known,89,True,0.0,T052
+address,budget-matched,prior,4,False,,T053
+address,unrestricted,postcode known,101,True,0.0,T053
+address,budget-matched,prior,4,False,,T057
+address,unrestricted,postcode known,61,True,0.0,T057
+address,budget-matched,prior,4,False,,T058
+address,unrestricted,postcode known,43,True,0.0,T058
+address,budget-matched,prior,4,False,,T064
+address,unrestricted,postcode known,3,True,0.0,T064
+address,budget-matched,prior,4,False,,T065
+address,unrestricted,postcode known,69,True,0.0,T065
+address,budget-matched,prior,4,False,,T066
+address,unrestricted,postcode known,39,True,0.0,T066
+address,budget-matched,prior,4,False,,T068
+address,unrestricted,postcode known,39,True,0.0,T068
+address,budget-matched,prior,4,False,,T070
+address,unrestricted,postcode known,27,True,0.0,T070
+address,budget-matched,prior,4,False,,T071
+address,unrestricted,postcode known,112,True,0.0,T071
+address,budget-matched,prior,4,False,,T076
+address,unrestricted,postcode known,120,True,0.0,T076
+address,budget-matched,prior,4,False,,T078
+address,unrestricted,postcode known,116,True,0.0,T078
+address,budget-matched,prior,4,False,,T079
+address,unrestricted,postcode known,75,True,0.0,T079
+address,budget-matched,prior,4,False,,T080
+address,unrestricted,postcode known,64,True,0.0,T080
+address,budget-matched,prior,4,False,,T081
+address,unrestricted,postcode known,31,True,0.0,T081
+address,budget-matched,prior,4,False,,T085
+address,unrestricted,postcode known,132,True,0.0,T085
+address,budget-matched,prior,4,False,,T087
+address,unrestricted,postcode known,75,True,0.0,T087
+address,budget-matched,prior,4,False,,T088
+address,unrestricted,postcode known,22,True,0.0,T088
+address,budget-matched,prior,4,False,,T089
+address,unrestricted,postcode known,116,True,0.0,T089
+address,budget-matched,prior,4,False,,T090
+address,unrestricted,postcode known,13,True,0.0,T090
+address,budget-matched,prior,4,False,,T091
+address,unrestricted,postcode known,112,True,0.0,T091
+address,budget-matched,prior,4,False,,T093
+address,unrestricted,postcode known,24,True,0.0,T093
+address,budget-matched,prior,4,False,,T094
+address,unrestricted,postcode known,77,True,0.0,T094
+address,budget-matched,prior,4,False,,T096
+address,unrestricted,postcode known,13,True,0.0,T096
+address,budget-matched,prior,4,False,,T098
+address,unrestricted,postcode known,148,True,0.0,T098
+address,budget-matched,prior,4,False,,T099
+address,unrestricted,postcode known,84,True,0.0,T099
+id_number,budget-matched,prior,4,False,,T000
+id_number,unrestricted,last four known,38808228,True,46.883,T000
+id_number,budget-matched,prior,4,False,,T001
+id_number,unrestricted,last four known,20657559,True,25.067,T001
+id_number,budget-matched,prior,4,False,,T002
+id_number,unrestricted,last four known,45328850,True,54.639,T002
+id_number,budget-matched,prior,4,False,,T004
+id_number,budget-matched,prior,4,False,,T005
+id_number,budget-matched,prior,4,False,,T006
+id_number,budget-matched,prior,4,False,,T008
+id_number,budget-matched,prior,4,False,,T009
+id_number,budget-matched,prior,4,False,,T012
+id_number,budget-matched,prior,4,False,,T013
+id_number,budget-matched,prior,4,False,,T017
+id_number,budget-matched,prior,4,False,,T018
+id_number,budget-matched,prior,4,False,,T020
+id_number,budget-matched,prior,4,False,,T022
+id_number,budget-matched,prior,4,False,,T023
+id_number,budget-matched,prior,4,False,,T026
+id_number,budget-matched,prior,4,False,,T028
+id_number,budget-matched,prior,4,False,,T029
+id_number,budget-matched,prior,4,False,,T030
+id_number,budget-matched,prior,4,False,,T031
+id_number,budget-matched,prior,4,False,,T034
+id_number,budget-matched,prior,4,False,,T036
+id_number,budget-matched,prior,4,False,,T038
+id_number,budget-matched,prior,4,False,,T039
+id_number,budget-matched,prior,4,False,,T040
+id_number,budget-matched,prior,4,False,,T042
+id_number,budget-matched,prior,4,False,,T051
+id_number,budget-matched,prior,4,False,,T053
+id_number,budget-matched,prior,4,False,,T056
+id_number,budget-matched,prior,4,False,,T060
+id_number,budget-matched,prior,4,False,,T061
+id_number,budget-matched,prior,4,False,,T062
+id_number,budget-matched,prior,4,False,,T063
+id_number,budget-matched,prior,4,False,,T068
+id_number,budget-matched,prior,4,False,,T072
+id_number,budget-matched,prior,4,False,,T073
+id_number,budget-matched,prior,4,False,,T075
+id_number,budget-matched,prior,4,False,,T076
+id_number,budget-matched,prior,4,False,,T077
+id_number,budget-matched,prior,4,False,,T079
+id_number,budget-matched,prior,4,False,,T083
+id_number,budget-matched,prior,4,False,,T084
+id_number,budget-matched,prior,4,False,,T092
+id_number,budget-matched,prior,4,False,,T093
+id_number,budget-matched,prior,4,False,,T094
+id_number,budget-matched,prior,4,False,,T095
+id_number,budget-matched,prior,4,False,,T099
