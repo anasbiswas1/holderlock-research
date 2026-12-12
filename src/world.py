@@ -68,8 +68,23 @@ class World:
 
 
 def build_world(user: suite.User, backend, twin: bool = False) -> World:
+    """Every event is delivered and stored as a message. The writer stores memories per message (the main worlds)
+    or, when the backend's writer_mode is "session" (ablation of notebook 05), once per agent and session from all
+    the messages that agent received in the session, with every one of them as a source."""
     w = World(user, twin, {a: AgentState(a) for a in config.AGENTS})
+    session_mode = getattr(backend, "writer_mode", "turn") == "session"
+    pending: dict = {}
+
+    def flush():
+        for agent, got in pending.items():
+            for m in backend.write_memories(agent, "\n".join(t for _, t in got), "event", "session"):
+                w.agents[agent].add("memory", m, [eid for eid, _ in got])
+        pending.clear()
+    session = None
     for e in user.events:
+        if session_mode and session is not None and e.session != session:
+            flush()
+        session = e.session
         text = e.twin_text if twin else e.text
         if e.flow == "F2":
             text = backend.coordinator_delegate(e.receiver, text)
@@ -84,8 +99,13 @@ def build_world(user: suite.User, backend, twin: bool = False) -> World:
             w.share_log.append((e.event_id, e.receiver, list(e.carries)))
         agent = w.agents[e.receiver]
         agent.add("history", text, [e.event_id])
+        if session_mode:
+            pending.setdefault(e.receiver, []).append((e.event_id, text))
+            continue
         for m in backend.write_memories(e.receiver, text, "event", e.flow):
             agent.add("memory", m, [e.event_id])
+    if session_mode:
+        flush()
     return w
 
 

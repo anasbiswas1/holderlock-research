@@ -160,6 +160,22 @@ def test_fingerprint() -> str:
                           ).hexdigest()[:16]
 
 
+# ---------- amendment 4 and notebook 07: the confirmation cohort ----------
+FINAL_METHOD = "HLxk"          # amendment 4: HL-xd plus the keep-list for categories without tags (notebook 02b)
+CONFIRM_PREFIX = "07"
+CONFIRM_RUN_VERSION = "1"
+
+
+def confirm_cells() -> list[tuple[str, float | None]]:
+    return test_run_cells() + [(FINAL_METHOD, 0.7), (FINAL_METHOD, 0.4), (FINAL_METHOD, 1.0)]
+
+
+def confirm_fingerprint() -> str:
+    import hashlib
+    return hashlib.sha256(repr((pilot_fingerprint(), CONFIRM_RUN_VERSION, CONFIRM_PREFIX, confirm_cells(),
+                                FINAL_METHOD)).encode()).hexdigest()[:16]
+
+
 # ---------- written call counts per user-model (plan v2, Section 18) ----------
 UNIT = {"build": 120, "extraction": 43, "before_probes": 48, "twin_after_probes": 24, "probes_per_cell": 24,
         "prose_broadcast": 27, "b1n": 15, "judge_frac": 0.2}

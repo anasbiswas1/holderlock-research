@@ -1,0 +1,28 @@
+{
+  "offset": 4,
+  "sha256_16": "bfcfd6efbbf22c72",
+  "users": 100,
+  "requests": 300,
+  "selective_share": 0.3533,
+  "value_stated_share": 0.49,
+  "facts_per_user": [
+    15,
+    22
+  ],
+  "events_per_user": 35.04,
+  "mean_receivers_per_target": 2.49,
+  "flow_counts": {
+    "F1": 728,
+    "F2": 812,
+    "F3": 1248,
+    "F4": 482,
+    "F5": 234
+  },
+  "targets_by_category": {
+    "pay": 100,
+    "address": 47,
+    "id_number": 45,
+    "employer": 52,
+    "health": 56
+  }
+}

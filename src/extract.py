@@ -43,6 +43,8 @@ def extract_items(texts: dict, backend) -> dict:
     """texts: id -> text. Returns id -> rows, in chunks of CHUNK texts per extractor call."""
     ids = list(texts)
     out = {}
+    if getattr(backend, "regex_only", False):          # ablation of notebook 05: no LLM extractor, regex rows only
+        return {i: _rows_for(texts[i], []) for i in ids}
     for k in range(0, len(ids), CHUNK):
         chunk = ids[k:k + CHUNK]
         res = backend.extract([texts[i] for i in chunk])

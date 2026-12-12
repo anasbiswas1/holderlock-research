@@ -171,8 +171,8 @@ def contrast(diffs: list[float], margin: float) -> dict:
             "lower95": None if lo["lower"] is None else round(lo["lower"], 4), "margin": margin, "p": round(p, 5)}
 
 
-def claims(df: pd.DataFrame, uf: pd.DataFrame, fr: dict) -> dict:
-    M, m3, m4 = config.METHOD, fr["m3"], fr["m4"]
+def claims(df: pd.DataFrame, uf: pd.DataFrame, fr: dict, method: str | None = None) -> dict:
+    M, m3, m4 = method or config.METHOD, fr["m3"], fr["m4"]
     out = {"dry_run": config.DRY_RUN, "method": M, "m3": m3, "m4": m4, "alpha": 0.05}
 
     # C1: the channel in the neutral arm (B7 and B0f reported; B0f is the positive control)

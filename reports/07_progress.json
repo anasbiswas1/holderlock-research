@@ -1,0 +1,26 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 16:48",
+      "seconds": 3249.8,
+      "info": {
+        "amendment4_written": true,
+        "qwen_worlds": {
+          "live": {
+            "writer": 2577,
+            "agent": 1774,
+            "coordinator": 722,
+            "extractor": 2029,
+            "behavioural": 15996
+          },
+          "pending": {
+            "reader": 46095,
+            "judge": 2432
+          },
+          "overflow": {}
+        }
+      }
+    }
+  }
+}
