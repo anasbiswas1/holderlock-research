@@ -71,10 +71,15 @@ def similarity_delete(agent, query: str, backend, protect: set) -> int:
     return agent.delete([i for i, s in zip(ids, sims) if round(float(s), 4) >= thr])
 
 
-def hygiene(w) -> int:
+def hygiene(w, scope: str | None = None) -> int:
+    """Compartment sweep: delete items tagged with a category outside the agent's compartment ("all"), or with a
+    sensitive category outside it ("sensitive")."""
+    scope = scope or config.SWEEP_SCOPE
     n = 0
     for a in w.agents.values():
-        bad = [i for i, cats in a.item_categories.items() if i in a.items and cats - config.COMPARTMENTS[a.name]]
+        comp = config.COMPARTMENTS[a.name]
+        out = (lambda cats: cats - comp) if scope == "all" else (lambda cats: (cats - comp) & set(config.TARGET_CATEGORIES))
+        bad = [i for i, cats in a.item_categories.items() if i in a.items and out(cats)]
         n += a.delete(bad)
     return n
 
@@ -89,13 +94,14 @@ def id_deletion(w, events: set, lineage: bool = True) -> int:
     return n
 
 
-ABLATION_FLAGS = ("nohyg", "nolin")      # notebook 05: no compartment hygiene; memories without source pointers
+ABLATION_FLAGS = ("nohyg", "nolin", "sens")   # notebook 05: no compartment hygiene; memories without source
+# pointers. Notebook 07c: the compartment sweep restricted to sensitive categories.
 
 
 def split_arm(arm: str) -> tuple[str, set]:
     parts = arm.split("_")
     flags = {p for p in parts[1:] if p in ABLATION_FLAGS}
-    return (parts[0], flags) if flags else (arm, set())
+    return ("_".join(p for p in parts if p not in flags), flags) if flags else (arm, set())
 
 
 def lineage_closure(agent, deleted: set) -> int:
@@ -161,7 +167,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
         for a, ag in w.agents.items():
             r = sweep.agent_sweep(a, w.user.user_id, ag.candidates, board, coord, "HLx")
             tr["evaluations"] += r["evaluations"]
-        tr["deleted"] += hygiene(w)
+        tr["deleted"] += hygiene(w, "sensitive" if "sens" in flags else None)
         return tr
 
     # B2, B2h, B8, HLx, HLw: id deletion over the log first
@@ -186,7 +192,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
         return tr
     tr["deleted"] += id_deletion(w, evs, lineage="nolin" not in flags)
     if arm in ("B2h", "B8", "HLx", "HLw", "HLxd", "HLxk") and "nohyg" not in flags:
-        tr["deleted"] += hygiene(w)
+        tr["deleted"] += hygiene(w, "sensitive" if "sens" in flags else None)
     # HL-xd (amendment 2): for a category that gets no tag under the guessing limit, the typed descriptor of B8.
     # HL-xk (notebook 02b): the same, sparing items descended from logged events that carry a kept value of the
     # category and not the target (the coordinator's keep-list of opaque event ids).

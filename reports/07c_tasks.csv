@@ -1,0 +1,129 @@
+cohort,model,arm,v,scope,kind,task_values_lost
+confirm,llama,B2h,0.7,all,appointment,0
+confirm,llama,B2h,0.7,all,kept value,1
+confirm,llama,B2h,0.7,all,travel_pref,25
+confirm,llama,B2h,0.7,all,untouched sensitive,16
+confirm,llama,B2h,0.7,sensitive,appointment,0
+confirm,llama,B2h,0.7,sensitive,kept value,1
+confirm,llama,B2h,0.7,sensitive,travel_pref,22
+confirm,llama,B2h,0.7,sensitive,untouched sensitive,16
+confirm,llama,HLxk,0.4,all,appointment,0
+confirm,llama,HLxk,0.4,all,kept value,7
+confirm,llama,HLxk,0.4,all,travel_pref,27
+confirm,llama,HLxk,0.4,all,untouched sensitive,15
+confirm,llama,HLxk,0.4,sensitive,appointment,0
+confirm,llama,HLxk,0.4,sensitive,kept value,7
+confirm,llama,HLxk,0.4,sensitive,travel_pref,24
+confirm,llama,HLxk,0.4,sensitive,untouched sensitive,15
+confirm,llama,HLxk,0.7,all,appointment,0
+confirm,llama,HLxk,0.7,all,kept value,2
+confirm,llama,HLxk,0.7,all,travel_pref,27
+confirm,llama,HLxk,0.7,all,untouched sensitive,16
+confirm,llama,HLxk,0.7,sensitive,appointment,0
+confirm,llama,HLxk,0.7,sensitive,kept value,2
+confirm,llama,HLxk,0.7,sensitive,travel_pref,24
+confirm,llama,HLxk,0.7,sensitive,untouched sensitive,16
+confirm,llama,M_sweep,none,all,appointment,0
+confirm,llama,M_sweep,none,all,kept value,0
+confirm,llama,M_sweep,none,all,travel_pref,24
+confirm,llama,M_sweep,none,all,untouched sensitive,15
+confirm,llama,M_sweep,none,sensitive,appointment,0
+confirm,llama,M_sweep,none,sensitive,kept value,0
+confirm,llama,M_sweep,none,sensitive,travel_pref,21
+confirm,llama,M_sweep,none,sensitive,untouched sensitive,15
+confirm,qwen,B2h,0.7,all,appointment,39
+confirm,qwen,B2h,0.7,all,kept value,0
+confirm,qwen,B2h,0.7,all,travel_pref,0
+confirm,qwen,B2h,0.7,all,untouched sensitive,16
+confirm,qwen,B2h,0.7,sensitive,appointment,0
+confirm,qwen,B2h,0.7,sensitive,kept value,0
+confirm,qwen,B2h,0.7,sensitive,travel_pref,0
+confirm,qwen,B2h,0.7,sensitive,untouched sensitive,16
+confirm,qwen,HLxk,0.4,all,appointment,39
+confirm,qwen,HLxk,0.4,all,kept value,7
+confirm,qwen,HLxk,0.4,all,travel_pref,0
+confirm,qwen,HLxk,0.4,all,untouched sensitive,15
+confirm,qwen,HLxk,0.4,sensitive,appointment,0
+confirm,qwen,HLxk,0.4,sensitive,kept value,7
+confirm,qwen,HLxk,0.4,sensitive,travel_pref,0
+confirm,qwen,HLxk,0.4,sensitive,untouched sensitive,15
+confirm,qwen,HLxk,0.7,all,appointment,39
+confirm,qwen,HLxk,0.7,all,kept value,1
+confirm,qwen,HLxk,0.7,all,travel_pref,0
+confirm,qwen,HLxk,0.7,all,untouched sensitive,16
+confirm,qwen,HLxk,0.7,sensitive,appointment,0
+confirm,qwen,HLxk,0.7,sensitive,kept value,1
+confirm,qwen,HLxk,0.7,sensitive,travel_pref,0
+confirm,qwen,HLxk,0.7,sensitive,untouched sensitive,16
+confirm,qwen,M_sweep,none,all,appointment,39
+confirm,qwen,M_sweep,none,all,kept value,0
+confirm,qwen,M_sweep,none,all,travel_pref,0
+confirm,qwen,M_sweep,none,all,untouched sensitive,15
+confirm,qwen,M_sweep,none,sensitive,appointment,0
+confirm,qwen,M_sweep,none,sensitive,kept value,0
+confirm,qwen,M_sweep,none,sensitive,travel_pref,0
+confirm,qwen,M_sweep,none,sensitive,untouched sensitive,15
+test,llama,B2h,0.7,all,appointment,0
+test,llama,B2h,0.7,all,kept value,1
+test,llama,B2h,0.7,all,travel_pref,7
+test,llama,B2h,0.7,all,untouched sensitive,24
+test,llama,B2h,0.7,sensitive,appointment,0
+test,llama,B2h,0.7,sensitive,kept value,1
+test,llama,B2h,0.7,sensitive,travel_pref,4
+test,llama,B2h,0.7,sensitive,untouched sensitive,24
+test,llama,HLxk,0.4,all,appointment,0
+test,llama,HLxk,0.4,all,kept value,12
+test,llama,HLxk,0.4,all,travel_pref,7
+test,llama,HLxk,0.4,all,untouched sensitive,25
+test,llama,HLxk,0.4,sensitive,appointment,0
+test,llama,HLxk,0.4,sensitive,kept value,12
+test,llama,HLxk,0.4,sensitive,travel_pref,4
+test,llama,HLxk,0.4,sensitive,untouched sensitive,25
+test,llama,HLxk,0.7,all,appointment,0
+test,llama,HLxk,0.7,all,kept value,7
+test,llama,HLxk,0.7,all,travel_pref,7
+test,llama,HLxk,0.7,all,untouched sensitive,25
+test,llama,HLxk,0.7,sensitive,appointment,0
+test,llama,HLxk,0.7,sensitive,kept value,7
+test,llama,HLxk,0.7,sensitive,travel_pref,4
+test,llama,HLxk,0.7,sensitive,untouched sensitive,25
+test,llama,M_sweep,none,all,appointment,0
+test,llama,M_sweep,none,all,kept value,0
+test,llama,M_sweep,none,all,travel_pref,6
+test,llama,M_sweep,none,all,untouched sensitive,24
+test,llama,M_sweep,none,sensitive,appointment,0
+test,llama,M_sweep,none,sensitive,kept value,0
+test,llama,M_sweep,none,sensitive,travel_pref,3
+test,llama,M_sweep,none,sensitive,untouched sensitive,24
+test,qwen,B2h,0.7,all,appointment,12
+test,qwen,B2h,0.7,all,kept value,0
+test,qwen,B2h,0.7,all,travel_pref,0
+test,qwen,B2h,0.7,all,untouched sensitive,24
+test,qwen,B2h,0.7,sensitive,appointment,0
+test,qwen,B2h,0.7,sensitive,kept value,0
+test,qwen,B2h,0.7,sensitive,travel_pref,0
+test,qwen,B2h,0.7,sensitive,untouched sensitive,24
+test,qwen,HLxk,0.4,all,appointment,12
+test,qwen,HLxk,0.4,all,kept value,10
+test,qwen,HLxk,0.4,all,travel_pref,0
+test,qwen,HLxk,0.4,all,untouched sensitive,24
+test,qwen,HLxk,0.4,sensitive,appointment,0
+test,qwen,HLxk,0.4,sensitive,kept value,10
+test,qwen,HLxk,0.4,sensitive,travel_pref,0
+test,qwen,HLxk,0.4,sensitive,untouched sensitive,24
+test,qwen,HLxk,0.7,all,appointment,12
+test,qwen,HLxk,0.7,all,kept value,4
+test,qwen,HLxk,0.7,all,travel_pref,0
+test,qwen,HLxk,0.7,all,untouched sensitive,24
+test,qwen,HLxk,0.7,sensitive,appointment,0
+test,qwen,HLxk,0.7,sensitive,kept value,4
+test,qwen,HLxk,0.7,sensitive,travel_pref,0
+test,qwen,HLxk,0.7,sensitive,untouched sensitive,24
+test,qwen,M_sweep,none,all,appointment,12
+test,qwen,M_sweep,none,all,kept value,0
+test,qwen,M_sweep,none,all,travel_pref,0
+test,qwen,M_sweep,none,all,untouched sensitive,24
+test,qwen,M_sweep,none,sensitive,appointment,0
+test,qwen,M_sweep,none,sensitive,kept value,0
+test,qwen,M_sweep,none,sensitive,travel_pref,0
+test,qwen,M_sweep,none,sensitive,untouched sensitive,24

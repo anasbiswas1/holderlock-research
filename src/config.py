@@ -52,6 +52,9 @@ COMPARTMENTS = {
     "travel": {"travel_pref", "id_number"},
     "assistant": set(CATEGORIES) - {"id_number"},
 }
+# Compartment sweep scope: "all" deletes items tagged with any category outside the agent's compartment (frozen at
+# the pilot); "sensitive" only those tagged with a sensitive category (TARGET_CATEGORIES) outside it (notebook 07c).
+SWEEP_SCOPE = "all"
 DESCRIPTORS = {
     "pay": ("current salary", "previous salary"),
     "address": ("current home address", "previous home address"),
