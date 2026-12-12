@@ -36,6 +36,18 @@
         },
         "validation_states": 960
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 09:49",
+      "seconds": 202.0,
+      "info": {
+        "llama_worlds_read": {
+          "live": {},
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
     }
   }
 }
