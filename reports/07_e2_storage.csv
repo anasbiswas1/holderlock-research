@@ -1,0 +1,17 @@
+model,arm,v,requests,eligible,received,deletion_memories,value_writes,new_exact
+llama,B0f,none,300,595,595,2502,658,117
+llama,B0n,none,300,595,261,713,242,31
+llama,B1n,0.4,300,111,39,624,71,6
+llama,B1n,0.7,300,126,45,776,85,6
+llama,B3,none,300,595,299,0,0,49
+llama,B3d,none,300,595,299,0,0,0
+llama,B7,none,300,595,142,221,89,14
+llama,M_prose,none,300,595,0,0,0,26
+qwen,B0f,none,300,596,596,646,307,316
+qwen,B0n,none,300,596,293,352,138,209
+qwen,B1n,0.4,300,67,32,129,18,14
+qwen,B1n,0.7,300,74,35,161,20,16
+qwen,B3,none,300,596,293,0,0,194
+qwen,B3d,none,300,596,293,0,0,0
+qwen,B7,none,300,596,80,309,21,43
+qwen,M_prose,none,300,596,0,0,0,17

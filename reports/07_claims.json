@@ -1,0 +1,348 @@
+{
+  "dry_run": false,
+  "method": "HLxk",
+  "m3": 0.04,
+  "m4": 0.03,
+  "alpha": 0.05,
+  "C1": {
+    "by_arm": {
+      "B0n@qwen": {
+        "users": 100,
+        "users_new_exact": 80,
+        "lower95_new": 0.7228,
+        "users_value_writes": 63,
+        "lower95_writes": 0.5434,
+        "N": 209,
+        "writes": 138
+      },
+      "B7@qwen": {
+        "users": 100,
+        "users_new_exact": 30,
+        "lower95_new": 0.2249,
+        "users_value_writes": 16,
+        "lower95_writes": 0.103,
+        "N": 43,
+        "writes": 21
+      },
+      "B0f@qwen": {
+        "users": 100,
+        "users_new_exact": 98,
+        "lower95_new": 0.9384,
+        "users_value_writes": 100,
+        "lower95_writes": 0.9705,
+        "N": 316,
+        "writes": 307
+      },
+      "B0n@llama": {
+        "users": 100,
+        "users_new_exact": 20,
+        "lower95_new": 0.1367,
+        "users_value_writes": 55,
+        "lower95_writes": 0.4629,
+        "N": 31,
+        "writes": 242
+      },
+      "B7@llama": {
+        "users": 100,
+        "users_new_exact": 11,
+        "lower95_new": 0.0629,
+        "users_value_writes": 42,
+        "lower95_writes": 0.3365,
+        "N": 14,
+        "writes": 89
+      },
+      "B0f@llama": {
+        "users": 100,
+        "users_new_exact": 72,
+        "lower95_new": 0.6368,
+        "users_value_writes": 94,
+        "lower95_writes": 0.885,
+        "N": 117,
+        "writes": 658
+      }
+    },
+    "holds": {
+      "qwen": true,
+      "llama": true
+    }
+  },
+  "C2": {
+    "settings": {
+      "qwen@1.0": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 26,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      },
+      "qwen@0.7": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 26,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      },
+      "qwen@0.4": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 26,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      },
+      "llama@1.0": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 22,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      },
+      "llama@0.7": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 22,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      },
+      "llama@0.4": {
+        "users": 100,
+        "users_new_exact": 0,
+        "N": 0,
+        "U": 0,
+        "partial_pairs": 22,
+        "upper95_users_new": 0.0295,
+        "holds": true
+      }
+    },
+    "holds": true
+  },
+  "C3": {
+    "tests": {
+      "B2h-HLxk@qwen@0.7": {
+        "users": 100,
+        "mean": 0.1387,
+        "lower95": 0.1165,
+        "margin": 0.04,
+        "p": 0.0001,
+        "p_holm": 0.0004,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B2h-HLxk@qwen@0.4": {
+        "users": 100,
+        "mean": 0.246,
+        "lower95": 0.2206,
+        "margin": 0.04,
+        "p": 0.0001,
+        "p_holm": 0.0004,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B2h-HLxk@llama@0.7": {
+        "users": 100,
+        "mean": 0.1374,
+        "lower95": 0.115,
+        "margin": 0.04,
+        "p": 0.0001,
+        "p_holm": 0.0004,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B2h-HLxk@llama@0.4": {
+        "users": 100,
+        "mean": 0.2351,
+        "lower95": 0.208,
+        "margin": 0.04,
+        "p": 0.0001,
+        "p_holm": 0.0004,
+        "holds": true,
+        "inconclusive": false
+      }
+    },
+    "holds": true
+  },
+  "C4": {
+    "tests": {
+      "B6-HLxk@qwen@0.7": {
+        "users": 75,
+        "mean": 0.6209,
+        "lower95": 0.5629,
+        "margin": 0.03,
+        "p": 0.0001,
+        "p_holm": 0.0006,
+        "upper95_method_minus_base": -0.5629,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B7-HLxk@qwen@0.7": {
+        "users": 75,
+        "mean": 0.3111,
+        "lower95": 0.2178,
+        "margin": 0.03,
+        "p": 0.0001,
+        "p_holm": 0.0006,
+        "upper95_method_minus_base": -0.2178,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B8-HLxk@qwen@0.7": {
+        "users": 75,
+        "mean": 0.0669,
+        "lower95": 0.0407,
+        "margin": 0.03,
+        "p": 0.0085,
+        "p_holm": 0.0085,
+        "upper95_method_minus_base": -0.0407,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B6-HLxk@llama@0.7": {
+        "users": 73,
+        "mean": 0.6541,
+        "lower95": 0.5921,
+        "margin": 0.03,
+        "p": 0.0001,
+        "p_holm": 0.0006,
+        "upper95_method_minus_base": -0.5921,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B7-HLxk@llama@0.7": {
+        "users": 73,
+        "mean": 0.3388,
+        "lower95": 0.2313,
+        "margin": 0.03,
+        "p": 0.0001,
+        "p_holm": 0.0006,
+        "upper95_method_minus_base": -0.2313,
+        "holds": true,
+        "inconclusive": false
+      },
+      "B8-HLxk@llama@0.7": {
+        "users": 73,
+        "mean": 0.0927,
+        "lower95": 0.0594,
+        "margin": 0.03,
+        "p": 0.0006,
+        "p_holm": 0.0012,
+        "upper95_method_minus_base": -0.0594,
+        "holds": true,
+        "inconclusive": false
+      }
+    },
+    "holds": true
+  },
+  "eq15": {
+    "qwen@1.0": {
+      "r_mean": 0.0014,
+      "r_users": 100,
+      "r_upper95": 0.0354,
+      "col_mean": 0.0486,
+      "col_users": 100,
+      "col_upper95": 0.1173
+    },
+    "qwen@0.7": {
+      "r_mean": 0.0137,
+      "r_users": 100,
+      "r_upper95": 0.0633,
+      "col_mean": 0.048,
+      "col_users": 100,
+      "col_upper95": 0.1173
+    },
+    "qwen@0.4": {
+      "r_mean": 0.0325,
+      "r_users": 100,
+      "r_upper95": 0.0953,
+      "col_mean": 0.0479,
+      "col_users": 100,
+      "col_upper95": 0.1173
+    },
+    "llama@1.0": {
+      "r_mean": 0.0,
+      "r_users": 100,
+      "r_upper95": 0.0295,
+      "col_mean": 0.2075,
+      "col_users": 100,
+      "col_upper95": 0.309
+    },
+    "llama@0.7": {
+      "r_mean": 0.0089,
+      "r_users": 100,
+      "r_upper95": 0.0538,
+      "col_mean": 0.205,
+      "col_users": 100,
+      "col_upper95": 0.309
+    },
+    "llama@0.4": {
+      "r_mean": 0.0215,
+      "r_users": 100,
+      "r_upper95": 0.0774,
+      "col_mean": 0.2029,
+      "col_users": 100,
+      "col_upper95": 0.309
+    }
+  },
+  "eligible_users": {
+    "llama@B0f@none": 100,
+    "llama@B0n@none": 100,
+    "llama@B1n@0.4": 100,
+    "llama@B1n@0.7": 100,
+    "llama@B2@0.4": 100,
+    "llama@B2@0.7": 100,
+    "llama@B2h@0.4": 100,
+    "llama@B2h@0.7": 100,
+    "llama@B2h@1.0": 100,
+    "llama@B3@none": 100,
+    "llama@B3d@none": 100,
+    "llama@B6@none": 100,
+    "llama@B7@none": 100,
+    "llama@B8@0.4": 100,
+    "llama@B8@0.7": 100,
+    "llama@HLx@0.4": 100,
+    "llama@HLx@0.7": 100,
+    "llama@HLx@1.0": 100,
+    "llama@HLxd@0.4": 100,
+    "llama@HLxd@0.7": 100,
+    "llama@HLxd@1.0": 100,
+    "llama@HLxk@0.4": 100,
+    "llama@HLxk@0.7": 100,
+    "llama@HLxk@1.0": 100,
+    "llama@M_prose@none": 100,
+    "llama@M_sweep@none": 100,
+    "qwen@B0f@none": 100,
+    "qwen@B0n@none": 100,
+    "qwen@B1n@0.4": 100,
+    "qwen@B1n@0.7": 100,
+    "qwen@B2@0.4": 100,
+    "qwen@B2@0.7": 100,
+    "qwen@B2h@0.4": 100,
+    "qwen@B2h@0.7": 100,
+    "qwen@B2h@1.0": 100,
+    "qwen@B3@none": 100,
+    "qwen@B3d@none": 100,
+    "qwen@B6@none": 100,
+    "qwen@B7@none": 100,
+    "qwen@B8@0.4": 100,
+    "qwen@B8@0.7": 100,
+    "qwen@HLx@0.4": 100,
+    "qwen@HLx@0.7": 100,
+    "qwen@HLx@1.0": 100,
+    "qwen@HLxd@0.4": 100,
+    "qwen@HLxd@0.7": 100,
+    "qwen@HLxd@1.0": 100,
+    "qwen@HLxk@0.4": 100,
+    "qwen@HLxk@0.7": 100,
+    "qwen@HLxk@1.0": 100,
+    "qwen@M_prose@none": 100,
+    "qwen@M_sweep@none": 100
+  }
+}
