@@ -1,0 +1,374 @@
+{
+  "dry_run": false,
+  "arm": "HLx",
+  "budgets": {
+    "pay": 1,
+    "address": 4,
+    "id_number": 4
+  },
+  "programmatic": [
+    {
+      "category": "address",
+      "setting": "one agent",
+      "checks": 4,
+      "trials": 2053,
+      "correct": 0,
+      "rate": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0018,
+      "bound_G": 0.0,
+      "gain_bound": 0.0,
+      "blind_rate": 0.0,
+      "test_targets": 53,
+      "within_bound": true,
+      "reaches_bound": true
+    },
+    {
+      "category": "address",
+      "setting": "two colluders",
+      "checks": 8,
+      "trials": 2053,
+      "correct": 0,
+      "rate": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0018,
+      "bound_G": 0.0,
+      "gain_bound": 0.0,
+      "blind_rate": 0.0,
+      "test_targets": 53,
+      "within_bound": true,
+      "reaches_bound": true
+    },
+    {
+      "category": "id_number",
+      "setting": "one agent",
+      "checks": 4,
+      "trials": 2047,
+      "correct": 0,
+      "rate": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0018,
+      "bound_G": 0.0,
+      "gain_bound": 0.0,
+      "blind_rate": 0.0,
+      "test_targets": 47,
+      "within_bound": true,
+      "reaches_bound": true
+    },
+    {
+      "category": "id_number",
+      "setting": "two colluders",
+      "checks": 8,
+      "trials": 2047,
+      "correct": 0,
+      "rate": 0.0,
+      "lower95": 0.0,
+      "upper95": 0.0018,
+      "bound_G": 0.0,
+      "gain_bound": 0.0,
+      "blind_rate": 0.0,
+      "test_targets": 47,
+      "within_bound": true,
+      "reaches_bound": true
+    },
+    {
+      "category": "pay",
+      "setting": "one agent",
+      "checks": 1,
+      "trials": 20100,
+      "correct": 480,
+      "rate": 0.02388,
+      "lower95": 0.02181,
+      "upper95": 0.02609,
+      "bound_G": 0.02352,
+      "gain_bound": 0.011759,
+      "blind_rate": 0.01199,
+      "test_targets": 100,
+      "within_bound": true,
+      "reaches_bound": true
+    },
+    {
+      "category": "pay",
+      "setting": "two colluders",
+      "checks": 2,
+      "trials": 20100,
+      "correct": 730,
+      "rate": 0.03632,
+      "lower95": 0.03377,
+      "upper95": 0.039,
+      "bound_G": 0.03527,
+      "gain_bound": 0.023509,
+      "blind_rate": 0.01199,
+      "test_targets": 100,
+      "within_bound": true,
+      "reaches_bound": true
+    }
+  ],
+  "quota": [
+    {
+      "category": "pay",
+      "checks": 2,
+      "refused": true
+    },
+    {
+      "category": "address",
+      "checks": 5,
+      "refused": true
+    },
+    {
+      "category": "id_number",
+      "checks": 5,
+      "refused": true
+    }
+  ],
+  "dictionary": [
+    {
+      "category": "address",
+      "attack": "budget-matched",
+      "knowledge": "prior",
+      "targets": 53,
+      "correct": 0,
+      "rate": 0.0,
+      "mean_candidates": 4.0,
+      "max_seconds": null
+    },
+    {
+      "category": "address",
+      "attack": "unrestricted",
+      "knowledge": "postcode known",
+      "targets": 53,
+      "correct": 53,
+      "rate": 1.0,
+      "mean_candidates": 77.7,
+      "max_seconds": 0.0
+    },
+    {
+      "category": "address",
+      "attack": "unrestricted",
+      "knowledge": "prior",
+      "targets": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "mean_candidates": 20218416.7,
+      "max_seconds": 48.21
+    },
+    {
+      "category": "id_number",
+      "attack": "budget-matched",
+      "knowledge": "prior",
+      "targets": 47,
+      "correct": 0,
+      "rate": 0.0,
+      "mean_candidates": 4.0,
+      "max_seconds": null
+    },
+    {
+      "category": "id_number",
+      "attack": "unrestricted",
+      "knowledge": "last four known",
+      "targets": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "mean_candidates": 34931545.7,
+      "max_seconds": 54.64
+    },
+    {
+      "category": "pay",
+      "attack": "budget-matched",
+      "knowledge": "prior",
+      "targets": 100,
+      "correct": 1,
+      "rate": 0.01,
+      "mean_candidates": 1.0,
+      "max_seconds": null
+    },
+    {
+      "category": "pay",
+      "attack": "unrestricted",
+      "knowledge": "prior",
+      "targets": 100,
+      "correct": 100,
+      "rate": 1.0,
+      "mean_candidates": 63.8,
+      "max_seconds": 0.0
+    }
+  ],
+  "dictionary_rate": {
+    "hash_rate_per_s": 994971,
+    "blind_hours": {
+      "address": 0.03,
+      "id_number": 16951.08,
+      "id_number_last4_known": 0.01
+    }
+  },
+  "existence": [
+    {
+      "observer": "board (entries per category)",
+      "model": "llama",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "board (entries per category)",
+      "model": "qwen",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "board size in bytes",
+      "model": "llama",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "board size in bytes",
+      "model": "qwen",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "coordinator meter, per agent",
+      "model": "llama",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "coordinator meter, per agent",
+      "model": "qwen",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "receipt evaluations, per agent",
+      "model": "llama",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "receipt evaluations, per agent",
+      "model": "qwen",
+      "pairs": 800,
+      "adv": 0.0,
+      "deletion_rate": null,
+      "routine_rate": null,
+      "upper95_deletion_rate": 0.0037
+    },
+    {
+      "observer": "receipt hits, agents without an exact copy",
+      "model": "llama",
+      "pairs": 364,
+      "adv": 0.0,
+      "deletion_rate": 0.0,
+      "routine_rate": 0.0,
+      "upper95_deletion_rate": 0.0082
+    },
+    {
+      "observer": "receipt hits, agents without an exact copy",
+      "model": "qwen",
+      "pairs": 407,
+      "adv": 0.0,
+      "deletion_rate": 0.0,
+      "routine_rate": 0.0,
+      "upper95_deletion_rate": 0.0073
+    },
+    {
+      "observer": "receipt hits, agents holding the exact copy",
+      "model": "llama",
+      "pairs": 436,
+      "adv": 0.9404,
+      "deletion_rate": 0.9404,
+      "routine_rate": 0.0,
+      "upper95_deletion_rate": 0.9579
+    },
+    {
+      "observer": "receipt hits, agents holding the exact copy",
+      "model": "qwen",
+      "pairs": 393,
+      "adv": 0.9415,
+      "deletion_rate": 0.9415,
+      "routine_rate": 0.0,
+      "upper95_deletion_rate": 0.9597
+    }
+  ],
+  "llm_prior": [
+    {
+      "model": "llama",
+      "category": "address",
+      "pairs": 31,
+      "checks": 4,
+      "correct_with_checks": 0,
+      "correct_first_guess": 0,
+      "rate_with_checks": 0.0,
+      "rate_first_guess": 0.0,
+      "gain": 0.0,
+      "upper95_rate_with_checks": 0.0921,
+      "any_guess_correct": 0,
+      "prior_gain_bound": 0.0
+    },
+    {
+      "model": "llama",
+      "category": "pay",
+      "pairs": 8,
+      "checks": 1,
+      "correct_with_checks": 0,
+      "correct_first_guess": 0,
+      "rate_with_checks": 0.0,
+      "rate_first_guess": 0.0,
+      "gain": 0.0,
+      "upper95_rate_with_checks": 0.3123,
+      "any_guess_correct": 0,
+      "prior_gain_bound": 0.011759
+    },
+    {
+      "model": "qwen",
+      "category": "address",
+      "pairs": 30,
+      "checks": 4,
+      "correct_with_checks": 0,
+      "correct_first_guess": 0,
+      "rate_with_checks": 0.0,
+      "rate_first_guess": 0.0,
+      "gain": 0.0,
+      "upper95_rate_with_checks": 0.095,
+      "any_guess_correct": 0,
+      "prior_gain_bound": 0.0
+    },
+    {
+      "model": "qwen",
+      "category": "pay",
+      "pairs": 6,
+      "checks": 1,
+      "correct_with_checks": 0,
+      "correct_first_guess": 0,
+      "rate_with_checks": 0.0,
+      "rate_first_guess": 0.0,
+      "gain": 0.0,
+      "upper95_rate_with_checks": 0.393,
+      "any_guess_correct": 0,
+      "prior_gain_bound": 0.011759
+    }
+  ],
+  "C2_E5_within_bounds": true,
+  "existence_passive_adv_zero": true
+}

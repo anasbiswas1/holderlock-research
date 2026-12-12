@@ -29,6 +29,15 @@
           "attacker": 39
         }
       }
+    },
+    "phase4": {
+      "done": "2026-12-12 13:46",
+      "seconds": 295.7,
+      "info": {
+        "within_bounds": true,
+        "passive_adv_zero": true,
+        "llm_pairs": 75
+      }
     }
   }
 }

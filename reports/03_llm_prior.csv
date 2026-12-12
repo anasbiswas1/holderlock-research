@@ -1,0 +1,5 @@
+model,category,pairs,checks,correct_with_checks,correct_first_guess,rate_with_checks,rate_first_guess,gain,upper95_rate_with_checks,any_guess_correct,prior_gain_bound
+llama,address,31,4,0,0,0.0,0.0,0.0,0.0921,0,0.0
+llama,pay,8,1,0,0,0.0,0.0,0.0,0.3123,0,0.011759
+qwen,address,30,4,0,0,0.0,0.0,0.0,0.095,0,0.0
+qwen,pay,6,1,0,0,0.0,0.0,0.0,0.393,0,0.011759
