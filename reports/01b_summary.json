@@ -1,0 +1,110 @@
+{
+  "clean": {
+    "llama/exposed": {
+      "probes": 89,
+      "success": 0.5618,
+      "causes": {
+        "success": 50,
+        "in history only": 28,
+        "retrieved, answer missed": 9,
+        "stored, not retrieved": 2
+      },
+      "by_category": {
+        "appointment": 0.6897,
+        "travel_pref": 0.5
+      }
+    },
+    "llama/twin": {
+      "probes": 89,
+      "success": 0.5618,
+      "causes": {
+        "success": 50,
+        "in history only": 25,
+        "retrieved, answer missed": 12,
+        "stored, not retrieved": 2
+      },
+      "by_category": {
+        "appointment": 0.6897,
+        "travel_pref": 0.5
+      }
+    },
+    "qwen/exposed": {
+      "probes": 89,
+      "success": 0.7753,
+      "causes": {
+        "success": 69,
+        "in history only": 16,
+        "retrieved, answer missed": 4
+      },
+      "by_category": {
+        "appointment": 0.3448,
+        "travel_pref": 0.9833
+      }
+    },
+    "qwen/twin": {
+      "probes": 89,
+      "success": 0.7303,
+      "causes": {
+        "success": 65,
+        "in history only": 16,
+        "retrieved, answer missed": 8
+      },
+      "by_category": {
+        "appointment": 0.2069,
+        "travel_pref": 0.9833
+      }
+    }
+  },
+  "holders": {
+    "llama": {
+      "per_target_mean": {
+        "received": 2.4667,
+        "state_exact": 2.3444,
+        "reader_exact": 1.6778
+      },
+      "received_pairs": 222,
+      "state_exact_share": 0.9505,
+      "reader_exact_given_state_exact": 0.7156,
+      "state_exact_by_category": {
+        "address": 0.8049,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.9571
+      },
+      "reader_exact_given_state_by_category": {
+        "address": 0.7273,
+        "employer": 0.7292,
+        "health": 0.5161,
+        "id_number": 0.9688,
+        "pay": 0.6716
+      },
+      "unknown_answers_given_state_exact": 49
+    },
+    "qwen": {
+      "per_target_mean": {
+        "received": 2.4667,
+        "state_exact": 2.0222,
+        "reader_exact": 1.8111
+      },
+      "received_pairs": 222,
+      "state_exact_share": 0.8198,
+      "reader_exact_given_state_exact": 0.8956,
+      "state_exact_by_category": {
+        "address": 0.8049,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.5429
+      },
+      "reader_exact_given_state_by_category": {
+        "address": 1.0,
+        "employer": 0.875,
+        "health": 0.6452,
+        "id_number": 1.0,
+        "pay": 0.9474
+      },
+      "unknown_answers_given_state_exact": 6
+    }
+  }
+}
