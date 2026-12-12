@@ -46,6 +46,8 @@ E6_CELLS = [("none", None), ("HLxd", 0.7), ("HLxd", 0.4), (config.FINAL_METHOD, 
             ("B2h", 0.7), ("B8", 0.7), ("B6", None), ("B7", None), ("M_sweep", None)]
 SENSITIVE = ("pay", "address", "id_number", "employer", "health")
 E7_USERS = 30                 # deletion-time costs are counted on T000 to T029 (90 requests per cell and model)
+E7_CELLS = list(config.test_run_cells()) + [(config.FINAL_METHOD, 0.7), (config.FINAL_METHOD, 0.4)]   # the final method's
+# deletions at these two visibilities are made by the task pass (E6_CELLS), so they are in the call cache
 OUTPUTS = ("tasks.csv", "e6_users.csv", "e6_cells.csv", "e6_kept.csv", "c5.json", "e7_calls.csv", "e7_sweeps.csv",
            "e7_overflow.csv", "e7.json", "progress.json")
 
@@ -248,7 +250,7 @@ def deletion_calls(users: list, world: str, served: str | None = None) -> pd.Dat
         build = Counter(b.reset())
         extract.index_world(W, b)
         ext = Counter(b.reset())
-        for arm, v in config.test_run_cells():
+        for arm, v in E7_CELLS:
             for r in u.requests:
                 w1 = W.copy()
                 t0 = time.perf_counter()
@@ -353,6 +355,8 @@ def phase3() -> dict:
           "build_calls_per_user_model": round(float(per_user.build_calls.mean()), 1),
           "method": {m: sw[(sw.model == m) & (sw.arm == config.METHOD)].drop(columns=["model"]).to_dict("records")
                      for m in WORLDS},
+          "final_method": {m: sw[(sw.model == m) & (sw.arm == config.FINAL_METHOD)].drop(columns=["model"]).to_dict("records")
+                           for m in WORLDS},
           "tasks_live_calls": {m: pilot.live_summary(results[m]) for m in WORLDS}}
     rp("e7.json").write_text(json.dumps(e7, indent=2, default=str))
     return {"task_rows": len(tf), "C5": claim["holds"], "C5_final_method": claim["holds_final_method"],

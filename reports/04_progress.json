@@ -1,0 +1,18 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 21:21",
+      "seconds": 614.4,
+      "info": {
+        "qwen": {
+          "live": {
+            "behavioural": 5332
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    }
+  }
+}

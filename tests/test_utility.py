@@ -65,7 +65,10 @@ def test_task_pass_c5_and_costs(dry):
     claim = utility.c5(us)
     assert f"{config.METHOD}@qwen@0.7" in claim["tests"] and set(claim["holds"]) == set(utility.WORLDS)
     calls = utility.deletion_calls(users[:2], "qwen", "qwen")
-    assert set(calls.arm) == {a for a, _ in config.test_run_cells()}
+    assert set(calls.arm) == {a for a, _ in utility.E7_CELLS} and config.FINAL_METHOD in set(calls.arm)
+    cached = utility.deletion_calls(users[:2], "qwen", None)  # no server: the final method's deletions are cached
+    assert len(cached) == len(calls) and (cached[cached.arm == config.FINAL_METHOD].llm_calls.values
+                                          == calls[calls.arm == config.FINAL_METHOD].llm_calls.values).all()
     assert (calls[calls.arm.isin(["B2h", "B8", "HLxd", "B6"])].llm_calls == 0).all()
     assert (calls[calls.arm == "B0n"].llm_calls > 0).all()
     assert (calls[calls.arm == "HLxd"].evaluations > 0).all()
