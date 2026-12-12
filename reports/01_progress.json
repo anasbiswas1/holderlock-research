@@ -64,6 +64,18 @@
         },
         "validation_states": 960
       }
+    },
+    "phase4": {
+      "done": "2026-12-12 00:33",
+      "seconds": 177.0,
+      "info": {
+        "decision": {
+          "decision": "dig",
+          "why": "gates failed: qwen:clean_task, qwen:mean_holders, llama:clean_task, llama:mean_holders, twin_gap"
+        },
+        "gates_pass": false,
+        "rows": 2160
+      }
     }
   }
 }

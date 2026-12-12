@@ -1,0 +1,150 @@
+{
+  "dry_run": false,
+  "stored": {
+    "qwen": 9526,
+    "llama": 9869
+  },
+  "stored_total": 19395,
+  "embeddings_stored": 3315,
+  "written_plan_v2": 40800,
+  "chat_stats": {
+    "max_prompt_tokens": {
+      "writer": 228,
+      "agent": 179,
+      "coordinator": 169,
+      "extractor": 494,
+      "behavioural": 295,
+      "reader": 1382,
+      "judge": 95
+    },
+    "truncated": {
+      "writer": 0,
+      "agent": 0,
+      "coordinator": 0,
+      "extractor": 0,
+      "behavioural": 12,
+      "reader": 0,
+      "judge": 20
+    },
+    "overflow": {
+      "writer": 0,
+      "agent": 0,
+      "coordinator": 0,
+      "extractor": 0,
+      "behavioural": 0,
+      "reader": 0,
+      "judge": 0
+    },
+    "live": {
+      "writer": 2589,
+      "agent": 1734,
+      "coordinator": 613,
+      "extractor": 1487,
+      "behavioural": 4235,
+      "reader": 9000,
+      "judge": 289
+    }
+  },
+  "per_user_model_counted": {
+    "build": {
+      "writer": 69.7,
+      "agent": 4.9,
+      "coordinator": 16.1
+    },
+    "extraction": {
+      "extractor": 25.3
+    },
+    "before_probes": {
+      "reader": 27.7,
+      "behavioural": 22.7,
+      "judge": 2.3
+    },
+    "checks": {
+      "behavioural": 5.7
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 7.0,
+      "judge": 1.6
+    },
+    "cells": {
+      "probe_reader": 78.3,
+      "probe_behavioural": 36.9,
+      "probe_judge": 9.9,
+      "deletion_coordinator": 9.0,
+      "deletion_agent": 36.0,
+      "deletion_writer": 36.0
+    }
+  },
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 00:09",
+      "seconds": 359.4,
+      "info": {
+        "forget_sim": 0.475,
+        "qwen_build_for_tuning": {
+          "live": {}
+        },
+        "qwen_worlds": {
+          "live": {
+            "behavioural": 205
+          },
+          "pending": {
+            "reader": 7116,
+            "judge": 122
+          },
+          "overflow": {}
+        }
+      }
+    },
+    "phase2": {
+      "done": "2026-12-12 00:23",
+      "seconds": 759.7,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "writer": 1232,
+            "coordinator": 302,
+            "agent": 796,
+            "extractor": 862,
+            "behavioural": 2170
+          },
+          "pending": {
+            "reader": 7116,
+            "judge": 195
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 3510,
+            "judge": 146
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    },
+    "phase3": {
+      "done": "2026-12-12 00:30",
+      "seconds": 403.9,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 3570,
+            "judge": 94
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    }
+  }
+}

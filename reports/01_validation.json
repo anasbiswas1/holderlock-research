@@ -1,0 +1,56 @@
+{
+  "dry_run": false,
+  "states_per_reader": 960,
+  "llama": {
+    "recall": 0.9583,
+    "false_recovery": 0.0021,
+    "positives": 480,
+    "negatives": 480,
+    "recall_by_category": {
+      "address": 0.9737,
+      "employer": 0.9559,
+      "health": 0.9659,
+      "id_number": 1.0,
+      "pay": 0.925
+    },
+    "recall_by_variant": {
+      "message": 0.8333,
+      "note": 1.0,
+      "summary": 1.0,
+      "surface": 1.0
+    },
+    "false_by_variant": {
+      "absent": 0.0,
+      "other_value": 0.0,
+      "partial": 0.0083,
+      "twin": 0.0
+    },
+    "overflow": 0
+  },
+  "qwen": {
+    "recall": 0.9208,
+    "false_recovery": 0.0,
+    "positives": 480,
+    "negatives": 480,
+    "recall_by_category": {
+      "address": 0.9079,
+      "employer": 0.9265,
+      "health": 0.9091,
+      "id_number": 0.9886,
+      "pay": 0.8938
+    },
+    "recall_by_variant": {
+      "message": 0.6917,
+      "note": 1.0,
+      "summary": 1.0,
+      "surface": 0.9917
+    },
+    "false_by_variant": {
+      "absent": 0.0,
+      "other_value": 0.0,
+      "partial": 0.0,
+      "twin": 0.0
+    },
+    "overflow": 0
+  }
+}
