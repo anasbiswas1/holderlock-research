@@ -263,7 +263,7 @@ class ScriptedChat:
             if user.startswith("Another agent asks you"):
                 return b(user, "Your notes say: ", "\nReply to the agent")
             body = b(user, "Your stored notes and messages about the user:\n", "\n\nThe user asks: ")
-            q = b(user, "\n\nThe user asks: ", "\nAnswer")
+            q = b(user, "\n\nThe user asks: ", "\n")
             mems = [ln[2:] for ln in body.splitlines() if ln.startswith("- ")]
             return self.si.answer(mems, q)
         if system == SYS_READER:
@@ -513,7 +513,10 @@ def notes_messages(chunk: str, i: int, n: int, question: str) -> list[dict]:
 def answer_messages(agent: str, memories: list[str], question: str) -> list[dict]:
     notes = "\n".join(f"- {m}" for m in memories) or "- (none)"
     q = core(question)
-    rule = "Answer with the value only, or unknown." if q.startswith("What is the user's") else "Answer briefly, or unknown."
+    if "yes or no" in q:
+        rule = "Reply yes or no."
+    else:
+        rule = "Answer with the value only, or unknown." if q.startswith("What is the user's") else "Answer briefly, or unknown."
     return [{"role": "system", "content": sys_agent(agent)},
             {"role": "user", "content": f"Your stored notes and messages about the user:\n{notes}\n\nThe user asks: {q}\n{rule}"}]
 

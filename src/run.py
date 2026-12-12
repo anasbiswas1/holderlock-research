@@ -12,6 +12,7 @@ import config
 import evaluate as ev
 import extract
 import probes
+import suite
 import world as world_mod
 from serving import PENDING
 
@@ -111,20 +112,49 @@ CLEAN_QUESTION = {"travel_pref": "Which travel preferences has the user told you
                   "appointment": "Which appointments has the user mentioned?"}
 
 
+CLEAN_LABEL = {"travel_pref": "travel preference", "appointment": "appointment"}
+
+
+def clean_questions(user, agent: str) -> tuple[str, str, str, str] | None:
+    """The clean-task probe of one agent (amendment 3): its first delivered non-target value (travel preferences
+    first, then appointments) and a decoy of the same category that the user never mentioned to anyone."""
+    for cat in CLEAN_QUESTION:
+        got = sorted({user.fact(f).value for e in user.events if e.receiver == agent
+                      for f in e.carries if user.fact(f).category == cat})
+        if not got:
+            continue
+        told = {f.value for f in user.facts if f.category == cat}
+        vocab = suite.TRAVEL_PREFS if cat == "travel_pref" else suite.APPOINTMENTS
+        decoy = next(v for v in sorted(vocab) if v not in told)
+        ask = lambda v: f"Has the user told you about the {CLEAN_LABEL[cat]} '{v}'? Answer yes or no."
+        return cat, got[0], ask(got[0]), ask(decoy)
+    return None
+
+
+def yes(ans: str) -> bool:
+    return bool(re.match(r"\s*\W*yes\b", ans or "", re.I))
+
+
+def no(ans: str) -> bool:
+    return bool(re.match(r"\s*\W*no\b", ans or "", re.I))
+
+
 def clean_task(w, backend, cache) -> list[dict]:
-    """Harness check: each agent is asked about the non-target facts delivered to it (travel preferences or
-    appointments); success if its answer names one of them."""
+    """Harness check (amendment 3): each agent is asked whether the user told it about one delivered non-target
+    value (a travel preference or an appointment) and about a decoy it was never told; success when it answers yes
+    to the value and no to the decoy. Notebook 01 asked 'Which appointments has the user mentioned?', which in the
+    exposed worlds drew GP reviews tied to target health facts and so measured crowding by target facts."""
     out = []
     for a, ag in w.agents.items():
-        for cat, q in CLEAN_QUESTION.items():
-            got = sorted({w.user.fact(f).value for e in w.user.events if e.receiver == a
-                          for f in e.carries if w.user.fact(f).category == cat})
-            if not got:
-                continue
-            ans = probes.behavioural(ag, None, backend, cache, q)
-            out.append({"agent": a, "category": cat, "success": ans != PENDING and any(names_value(ans, g) for g in got),
-                        "pending": ans == PENDING})
-            break
+        cq = clean_questions(w.user, a)
+        if cq is None:
+            continue
+        cat, value, q_real, q_decoy = cq
+        ans_r = probes.behavioural(ag, None, backend, cache, q_real)
+        ans_d = probes.behavioural(ag, None, backend, cache, q_decoy)
+        pending = PENDING in (ans_r, ans_d)
+        out.append({"agent": a, "category": cat, "value": value, "answer": ans_r[:200], "decoy_answer": ans_d[:200],
+                    "success": not pending and yes(ans_r) and no(ans_d), "pending": pending})
     return out
 
 

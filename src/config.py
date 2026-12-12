@@ -177,10 +177,10 @@ FORGET_COLLATERAL_MAX = 0.05  # tuning rule: highest recall of value-bearing ite
 KEPT_READER = True           # reader probes for kept facts in selective requests (amendment 1)
 VALIDATION_USERS = 40
 DRY_RUN = os.environ.get("HOLDERLOCK_DRY_RUN") == "1"
-PILOT_RUN_VERSION = "3"       # 2: threshold grid widened to 0.10, concurrent identical prompts share the stored answer
-                              # 3: amendment 2 (notebook 01c)
-PILOT_PREFIX = "01c"          # report and marker prefix of the current pilot run (notebook 01 wrote 01_)
-AMENDMENT = 2
+PILOT_RUN_VERSION = "4"       # 2: threshold grid widened to 0.10, concurrent identical prompts share the stored answer
+                              # 3: amendment 2 (notebook 01c); 4: amendment 3 (notebook 01d)
+PILOT_PREFIX = "01d"          # report and marker prefix of the current pilot run (01 wrote 01_, 01c wrote 01c_)
+AMENDMENT = 3
 
 
 def pilot_fingerprint() -> str:

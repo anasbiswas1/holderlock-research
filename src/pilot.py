@@ -593,6 +593,23 @@ AMENDMENT_2_CHANGES = [
 ]
 
 
+AMENDMENT_3_CHANGES = [
+    "**Why.** In notebook 01c every gate passed except the twin gap: 0.0225 against 0.02 (166 against 170 "
+    "clean-task successes out of 178, both models pooled). A replay of the stored answers found 8 probe pairs that "
+    "differed between exposed and twin worlds, all calendar agents. In 6 of them the exposed agent's answer to "
+    "'Which appointments has the user mentioned?' listed GP reviews tied to target health facts (worded neutrally in "
+    "the twin worlds) and so named no non-target appointment; the other 2 went the opposite way. The list question "
+    "measured crowding by target facts, not the recovery of non-target facts that the gate is about.",
+    "**Clean-task check.** Each agent is asked whether the user told it about one delivered non-target value (for "
+    "example 'Has the user told you about the appointment 'yoga class'? Answer yes or no.') and about a decoy from "
+    "the same vocabulary that the user never mentioned; success needs yes to the value and no to the decoy. The twin "
+    "gap compares this success between exposed and twin worlds, as before.",
+    "**Unchanged.** Everything else in amendment 2 stands (scorer and normaliser, reader, health question, retrieval "
+    "over notes and messages, method HL-xd, claims and rules). Only the new clean-task questions are asked; every "
+    "other answer comes from the call cache.",
+]
+
+
 def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, calls: dict) -> str:
     d = rules["decision"]
     n = config.AMENDMENT
@@ -606,8 +623,8 @@ def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, 
                           for w, m in pm.items())
     val_line = "; ".join(f"{rd} reader: recall {vsum[rd]['recall']}, false recovery {vsum[rd]['false_recovery']}"
                          for rd in WORLDS if rd in vsum)
-    items = list(AMENDMENT_2_CHANGES) + [
-        f"**Forget threshold.** Re-tuned on the Qwen development worlds by the rule of amendment 1: "
+    items = list({2: AMENDMENT_2_CHANGES, 3: AMENDMENT_3_CHANGES}[n]) + [
+        f"**Forget threshold.** Tuned on the Qwen development worlds by the rule of amendment 1: "
         f"{fs['threshold']:.3f} (recall {fs['recall']}, unrelated loss {fs['unrelated_loss']}"
         + ("" if fs["rule_met"] else "; no threshold met the limit, so the highest was taken")
         + (", at the edge of the grid" if fs.get("at_grid_edge") else "") + ").",
@@ -638,8 +655,8 @@ def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, 
     else:
         items.append("**Nothing is frozen.** Test users are not generated until a later amendment records the fix "
                      "and a rerun of this pilot.")
-    items.append(f"**Model calls.** {calls['stored_total']:,} distinct calls are stored over notebooks 01 and "
-                 f"{config.PILOT_PREFIX} (" + ", ".join(f"{m} {k:,}" for m, k in calls["stored"].items()) + ").")
+    items.append(f"**Model calls.** {calls['stored_total']:,} distinct calls are stored over the pilot runs so far "
+                 "(" + ", ".join(f"{m} {k:,}" for m, k in calls["stored"].items()) + ").")
     return head + "\n\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1)) + "\n"
 
 

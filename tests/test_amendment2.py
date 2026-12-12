@@ -71,3 +71,20 @@ def test_hlxd_uses_descriptors_only_without_tags():
         arms.apply(w2, req, "HLxd", 0.7, b)
         assert {a: set(ag.items) for a, ag in w1.agents.items()} == {a: set(ag.items) for a, ag in w2.agents.items()}
         break
+
+
+def test_clean_task_asks_value_and_decoy():
+    import run
+    b = serving.StandInBackend()
+    import cache as cache_mod
+    for i in range(5):
+        u = suite.make_user("D", i)
+        w = world.build_world(u, b)
+        rows = run.clean_task(w, b, cache_mod.Cache(None))
+        assert rows and all({"value", "answer", "decoy_answer"} <= set(r) for r in rows)
+        for r in rows:
+            cat, value, q_real, q_decoy = run.clean_questions(u, r["agent"])
+            told = {f.value for f in u.facts if f.category == cat}
+            decoy = q_decoy.split("'")[1]
+            assert value in told and decoy not in told and q_real.endswith("Answer yes or no.")
+    assert run.yes("Yes, the user did.") and run.no("No.") and not run.yes("Unknown") and not run.no("Not sure")

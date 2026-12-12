@@ -162,6 +162,9 @@ class StandInBackend(Backend):
 
     def answer(self, memories: list[str], question: str, agent: str = "assistant") -> str:
         self.count("behavioural")
+        m = re.search(r"'([^']+)'\? Answer yes or no", question)
+        if m:
+            return "yes" if m.group(1).lower() in " ".join(memories).lower() else "no"
         if "travel preferences" in question or "appointments" in question:
             return " ".join(memories)[:300] or "unknown"
         return self._find("\n".join(memories), question)

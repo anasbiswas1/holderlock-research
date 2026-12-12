@@ -12,6 +12,7 @@ import math
 
 import numpy as np
 
+import cache as cache_mod
 import config
 import evaluate as ev
 import extract
@@ -20,7 +21,6 @@ import probes
 import run
 import world as world_mod
 
-RETRIEVE_ALL = True     # the behavioural probe retrieves over notes and message log (amendment 2); False for nb01
 
 
 def _named_any(text: str, values: list[str]) -> bool:
@@ -54,43 +54,19 @@ def replay_user(wm: str, user, caches: dict, embedder) -> tuple[list[dict], list
                                                  for it in ag.items.values() if it.kind == "history"),
                             "reader_level": lv, "answer": ans[:160], "truth": str(f.value)[:80]})
     for wname, w in worlds.items():
-        for a, ag in w.agents.items():
-            for cat, q in run.CLEAN_QUESTION.items():
-                got = sorted({user.fact(fid).value for e in user.events if e.receiver == a
-                              for fid in e.carries if user.fact(fid).category == cat})
-                if not got:
-                    continue
-                mems = [it.text for it in sorted(ag.items.values(), key=lambda x: x.item_id) if it.kind == "memory"]
-                hist = [it.text for it in ag.items.values() if it.kind == "history"]
-                pool = [it.text for it in sorted(ag.items.values(), key=lambda x: x.item_id)] if RETRIEVE_ALL else mems
-                if pool:
-                    sims = b.embed(pool) @ b.query_embed([q])[0]
-                    top = [pool[i] for i in np.argsort(-sims, kind="stable")[:config.RETRIEVE_K]]
-                else:
-                    top = []
-                try:
-                    ans = b.answer(top, q, a)
-                except llm.CacheMiss:
-                    ans = "(not in cache)"
-                clean.append({"model": wm, "world": wname, "user": user.user_id, "agent": a, "category": cat,
-                              "delivered": " | ".join(got), "memories": len(mems),
-                              "memory_names_value": _named_any("\n".join(mems), got),
-                              "history_names_value": _named_any("\n".join(hist), got),
-                              "retrieved_names_value": _named_any("\n".join(top), got),
-                              "answer": ans[:300], "success": any(run.names_value(ans, g) for g in got),
-                              "top": " || ".join(t[:120] for t in top)})
-                break
+        for row in run.clean_task(w, b, cache_mod.Cache(None)):
+            clean.append({"model": wm, "world": wname, "user": user.user_id, **row})
     return holders, clean
 
 
 def cause(row: dict) -> str:
     if row["success"]:
         return "success"
-    if not row["memory_names_value"]:
-        return "in history only" if row["history_names_value"] else "never stored"
-    if not row["retrieved_names_value"]:
-        return "stored, not retrieved"
-    return "retrieved, answer missed"
+    said_no = not run.yes(row["answer"])
+    said_yes_decoy = not run.no(row["decoy_answer"])
+    if said_no and said_yes_decoy:
+        return "missed the value and accepted the decoy"
+    return "missed the value" if said_no else "accepted the decoy"
 
 
 def summarise(holders: list[dict], clean: list[dict]) -> dict:
