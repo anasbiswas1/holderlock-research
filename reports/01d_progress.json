@@ -17,6 +17,25 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 09:46",
+      "seconds": 339.8,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "behavioural": 312
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {},
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
     }
   }
 }
