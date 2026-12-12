@@ -20,6 +20,34 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 11:44",
+      "seconds": 2949.7,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "writer": 3083,
+            "coordinator": 871,
+            "extractor": 2628,
+            "behavioural": 13490,
+            "agent": 2095
+          },
+          "pending": {
+            "reader": 41317,
+            "judge": 4071
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 15436,
+            "judge": 2470
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
