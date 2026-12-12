@@ -1,0 +1,25 @@
+{
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 23:00",
+      "seconds": 572.9,
+      "info": {
+        "test": {
+          "live": {
+            "behavioural": 89
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "confirm": {
+          "live": {
+            "behavioural": 124
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    }
+  },
+  "dry_run": false
+}
