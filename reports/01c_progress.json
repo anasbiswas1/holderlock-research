@@ -20,6 +20,31 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 08:39",
+      "seconds": 706.2,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "behavioural": 2768
+          },
+          "pending": {
+            "reader": 8100,
+            "judge": 616
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 3369,
+            "judge": 576
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
     }
   }
 }
