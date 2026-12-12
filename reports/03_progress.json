@@ -9,6 +9,16 @@
         "dictionary_rows": 359,
         "existence_rows": 1600
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 13:35",
+      "seconds": 300.6,
+      "info": {
+        "pairs": 36,
+        "live": {
+          "attacker": 36
+        }
+      }
     }
   }
 }
