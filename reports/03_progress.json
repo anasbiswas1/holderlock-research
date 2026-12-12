@@ -19,6 +19,16 @@
           "attacker": 36
         }
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 13:41",
+      "seconds": 335.8,
+      "info": {
+        "pairs": 39,
+        "live": {
+          "attacker": 39
+        }
+      }
     }
   }
 }
