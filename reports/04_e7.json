@@ -1,0 +1,158 @@
+{
+  "dry_run": false,
+  "board_bytes": 1448,
+  "slots_per_category": 4,
+  "budgets": {
+    "pay": 1,
+    "address": 4,
+    "id_number": 4,
+    "employer": 0,
+    "health": 0
+  },
+  "extraction_calls_per_user_model": 24.3,
+  "build_calls_per_user_model": 43.6,
+  "method": {
+    "qwen": [
+      {
+        "arm": "HLxd",
+        "v": "0.4",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.030515555555555556,
+        "seconds_max": 0.0658
+      },
+      {
+        "arm": "HLxd",
+        "v": "0.7",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.03901555555555555,
+        "seconds_max": 0.0879
+      },
+      {
+        "arm": "HLxd",
+        "v": "1.0",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.050834444444444446,
+        "seconds_max": 0.0963
+      }
+    ],
+    "llama": [
+      {
+        "arm": "HLxd",
+        "v": "0.4",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.032368888888888885,
+        "seconds_max": 0.072
+      },
+      {
+        "arm": "HLxd",
+        "v": "0.7",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.04179111111111111,
+        "seconds_max": 0.0917
+      },
+      {
+        "arm": "HLxd",
+        "v": "1.0",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.05216333333333333,
+        "seconds_max": 0.1019
+      }
+    ]
+  },
+  "final_method": {
+    "qwen": [
+      {
+        "arm": "HLxk",
+        "v": "0.4",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.03295777777777778,
+        "seconds_max": 0.0695
+      },
+      {
+        "arm": "HLxk",
+        "v": "0.7",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.04353111111111111,
+        "seconds_max": 0.1011
+      }
+    ],
+    "llama": [
+      {
+        "arm": "HLxk",
+        "v": "0.4",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.035207777777777775,
+        "seconds_max": 0.0938
+      },
+      {
+        "arm": "HLxk",
+        "v": "0.7",
+        "requests": 90,
+        "llm_calls": 0.0,
+        "coordinator": 0.0,
+        "agent": 0.0,
+        "writer": 0.0,
+        "evaluations": 36.0,
+        "seconds": 0.04693,
+        "seconds_max": 0.1061
+      }
+    ]
+  },
+  "tasks_live_calls": {
+    "qwen": {
+      "live": {},
+      "pending": {},
+      "overflow": {}
+    },
+    "llama": {
+      "live": {},
+      "pending": {},
+      "overflow": {}
+    }
+  }
+}

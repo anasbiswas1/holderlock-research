@@ -26,6 +26,22 @@
           "overflow": {}
         }
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 21:46",
+      "seconds": 776.6,
+      "info": {
+        "task_rows": 35320,
+        "C5": {
+          "qwen": false,
+          "llama": true
+        },
+        "C5_final_method": {
+          "qwen": false,
+          "llama": true
+        },
+        "e7_rows": 4500
+      }
     }
   }
 }

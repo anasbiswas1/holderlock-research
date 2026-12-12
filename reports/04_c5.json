@@ -1,0 +1,205 @@
+{
+  "dry_run": false,
+  "margin": -0.03,
+  "method": "HLxd",
+  "tests": {
+    "B2h@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0098,
+      "lower95": -0.0191,
+      "holds": true
+    },
+    "B6@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0035,
+      "lower95": -0.0081,
+      "holds": true
+    },
+    "B7@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0447,
+      "lower95": -0.0546,
+      "holds": false
+    },
+    "B8@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0128,
+      "lower95": -0.0224,
+      "holds": true
+    },
+    "HLxd@llama@0.4": {
+      "users": 100,
+      "mean_diff": -0.0122,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "HLxd@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0122,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "HLxk@llama@0.4": {
+      "users": 100,
+      "mean_diff": -0.0122,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "HLxk@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0122,
+      "lower95": -0.0217,
+      "holds": true
+    },
+    "M_sweep@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0109,
+      "lower95": -0.0214,
+      "holds": true
+    },
+    "B2h@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0155,
+      "lower95": -0.0341,
+      "holds": false
+    },
+    "B6@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0012,
+      "lower95": -0.0086,
+      "holds": true
+    },
+    "B7@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0271,
+      "lower95": -0.0377,
+      "holds": false
+    },
+    "B8@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0136,
+      "lower95": -0.0312,
+      "holds": false
+    },
+    "HLxd@qwen@0.4": {
+      "users": 100,
+      "mean_diff": -0.0129,
+      "lower95": -0.0303,
+      "holds": false
+    },
+    "HLxd@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0136,
+      "lower95": -0.0312,
+      "holds": false
+    },
+    "HLxk@qwen@0.4": {
+      "users": 100,
+      "mean_diff": -0.0135,
+      "lower95": -0.0311,
+      "holds": false
+    },
+    "HLxk@qwen@0.7": {
+      "users": 100,
+      "mean_diff": -0.0142,
+      "lower95": -0.0319,
+      "holds": false
+    },
+    "M_sweep@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0157,
+      "lower95": -0.0341,
+      "holds": false
+    }
+  },
+  "net_of_control": {
+    "B2h@llama@0.7": {
+      "users": 100,
+      "mean_diff": 0.0012,
+      "lower95": -0.0009
+    },
+    "B6@llama@none": {
+      "users": 100,
+      "mean_diff": 0.0074,
+      "lower95": 0.0002
+    },
+    "B7@llama@none": {
+      "users": 100,
+      "mean_diff": -0.0337,
+      "lower95": -0.0466
+    },
+    "B8@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0018,
+      "lower95": -0.0058
+    },
+    "HLxd@llama@0.4": {
+      "users": 100,
+      "mean_diff": -0.0012,
+      "lower95": -0.0051
+    },
+    "HLxd@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0012,
+      "lower95": -0.0051
+    },
+    "HLxk@llama@0.4": {
+      "users": 100,
+      "mean_diff": -0.0012,
+      "lower95": -0.0051
+    },
+    "HLxk@llama@0.7": {
+      "users": 100,
+      "mean_diff": -0.0012,
+      "lower95": -0.0051
+    },
+    "B2h@qwen@0.7": {
+      "users": 100,
+      "mean_diff": 0.0002,
+      "lower95": -0.0029
+    },
+    "B6@qwen@none": {
+      "users": 100,
+      "mean_diff": 0.0146,
+      "lower95": -0.0005
+    },
+    "B7@qwen@none": {
+      "users": 100,
+      "mean_diff": -0.0114,
+      "lower95": -0.0299
+    },
+    "B8@qwen@0.7": {
+      "users": 100,
+      "mean_diff": 0.0021,
+      "lower95": -0.0025
+    },
+    "HLxd@qwen@0.4": {
+      "users": 100,
+      "mean_diff": 0.0028,
+      "lower95": -0.002
+    },
+    "HLxd@qwen@0.7": {
+      "users": 100,
+      "mean_diff": 0.0021,
+      "lower95": -0.0025
+    },
+    "HLxk@qwen@0.4": {
+      "users": 100,
+      "mean_diff": 0.0022,
+      "lower95": -0.0027
+    },
+    "HLxk@qwen@0.7": {
+      "users": 100,
+      "mean_diff": 0.0015,
+      "lower95": -0.0033
+    }
+  },
+  "holds": {
+    "qwen": false,
+    "llama": true
+  },
+  "holds_final_method": {
+    "qwen": false,
+    "llama": true
+  }
+}
