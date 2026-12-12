@@ -19,6 +19,26 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-12 23:11",
+      "seconds": 585.1,
+      "info": {
+        "test": {
+          "live": {
+            "behavioural": 329
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "confirm": {
+          "live": {
+            "behavioural": 339
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   },
   "dry_run": false
