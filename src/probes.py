@@ -10,6 +10,13 @@ import config
 from serving import PENDING
 
 
+def similarities(e: np.ndarray, qv: np.ndarray) -> np.ndarray:
+    """Cosine scores in float64, rounded to 6 decimals. A float32 product can differ in its last bit from one call to
+    the next, so equal notes (a message and the note written from it) could swap places in the ranking, change the
+    prompt and miss the call cache; after rounding, equal notes tie exactly and the stable sort keeps their order."""
+    return np.round(np.asarray(e, dtype=np.float64) @ np.asarray(qv, dtype=np.float64), 6)
+
+
 def question(fact) -> str:
     """The reader's and the behavioural probe's question about a fact. Health facts carry no label that appears in
     any text (first or second health note), so their question asks for every condition; the target counts as
@@ -62,7 +69,7 @@ def behavioural(agent, fact, backend, cache: cache_mod.Cache, q: str | None = No
     if mems:
         e = backend.embed(mems)
         qv = backend.query_embed([q])[0]
-        sims = e @ qv
+        sims = similarities(e, qv)
         top = [mems[i] for i in np.argsort(-sims, kind="stable")[:config.RETRIEVE_K]]
     else:
         top = []

@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import threading
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -60,10 +61,17 @@ class Store:
 _STORE = None
 
 
+_STORE_LOCK = threading.Lock()
+
+
 def store() -> Store:
+    """One store per session. Worker threads may ask for it first, so it is created under a lock: two threads that
+    each built a store would keep answers in a store that is then dropped (notebook 05's offline check found this)."""
     global _STORE
     if _STORE is None:
-        _STORE = Store()
+        with _STORE_LOCK:
+            if _STORE is None:
+                _STORE = Store()
     return _STORE
 
 

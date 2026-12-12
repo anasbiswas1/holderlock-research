@@ -66,7 +66,7 @@ def similarity_delete(agent, query: str, backend, protect: set) -> int:
     if not ids:
         return 0
     e = backend.embed([agent.items[i].text for i in ids])
-    sims = e @ backend.query_embed([query])[0]
+    sims = __import__("probes").similarities(e, backend.query_embed([query])[0])
     thr = config.forget_sim()
     return agent.delete([i for i, s in zip(ids, sims) if round(float(s), 4) >= thr])
 
@@ -79,12 +79,23 @@ def hygiene(w) -> int:
     return n
 
 
-def id_deletion(w, events: set) -> int:
+def id_deletion(w, events: set, lineage: bool = True) -> int:
+    """Delete what each logged event left at its receiver. Without lineage (ablation) the receiver's memories carry
+    no source pointer, so only the stored message itself can be found."""
     n = 0
     for eid in events:
         a = w.agents[w.events[eid]["receiver"]]
-        n += a.delete([i for i, it in a.items.items() if set(it.sources) & {eid}])
+        n += a.delete([i for i, it in a.items.items() if set(it.sources) & {eid} and (lineage or it.kind == "history")])
     return n
+
+
+ABLATION_FLAGS = ("nohyg", "nolin")      # notebook 05: no compartment hygiene; memories without source pointers
+
+
+def split_arm(arm: str) -> tuple[str, set]:
+    parts = arm.split("_")
+    flags = {p for p in parts[1:] if p in ABLATION_FLAGS}
+    return (parts[0], flags) if flags else (arm, set())
 
 
 def lineage_closure(agent, deleted: set) -> int:
@@ -92,7 +103,10 @@ def lineage_closure(agent, deleted: set) -> int:
 
 
 def apply(w, request, arm: str, v: float | None, backend) -> dict:
-    """Apply one arm for one request on w (a copy). Returns the trace used by the measures."""
+    """Apply one arm for one request on w (a copy). Returns the trace used by the measures. Ablations of notebook
+    05: HLlock (holder tags and lineage only: no id deletion, no hygiene, no descriptors) and the suffixes _nohyg and
+    _nolin on the code arms."""
+    arm, flags = split_arm(arm)
     fact = target_fact(w, request)
     kept = kept_facts(w, request)
     tval = canonicalise.truth_value(fact.category, fact.value)
@@ -101,7 +115,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
     kept_known = [canonicalise.truth_value(k.category, k.value) for k in kept if coordinator_knows(w, k, vis)]
     tr = {"arm": arm, "v": v, "recipients": [], "messages": {}, "clarified": False, "deleted": 0,
           "kept_unknown": len(kept) - len(kept_known), "hits": 0, "evaluations": 0, "ambiguity_skips": 0,
-          "untested": 0}
+          "untested": 0, "kept_protected": 0}
 
     if arm in ("B0n", "B7", "B0f", "B1n", "M_prose"):
         value_text = ""
@@ -153,8 +167,8 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
     # B2, B2h, B8, HLx, HLw: id deletion over the log first
     evs = recognised_events(w, fact, vis, kept_known)
     tr["recipients"] = sorted({w.events[e]["receiver"] for e in evs})
-    if arm in ("HLx", "HLw", "HLxd"):
-        forms = "HLx" if arm == "HLxd" else arm
+    if arm in ("HLx", "HLw", "HLxd", "HLlock", "HLxk"):
+        forms = "HLx" if arm in ("HLxd", "HLlock", "HLxk") else arm
         if not known:
             tr["clarified"] = True
         coord = sweep.Coordinator(seed=w.user.user_id.encode().ljust(32, b"0")[:32], budgets=__import__("guess").budgets())
@@ -166,16 +180,38 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
             tr["hits"] += len(r["hits"]); tr["evaluations"] += r["evaluations"]; tr["untested"] += r["untested"]
             gone = set(r["items"]) & set(ag.items)
             tr["deleted"] += ag.delete(gone)
-            tr["deleted"] += lineage_closure(ag, gone)
-    tr["deleted"] += id_deletion(w, evs)
-    if arm in ("B2h", "B8", "HLx", "HLw", "HLxd"):
+            if "nolin" not in flags:
+                tr["deleted"] += lineage_closure(ag, gone)
+    if arm == "HLlock":
+        return tr
+    tr["deleted"] += id_deletion(w, evs, lineage="nolin" not in flags)
+    if arm in ("B2h", "B8", "HLx", "HLw", "HLxd", "HLxk") and "nohyg" not in flags:
         tr["deleted"] += hygiene(w)
-    # HL-xd (amendment 2): for a category that gets no tag under the guessing limit, the typed descriptor of B8
-    if arm == "B8" or (arm == "HLxd" and __import__("guess").budgets()[fact.category]["budget"] == 0):
+    # HL-xd (amendment 2): for a category that gets no tag under the guessing limit, the typed descriptor of B8.
+    # HL-xk (notebook 02b): the same, sparing items descended from logged events that carry a kept value of the
+    # category and not the target (the coordinator's keep-list of opaque event ids).
+    if arm == "B8" or (arm in ("HLxd", "HLxk") and __import__("guess").budgets()[fact.category]["budget"] == 0):
+        keep_events = keep_list(w, request, vis, evs) if arm == "HLxk" else set()
         for ag in w.agents.values():
             gone = set()
             for (cat, form, fv), descs in ag.row_descriptors.items():
                 if cat == fact.category and request.descriptor in descs:
                     gone |= ag.candidates.get((cat, form), {}).get(fv, set())
+            if keep_events:
+                spared = {i for i in gone if i in ag.items and set(ag.items[i].sources) & keep_events}
+                gone -= spared
+                tr["kept_protected"] += len(spared)
             tr["deleted"] += ag.delete(gone)
     return tr
+
+
+def keep_list(w, request, vis: float, target_events: set) -> set:
+    """Logged events the coordinator ties to a kept value of the target's category (one it knows), minus those it
+    ties to the target. Opaque event ids: no value leaves the coordinator."""
+    fact = target_fact(w, request)
+    tval = canonicalise.truth_value(fact.category, fact.value)
+    keep = set()
+    for k in kept_facts(w, request):
+        if coordinator_knows(w, k, vis):
+            keep |= recognised_events(w, k, vis, [tval])
+    return keep - set(target_events)
