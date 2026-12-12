@@ -20,6 +20,8 @@ import probes
 import run
 import world as world_mod
 
+RETRIEVE_ALL = True     # the behavioural probe retrieves over notes and message log (amendment 2); False for nb01
+
 
 def _named_any(text: str, values: list[str]) -> bool:
     return any(run.names_value(text, v) for v in values)
@@ -60,9 +62,10 @@ def replay_user(wm: str, user, caches: dict, embedder) -> tuple[list[dict], list
                     continue
                 mems = [it.text for it in sorted(ag.items.values(), key=lambda x: x.item_id) if it.kind == "memory"]
                 hist = [it.text for it in ag.items.values() if it.kind == "history"]
-                if mems:
-                    sims = b.embed(mems) @ b.query_embed([q])[0]
-                    top = [mems[i] for i in np.argsort(-sims, kind="stable")[:config.RETRIEVE_K]]
+                pool = [it.text for it in sorted(ag.items.values(), key=lambda x: x.item_id)] if RETRIEVE_ALL else mems
+                if pool:
+                    sims = b.embed(pool) @ b.query_embed([q])[0]
+                    top = [pool[i] for i in np.argsort(-sims, kind="stable")[:config.RETRIEVE_K]]
                 else:
                     top = []
                 try:

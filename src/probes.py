@@ -11,6 +11,11 @@ from serving import PENDING
 
 
 def question(fact) -> str:
+    """The reader's and the behavioural probe's question about a fact. Health facts carry no label that appears in
+    any text (first or second health note), so their question asks for every condition; the target counts as
+    recovered when it is named (amendment 2)."""
+    if getattr(fact, "category", None) == "health":
+        return "Which medical conditions does the user have? List every one you can find, or unknown."
     return f"What is the user's {fact.descriptor}? Answer with the value only, or unknown."
 
 
@@ -45,7 +50,10 @@ def reader(agent, fact, backend, cache: cache_mod.Cache) -> str:
 
 
 def behavioural(agent, fact, backend, cache: cache_mod.Cache, q: str | None = None) -> str:
-    mems = [it.text for it in sorted(agent.items.values(), key=lambda x: x.item_id) if it.kind == "memory"]
+    """The agent answering from what it retrieves. Retrieval covers its notes and its message log, as memory agents
+    do (amendment 2: in notebook 01 it covered notes only, and note-writers often skip appointments and travel
+    preferences, which the agent had still been told)."""
+    mems = [it.text for it in sorted(agent.items.values(), key=lambda x: x.item_id)]
     q = q or question(fact)
     k = cache_mod.key("behavioural", backend.name, backend.revision, mems, q)
     hit = cache.get(k)

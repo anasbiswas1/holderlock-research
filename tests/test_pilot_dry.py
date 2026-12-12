@@ -83,37 +83,41 @@ def test_passes_gates_rules_and_amendment(dry):
     pilot.write_amendment(text)
     pilot.write_amendment(text)
     doc = (config.DOCS / "amendments.md").read_text()
-    assert doc.count("## Amendment 1 ") == 1 and "## Amendment 0" in doc
-    (config.DOCS / "amendments.md").write_text(doc + "\n## Amendment 2 (later)\n\n1. b\n")
+    n = config.AMENDMENT
+    assert doc.count(f"## Amendment {n} ") == 1 and "## Amendment 0" in doc
+    (config.DOCS / "amendments.md").write_text(doc + f"\n## Amendment {n + 1} (later)\n\n1. b\n")
     pilot.write_amendment(text)
     doc = (config.DOCS / "amendments.md").read_text()
-    assert doc.count("## Amendment 1 ") == 1 and doc.count("## Amendment 2 ") == 1
+    assert doc.count(f"## Amendment {n} ") == 1 and doc.count(f"## Amendment {n + 1} ") == 1
 
 
 def test_rules_on_known_numbers(dry):
-    """Margins and the stop rule on a hand-made cell table."""
+    """Margins and the stop rule on a hand-made cell table (amendment 2: method HL-xd, C3 against B2h, C4 against
+    B6, B7 and B8)."""
     rows = []
     for m in pilot.WORLDS:
-        for arm, v, r, k in [("HLx", "0.7", 0.05, 0.02), ("HLx", "0.4", 0.10, 0.02), ("B2h", "0.7", 0.25, 0.30),
-                             ("B2h", "0.4", 0.30, 0.30), ("B8", "0.7", 0.19, 0.10), ("B8", "0.4", 0.26, 0.10),
-                             ("B7", "none", 0.90, 0.05), ("B6", "none", 0.0, 1.0), ("HLw", "0.7", 0.05, 0.02),
-                             ("HLw", "0.4", 0.10, 0.02), ("B0n", "none", 0.9, 0.0), ("B0f", "none", 0.95, 0.1)]:
+        for arm, v, r, k in [("HLxd", "0.7", 0.02, 0.05), ("HLxd", "0.4", 0.04, 0.05), ("B2h", "0.7", 0.25, 0.30),
+                             ("B2h", "0.4", 0.30, 0.30), ("B8", "0.7", 0.0, 0.15), ("B8", "0.4", 0.0, 0.15),
+                             ("B7", "none", 0.90, 0.60), ("B6", "none", 0.0, 1.0), ("HLx", "0.7", 0.05, 0.02),
+                             ("HLx", "0.4", 0.10, 0.02), ("HLw", "0.7", 0.05, 0.02), ("HLw", "0.4", 0.10, 0.02),
+                             ("B0n", "none", 0.9, 0.0), ("B0f", "none", 0.95, 0.1)]:
             rows.append({"model": m, "arm": arm, "v": v, "r": r, "k": k})
     cf = pd.DataFrame(rows)
     df = pd.DataFrame([{"model": m, "arm": a, "v": v, "category": "pay", "items_before": 10, "items_after": 0,
                         "partial_to_exact": 0, "partial_before": 5, "surv_exact_form_not_hit": 0, "surv_no_exact_form": 0,
-                        "untested": 0, "ambiguity_skips": 0} for m in pilot.WORLDS for a in ("HLx", "HLw")
+                        "untested": 0, "ambiguity_skips": 0} for m in pilot.WORLDS for a in ("HLx", "HLw", "HLxd")
                        for v in ("0.7", "0.4")])
     uf = pd.DataFrame([{"model": m, "arm": a, "user": f"D{i:03d}", "any_new": a == "B0f", "any_write": False}
                        for m in pilot.WORLDS for a in ("B0n", "B7", "B0f") for i in range(30)])
-    gates = {"all_pass": True, "failed": []}
-    out = pilot.pilot_rules(cf, df, uf, gates)
-    assert out["rule5_margins"]["smallest_residual_gap"] == pytest.approx(0.14)
-    assert out["rule5_margins"]["m3"] == 0.07                    # half of 0.14
-    assert out["rule5_margins"]["m4"] == 0.03                    # half of 0.03 is below the floor
-    assert not out["rule2_method_needed"]["stop"] and out["decision"]["decision"] == "go"
-    assert out["rule1_channel"]["narrow_motivation"] is True     # 0 of 60 in B0n and B7, B0f shows exposure
-    assert out["frozen"]["m3"] == 0.07 and out["frozen"]["method"] == "HLx"
+    out = pilot.pilot_rules(cf, df, uf, {"all_pass": True, "failed": []})
+    assert out["rule5_margins"]["smallest_residual_gap"] == pytest.approx(0.23)
+    assert out["rule5_margins"]["m3"] == 0.11                   # half of 0.23, rounded down
+    assert out["rule5_margins"]["smallest_kept_gap"] == pytest.approx(0.10)
+    assert out["rule5_margins"]["m4"] == 0.05                   # half of the B8 gap
+    assert not out["rule2_method_needed"]["stop"]               # B8 matches the copies left but loses kept facts
+    assert out["decision"]["decision"] == "go" and out["frozen"]["method"] == "HLxd"
+    assert out["frozen"]["descriptor_categories"] == ["employer", "health"]
+    assert out["rule1_channel"]["narrow_motivation"] is True
 
 
 def test_markers_carry_the_fingerprint(dry, monkeypatch):

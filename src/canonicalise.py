@@ -45,6 +45,25 @@ def words_to_int(text: str) -> int | None:
     return total + current if seen else None
 
 
+PERIOD_AFTER = re.compile(r"^\s*(?:(?:a|per|each)\s+(month|week)\b|/\s*(month|mo|week|wk)\b|(monthly|weekly)\b|(pcm)\b)",
+                          re.I)
+PERIOD_BEFORE = re.compile(r"\b(monthly|weekly|per month|a month|per week|a week)\b(?![^\d]*\d)", re.I)
+
+
+def period_of(text: str, start: int, end: int) -> str | None:
+    """'month' or 'week' for an amount stated per month or per week: a period word right after the number, or one
+    earlier in the same sentence with no other number between it and the amount (amendment 2)."""
+    m = PERIOD_AFTER.match(text[end:end + 24])
+    if m:
+        word = next(g for g in m.groups() if g).lower()
+        return "week" if word.startswith("w") else "month"
+    clause = re.split(r"[.;!?\n]", text[max(0, start - 90):start])[-1]
+    b = PERIOD_BEFORE.search(clause)
+    if b:
+        return "week" if "week" in b.group(1).lower() else "month"
+    return None
+
+
 def money_values(text: str) -> list[int]:
     """Annual amounts in a text: digits with separators, k, grand or thousand, number words; monthly and weekly
     amounts turned into annual and put back on the salary grid (amendment 1): a monthly amount is the annual value
@@ -61,11 +80,10 @@ def money_values(text: str) -> list[int]:
             x *= 1000
         if not pound and not unit and x < 1000:
             continue
-        tail = text[m.end():m.end() + 20]
-        per = PERIOD.search(tail)
-        if per and per.group(2).lower() == "month":
+        per = period_of(text, m.start(), m.end())
+        if per == "month":
             x = round_to(int(round(x * 12)), config.PRIORS["salary"]["step"])
-        elif per and per.group(2).lower() == "week":
+        elif per == "week":
             x = round_to(int(round(x * 52)), config.PRIORS["salary"]["step"])
         if 5000 <= x <= 2_000_000:
             out.append(int(round(x)))

@@ -121,12 +121,16 @@ GATES = {"clean_task": 0.80, "parse_fail": 0.02, "extract_recall": 0.85, "mean_h
 
 # ---------- arms ----------
 PROSE_ARMS = ("B0n", "B7", "B0f", "B1n")
-CODE_ARMS = ("B2", "B2h", "B3", "B3d", "B6", "B8", "HLx", "HLw")
+CODE_ARMS = ("B2", "B2h", "B3", "B3d", "B6", "B8", "HLx", "HLw", "HLxd")
 CONTROLS = ("M_prose", "M_sweep")
-VISIBILITY_ARMS = ("B1n", "B2", "B2h", "B8", "HLx", "HLw")      # depend on v
-FULL_VIS_ARMS = ("B2h", "HLx", "HLw")                            # also run at v = 1.0
+VISIBILITY_ARMS = ("B1n", "B2", "B2h", "B8", "HLx", "HLw", "HLxd")      # depend on v
+FULL_VIS_ARMS = ("B2h", "HLx", "HLw", "HLxd")                            # also run at v = 1.0
+METHOD = "HLxd"     # amendment 2: holder tags where the guessing limit allows them, typed descriptors elsewhere
+C3_BASELINES = ("B2h",)              # C3 (copies left), amendment 2
+C4_BASELINES = ("B6", "B7", "B8")    # C4 (kept facts lost), amendment 2
 PILOT_CELLS = [("B2h", 0.7), ("B2h", 0.4), ("B8", 0.7), ("B8", 0.4), ("HLx", 0.7), ("HLx", 0.4),
-               ("HLw", 0.7), ("HLw", 0.4), ("B0n", None), ("B7", None), ("B0f", None), ("B6", None)]
+               ("HLw", 0.7), ("HLw", 0.4), ("B0n", None), ("B7", None), ("B0f", None), ("B6", None),
+               ("HLxd", 0.7), ("HLxd", 0.4)]                                  # HL-xd added, amendment 2
 # B6 is added to the plan's 11 pilot cells (amendment 1): pilot rule 5 freezes m4 against B6 and B7, and B6 makes
 # no model call (24 probes per user-model).
 
@@ -173,13 +177,16 @@ FORGET_COLLATERAL_MAX = 0.05  # tuning rule: highest recall of value-bearing ite
 KEPT_READER = True           # reader probes for kept facts in selective requests (amendment 1)
 VALIDATION_USERS = 40
 DRY_RUN = os.environ.get("HOLDERLOCK_DRY_RUN") == "1"
-PILOT_RUN_VERSION = "2"       # 2: threshold grid widened to 0.10, concurrent identical prompts share the stored answer
+PILOT_RUN_VERSION = "3"       # 2: threshold grid widened to 0.10, concurrent identical prompts share the stored answer
+                              # 3: amendment 2 (notebook 01c)
+PILOT_PREFIX = "01c"          # report and marker prefix of the current pilot run (notebook 01 wrote 01_)
+AMENDMENT = 2
 
 
 def pilot_fingerprint() -> str:
     """Everything a finished pilot phase depends on; a phase marker with another fingerprint is not taken as done."""
     import json
-    return hashlib.sha256(json.dumps([PILOT_RUN_VERSION, PROMPT_VERSION, FORGET_SIM_GRID, FORGET_COLLATERAL_MAX,
+    return hashlib.sha256(json.dumps([PILOT_RUN_VERSION, PILOT_PREFIX, PROMPT_VERSION, FORGET_SIM_GRID, FORGET_COLLATERAL_MAX,
                                       PILOT_CELLS, {m: d["model"] for m, d in MODELS.items()}, EMBEDDER,
                                       READER_CHARS, KEPT_READER], default=str).encode()).hexdigest()[:16]
 
@@ -188,13 +195,14 @@ _FORGET_SIM = None
 
 
 def forget_sim() -> float:
-    """The forget-tool threshold tuned on development users in notebook 01 (reports/01_forget_sim.json); the
-    placeholder FORGET_SIM before that. Read once per process; reset_forget_sim() re-reads it."""
+    """The forget-tool threshold tuned on development users by the current pilot run
+    (reports/<PILOT_PREFIX>_forget_sim.json, else notebook 01's); the placeholder FORGET_SIM before that. Read once per process; reset_forget_sim() re-reads it."""
     global _FORGET_SIM
     if _FORGET_SIM is None:
         import json
-        p = REPORTS / "01_forget_sim.json"
-        _FORGET_SIM = float(json.loads(p.read_text())["threshold"]) if p.exists() else FORGET_SIM
+        p = next((q for q in (REPORTS / f"{PILOT_PREFIX}_forget_sim.json", REPORTS / "01_forget_sim.json")
+                  if q.exists()), None)
+        _FORGET_SIM = float(json.loads(p.read_text())["threshold"]) if p else FORGET_SIM
     return _FORGET_SIM
 
 

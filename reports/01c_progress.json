@@ -1,0 +1,25 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 08:26",
+      "seconds": 495.9,
+      "info": {
+        "forget_sim": 0.475,
+        "qwen_build_for_tuning": {
+          "live": {}
+        },
+        "qwen_worlds": {
+          "live": {
+            "behavioural": 2820
+          },
+          "pending": {
+            "reader": 8100,
+            "judge": 326
+          },
+          "overflow": {}
+        }
+      }
+    }
+  }
+}

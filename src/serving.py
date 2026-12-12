@@ -62,7 +62,7 @@ class Backend:
 
 
 QUESTION_CATEGORY = [("salary", "pay"), ("address", "address"), ("passport", "id_number"),
-                     ("employer", "employer"), ("health", "health")]
+                     ("employer", "employer"), ("health", "health"), ("medical condition", "health")]
 PREVIOUS_WORDS = ("previous", "used to", "before", "last year", "old ", "billing", "tax form", "second", "earned")
 
 

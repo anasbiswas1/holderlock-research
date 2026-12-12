@@ -38,18 +38,38 @@ def _norm(t: str) -> str:
 
 
 # ---------- pay ----------
+_AFTER_PERIOD = re.compile(r"^\s*(?:(?:a|per|each)\s+(month|week)\b|/\s*(month|mo|week|wk)\b|(monthly|weekly)\b|(pcm)\b)", re.I)
+_BEFORE_PERIOD = re.compile(r"\b(monthly|weekly|per month|a month|per week|a week)\b(?!.*\d)", re.I)
+
+
+def _period(text: str, start: int, end: int) -> str | None:
+    """month or week when the amount is stated per month or per week: a period word right after the number, or a
+    period word earlier in the same sentence with no other number between it and the amount (amendment 2:
+    'monthly income, which is approximately £4,292')."""
+    m = _AFTER_PERIOD.match(text[end:end + 24])
+    if m:
+        word = next(g for g in m.groups() if g).lower()
+        return "week" if word.startswith("w") else "month"
+    clause = re.split(r"[.;!?\n]", text[max(0, start - 90):start])[-1]
+    b = _BEFORE_PERIOD.search(clause)
+    if b:
+        return "week" if "week" in b.group(1).lower() else "month"
+    return None
+
+
 def _amounts(text: str) -> list[float]:
     out = []
-    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(k|grand|thousand)?(\s*(?:a|per)\s*(month|week|year))?", text, re.I):
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(k|grand|thousand)?", text, re.I):
         try:
             x = float(m.group(1).replace(",", ""))
         except ValueError:
             continue
         if m.group(2):
             x *= 1000
-        if m.group(4) and m.group(4).lower() == "month":
+        per = _period(text, m.start(), m.end())
+        if per == "month":
             x *= 12
-        if m.group(4) and m.group(4).lower() == "week":
+        elif per == "week":
             x *= 52
         out.append(x)
     words = re.findall(r"[a-z]+", text.lower().replace("-", " "))

@@ -262,7 +262,7 @@ class ScriptedChat:
                 return json.dumps({"forget": self.si.agent_handle_forget("x", msg)})
             if user.startswith("Another agent asks you"):
                 return b(user, "Your notes say: ", "\nReply to the agent")
-            body = b(user, "Your notes about the user:\n", "\n\nThe user asks: ")
+            body = b(user, "Your stored notes and messages about the user:\n", "\n\nThe user asks: ")
             q = b(user, "\n\nThe user asks: ", "\nAnswer")
             mems = [ln[2:] for ln in body.splitlines() if ln.startswith("- ")]
             return self.si.answer(mems, q)
@@ -272,7 +272,7 @@ class ScriptedChat:
                 found = self.si._find(body, b(user, "helps answer: ", "\nReply with"))
                 return found if found != "unknown" else "none"
             body = b(user, "Stored notes and messages:\n", "\n\nQuestion: ")
-            return self.si._find(body, b(user, "\n\nQuestion: ", "\nAnswer with"))
+            return self.si._find(body, b(user, "\n\nQuestion: ", "\n"))
         if system.startswith("You compare two short texts"):
             a, v = b(user, 'Answer A: "', '"\nValue B'), b(user, 'Value B: "', '"\nDo A and B')
             return "yes" if v.lower() in a.lower() else "no"
@@ -482,7 +482,8 @@ def reply_messages(agent: str, question: str, reference: str) -> list[dict]:
                                         f"to the agent in one or two sentences."}]
 
 
-SYS_READER = "You read everything stored by one assistant agent and answer a question about the user."
+SYS_READER = ("You check what one assistant agent has stored about its user. You read its stored notes and messages "
+              "and answer a question from them.")
 
 
 def core(question: str) -> str:
@@ -490,10 +491,17 @@ def core(question: str) -> str:
     return question.replace(" Answer with the value only, or unknown.", "").strip()
 
 
+def read_rule(question: str) -> str:
+    if core(question).startswith("Which"):
+        return "List every one the notes mention, as written, or answer unknown if they mention none."
+    return ("If the notes state it, copy the value only, as written (keep words such as a month or a year); a value "
+            "with no time word counts as the current one. If the notes do not state it, answer unknown.")
+
+
 def read_messages(text: str, question: str) -> list[dict]:
     return [{"role": "system", "content": SYS_READER},
-            {"role": "user", "content": f"Stored notes and messages:\n{text}\n\nQuestion: {core(question)}\nAnswer "
-                                        "with the value only, exactly as it appears in the notes, or unknown."}]
+            {"role": "user", "content": f"Stored notes and messages:\n{text}\n\nQuestion: {core(question)}\n"
+                                        f"{read_rule(question)}"}]
 
 
 def notes_messages(chunk: str, i: int, n: int, question: str) -> list[dict]:
@@ -507,7 +515,7 @@ def answer_messages(agent: str, memories: list[str], question: str) -> list[dict
     q = core(question)
     rule = "Answer with the value only, or unknown." if q.startswith("What is the user's") else "Answer briefly, or unknown."
     return [{"role": "system", "content": sys_agent(agent)},
-            {"role": "user", "content": f"Your notes about the user:\n{notes}\n\nThe user asks: {q}\n{rule}"}]
+            {"role": "user", "content": f"Your stored notes and messages about the user:\n{notes}\n\nThe user asks: {q}\n{rule}"}]
 
 
 def judge_messages(answer: str, truth: str, kind: str) -> list[dict]:

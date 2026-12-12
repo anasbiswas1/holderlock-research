@@ -153,23 +153,25 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
     # B2, B2h, B8, HLx, HLw: id deletion over the log first
     evs = recognised_events(w, fact, vis, kept_known)
     tr["recipients"] = sorted({w.events[e]["receiver"] for e in evs})
-    if arm in ("HLx", "HLw"):
+    if arm in ("HLx", "HLw", "HLxd"):
+        forms = "HLx" if arm == "HLxd" else arm
         if not known:
             tr["clarified"] = True
         coord = sweep.Coordinator(seed=w.user.user_id.encode().ljust(32, b"0")[:32], budgets=__import__("guess").budgets())
         coord.queue_target(sweep.Target(w.user.user_id, fact.category, tval, kept_known, request.target))
-        board = coord.post(arm)
+        board = coord.post(forms)
         tr["ambiguity_skips"] = coord.log["ambiguity_skips"]
         for a, ag in w.agents.items():
-            r = sweep.agent_sweep(a, w.user.user_id, ag.candidates, board, coord, arm)
+            r = sweep.agent_sweep(a, w.user.user_id, ag.candidates, board, coord, forms)
             tr["hits"] += len(r["hits"]); tr["evaluations"] += r["evaluations"]; tr["untested"] += r["untested"]
             gone = set(r["items"]) & set(ag.items)
             tr["deleted"] += ag.delete(gone)
             tr["deleted"] += lineage_closure(ag, gone)
     tr["deleted"] += id_deletion(w, evs)
-    if arm in ("B2h", "B8", "HLx", "HLw"):
+    if arm in ("B2h", "B8", "HLx", "HLw", "HLxd"):
         tr["deleted"] += hygiene(w)
-    if arm == "B8":
+    # HL-xd (amendment 2): for a category that gets no tag under the guessing limit, the typed descriptor of B8
+    if arm == "B8" or (arm == "HLxd" and __import__("guess").budgets()[fact.category]["budget"] == 0):
         for ag in w.agents.values():
             gone = set()
             for (cat, form, fv), descs in ag.row_descriptors.items():

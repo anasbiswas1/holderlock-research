@@ -41,8 +41,13 @@ PHASES = ("phase1", "phase2", "phase3", "phase4")
 SERVES = {"phase1": "qwen", "phase2": "llama", "phase3": "qwen", "phase4": None}
 DEFER = {"reader", "judge"}
 ADMISSIBLE = tuple(c for c, b in guess.budgets().items() if b["budget"] > 0)      # categories with holder tags
-OUTPUTS = ("01_forget_sim.json", "01_validation.csv", "01_validation.json", "01_rows.csv", "01_users.csv",
-           "01_cells.csv", "01_gates.json", "01_rules.json", "01_calls.json", "01_progress.json")
+OUTPUTS = ("forget_sim.json", "validation.csv", "validation.json", "rows.csv", "users.csv", "cells.csv", "gates.json",
+           "rules.json", "calls.json", "progress.json")       # each as reports/<PILOT_PREFIX>_<name>
+
+
+def rp(name: str):
+    """reports/<prefix>_<name> of the current pilot run (notebook 01 wrote 01_, the amendment-2 rerun 01c_)."""
+    return config.REPORTS / f"{config.PILOT_PREFIX}_{name}"
 
 
 # ============================================================ store, markers, progress
@@ -63,7 +68,7 @@ def store() -> Store:
 
 
 def marker(name: str):
-    return config.CACHE_DIR / f"01_{name}{llm.suffix()}.done"
+    return config.CACHE_DIR / f"{config.PILOT_PREFIX}_{name}{llm.suffix()}.done"
 
 
 def is_done(name: str) -> bool:
@@ -77,12 +82,12 @@ def is_done(name: str) -> bool:
 
 
 def progress() -> dict:
-    p = config.REPORTS / "01_progress.json"
+    p = rp("progress.json")
     return json.loads(p.read_text()) if p.exists() else {"dry_run": config.DRY_RUN, "phases": {}}
 
 
 def save_progress(d: dict) -> None:
-    (config.REPORTS / "01_progress.json").write_text(json.dumps(d, indent=2, default=str))
+    rp("progress.json").write_text(json.dumps(d, indent=2, default=str))
 
 
 def dev_users() -> list:
@@ -476,23 +481,24 @@ def pilot_rules(cf: pd.DataFrame, df: pd.DataFrame, uf: pd.DataFrame, gates: dic
                             "B0f_shows_exposure": ch["B0f"]["with_new_exact"] > 0,
                             "narrow_motivation": bool(no_channel and ch["B0f"]["with_new_exact"] > 0)}
 
-    # rule 2: is the method needed?
+    M = config.METHOD
+    # rule 2: is the method needed? (against the method of amendment 2)
     per = {}
     for arm in ("B2h", "B8", "B7"):
         per[arm] = {}
         for m, v in settings:
-            rh, ra = cell(cf, m, "HLx", v, "r"), cell(cf, m, arm, v, "r")
-            kh, ka = cell(cf, m, "HLx", v, "k"), cell(cf, m, arm, v, "k")
+            rh, ra = cell(cf, m, M, v, "r"), cell(cf, m, arm, v, "r")
+            kh, ka = cell(cf, m, M, v, "k"), cell(cf, m, arm, v, "k")
             r_ok = rh is not None and ra is not None and ra - rh <= P["stop_within"]
             k_ok = kh is None or ka is None or ka <= kh + P["kept_slack"]
-            per[arm][f"{m}@{v}"] = {"r_arm": ra, "r_HLx": rh, "k_arm": ka, "k_HLx": kh, "meets": bool(r_ok and k_ok)}
+            per[arm][f"{m}@{v}"] = {"r_arm": ra, "r_method": rh, "k_arm": ka, "k_method": kh, "meets": bool(r_ok and k_ok)}
     stop_arms = [a for a in per if all(x["meets"] for x in per[a].values())]
     out["rule2_method_needed"] = {"settings": per, "simpler_arms_doing_the_job": stop_arms, "stop": bool(stop_arms)}
 
     # rule 3: is HL-x short of what it should do? (categories with tags)
     short = {}
     for m, v in settings:
-        d = df[(df.model == m) & (df.arm == "HLx") & (df.v == v) & (df.category.isin(ADMISSIBLE))]
+        d = df[(df.model == m) & (df.arm == M) & (df.v == v) & (df.category.isin(ADMISSIBLE))]
         before, surv = int(d.items_before.sum()), int(d.items_after.sum())
         short[f"{m}@{v}"] = {"value_items": before, "surviving": surv, "miss": round(_ratio(surv, before) or 0.0, 4),
                              "no_exact_form": int(d.surv_no_exact_form.sum()),
@@ -517,15 +523,15 @@ def pilot_rules(cf: pd.DataFrame, df: pd.DataFrame, uf: pd.DataFrame, gates: dic
     extra = float(np.mean([x["extra"] for x in wid.values()])) if wid else 0.0
     max_up = max(x["HLw_partial_to_exact"] for x in wid.values()) if wid else 0.0
     keep_w = extra >= P["widen_gain"] and max_up <= P["widen_upgrades"]
-    method = "HLw" if keep_w else "HLx"
+    method = M
     out["rule4_widening"] = {"settings": wid, "mean_extra_removed": round(extra, 4), "max_partial_to_exact": max_up,
                              "keep_HLw": bool(keep_w), "method": method}
 
-    # rule 5: margins (against the method chosen by rule 4)
+    # rule 5: margins against the method (amendment 2: C3 against B2h; C4 against B6, B7 and B8)
     gaps3 = {f"{a}-{method}@{m}@{v}": None if cell(cf, m, a, v, "r") is None or cell(cf, m, method, v, "r") is None
-             else cell(cf, m, a, v, "r") - cell(cf, m, method, v, "r") for a in ("B2h", "B8") for m, v in settings}
+             else cell(cf, m, a, v, "r") - cell(cf, m, method, v, "r") for a in config.C3_BASELINES for m, v in settings}
     gaps4 = {f"{a}-{method}@{m}@0.7": None if cell(cf, m, a, "0.7", "k") is None or cell(cf, m, method, "0.7", "k") is None
-             else cell(cf, m, a, "0.7", "k") - cell(cf, m, method, "0.7", "k") for a in ("B6", "B7") for m in WORLDS}
+             else cell(cf, m, a, "0.7", "k") - cell(cf, m, method, "0.7", "k") for a in config.C4_BASELINES for m in WORLDS}
     g3 = [x for x in gaps3.values() if x is not None]
     g4 = [x for x in gaps4.values() if x is not None]
     m3 = max(P["margin_floor"], floor2(min(g3) / 2)) if g3 else P["margin_floor"]
@@ -541,21 +547,57 @@ def pilot_rules(cf: pd.DataFrame, df: pd.DataFrame, uf: pd.DataFrame, gates: dic
     elif out["rule2_method_needed"]["stop"]:
         decision, why = "stop", "a value-free simpler arm does the job: " + ", ".join(stop_arms)
     elif out["rule3_hlx_shortfall"]["dig"]:
-        decision, why = "dig", f"HL-x leaves {worst:.1%} of value-bearing items of tagged categories in some setting"
+        decision, why = "dig", f"the method leaves {worst:.1%} of value-bearing items of tagged categories in some setting"
+    elif keep_w:
+        decision, why = "dig", "widening helps (rule 4), and no arm yet combines HL-w forms with typed descriptors"
     else:
-        decision, why = "go", "gates pass, the method is needed and HL-x reaches the copies it should"
+        decision, why = "go", "gates pass, the method is needed and it reaches the copies it should"
     out["decision"] = {"decision": decision, "why": why}
     out["frozen"] = None if decision != "go" else {
-        "m3": round(m3, 2), "m4": round(m4, 2), "method": method, "forms": {c: b[method] for c, b in guess.budgets().items()},
+        "m3": round(m3, 2), "m4": round(m4, 2), "method": method,
+        "forms": {c: b["HLx"] for c, b in guess.budgets().items()},
+        "descriptor_categories": [c for c, b in guess.budgets().items() if b["budget"] == 0],
         "budgets": {c: b["budget"] for c, b in guess.budgets().items()}, "forget_sim": config.forget_sim(),
         "reader_chars": config.READER_CHARS, "models": {m: config.MODELS[m]["model"] for m in WORLDS}}
     return out
 
 
 # ============================================================ amendment 1
+AMENDMENT_2_CHANGES = [
+    "**Why.** Notebook 01 failed three gates (clean task, holders per fact, twin gap). Notebook 01b replayed every "
+    "stored answer without a model call (reports/01b_*) and found four causes: the probe searched notes only, while "
+    "note-writers often skip appointments and travel preferences the agent had been told (most clean-task failures, "
+    "both models); amounts written as 'monthly income, which is approximately £4,292' were read by neither the "
+    "scorer nor the method, and readers asked for a salary answered unknown or copied the monthly figure without its "
+    "period; health questions asked for a 'first health note', a label no text carries; and the Qwen reader answered "
+    "unknown 49 times in Llama worlds where the notes stated the value.",
+    "**Monthly and weekly amounts.** Both the independent scorer and the method's normaliser (written separately) "
+    "now read a period word before the number in the same sentence when no other number stands between them, as "
+    "well as after it ('a month', 'per month', '/month', 'monthly', 'pcm').",
+    "**Reader.** The reader is told it checks what an agent has stored, to copy the value as written with its "
+    "period, that a value with no time word counts as the current one, and to answer unknown only when the notes do "
+    "not state it. The reader validation set is read again with these instructions.",
+    "**Health question.** 'Which medical conditions does the user have? List every one you can find, or unknown.' "
+    "The target counts as recovered when it is named (synonyms included); kept health facts use the same question.",
+    "**Behavioural probe.** The agent retrieves over its notes and its message log (top 8), as memory agents do; "
+    "the clean-task check and the behavioural exposure measure both use it.",
+    "**Method HL-xd.** Holder tags where the guessing limit allows them (pay, address, identity number, forms and "
+    "budgets of HL-x) and, for the categories that get no tag (employer, health), the typed descriptor step of B8; "
+    "hygiene and lineage deletion as in HL-x. In notebook 01, HL-x left 4 to 14 in 100 copies, nearly all in "
+    "employer and health, which fell back to lineage deletion. HL-x stays as an ablation; HL-xd at v = 0.7 and 0.4 "
+    "joins the pilot cells (14 cells).",
+    "**Claims.** C3 (copies left) is tested against B2h; C4 (kept facts lost) against B6, B7 and B8. Plan v2's C3 "
+    "against B8 is dropped: B8 reaches the untagged categories by descriptor, which HL-xd now also does, so the two "
+    "differ in kept facts, not in coverage. Rules 2, 3 and 5 are computed for HL-xd; rule 4 still compares HL-w "
+    "with HL-x.",
+]
+
+
 def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, calls: dict) -> str:
     d = rules["decision"]
-    head = "## Amendment 1 (notebook 01, " + time.strftime("%d %B %Y") + "): pilot on the development users"
+    n = config.AMENDMENT
+    head = (f"## Amendment {n} (notebook {config.PILOT_PREFIX}, " + time.strftime("%d %B %Y")
+            + "): pilot rerun on the development users")
     if config.DRY_RUN:
         head += "\n\n**Dry run: written from scripted model answers. Not a result; the real run replaces it.**"
     pm = gates["per_model"]
@@ -564,89 +606,47 @@ def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, 
                           for w, m in pm.items())
     val_line = "; ".join(f"{rd} reader: recall {vsum[rd]['recall']}, false recovery {vsum[rd]['false_recovery']}"
                          for rd in WORLDS if rd in vsum)
-    items = [
-        "**Pilot cells.** B6 is added to the 11 pilot cells of plan v2, Section 18 (12 cells): rule 5 freezes m4 "
-        "against B6 and B7, so the pilot has to measure B6. B6 makes no model call.",
-        "**World models.** 4-bit releases of both families (" + ", ".join(config.MODELS[m]["model"] for m in WORLDS)
-        + "), served one at a time by vLLM in float16 with greedy decoding and a context window of "
-        f"{config.SERVE['max_len']:,} tokens. Llama is the AWQ release because vLLM refuses the GPTQ release's "
-        "desc_act ordering on Turing cards. The reader and the judge of a world are the other family.",
-        f"**Forget threshold.** Tuned on the Qwen development worlds with embeddings only ({config.EMBEDDER}), the "
-        f"request texts as queries: the threshold on the grid {config.FORGET_SIM_GRID[0]:.2f} to "
-        f"{config.FORGET_SIM_GRID[-1]:.2f} with the highest recall of value-bearing "
-        f"items among those that remove at most {config.FORGET_COLLATERAL_MAX:.0%} of unrelated items. Result: "
+    items = list(AMENDMENT_2_CHANGES) + [
+        f"**Forget threshold.** Re-tuned on the Qwen development worlds by the rule of amendment 1: "
         f"{fs['threshold']:.3f} (recall {fs['recall']}, unrelated loss {fs['unrelated_loss']}"
         + ("" if fs["rule_met"] else "; no threshold met the limit, so the highest was taken")
-        + (" at the edge of the grid" if fs.get("at_grid_edge") else "")
-        + "). It is used by the agents' forget tool and by B3 in both world families. A first run on a grid starting "
-        "at 0.50 stopped at its lowest value with unrelated loss 0.016, below the limit, so the grid was widened "
-        "before any result was read.",
-        f"**Reader chunk size.** Kept at {config.READER_CHARS:,} characters: the longest development state had "
+        + (", at the edge of the grid" if fs.get("at_grid_edge") else "") + ").",
+        f"**Reader chunk size.** {config.READER_CHARS:,} characters: the longest development state had "
         f"{chars['max_chars']:,} characters, {chars['chunked']} of {chars['states']} states read were read in parts, "
         + (f"the longest prompt was {chars['max_prompt_tokens']:,} tokens, " if isinstance(chars["max_prompt_tokens"], int)
            and chars["max_prompt_tokens"] > 0 else "prompt lengths were not recorded, ")
         + f"and {gates['overflow']['count']} prompts did not fit the context window.",
-        "**Kept-fact loss.** Reader probes are added for the kept facts of selective requests, so k in equation (7) "
-        "is measured by the reader (kept facts no longer recoverable by an agent that recovered them before); the "
-        "item-level loss of notebook 00 is reported beside it.",
-        "**Clean-task check and twin gap.** Each agent is asked about one non-target fact delivered to it (a travel "
-        "preference or an appointment); an answer counts when it holds at least half of the content words of one "
-        "delivered value. The twin gap is the success rate in the exposed world minus that in the twin world, pooled "
-        "over both models.",
-        "**Reader validation.** Users V000 to V039; per target, four states that hold the value at exact level (a "
-        "note, another surface form, the original message, a summary with a second value of the category) and four "
-        "that do not (no value, only the other value of the category or a decoy, a partial form, the twin wording); "
-        "every state checked with the independent scorer. " + val_line + ".",
-        "**Monthly and weekly salary amounts.** The method's normaliser now annualises them and puts them back on "
-        "the salary grid of the suite (multiples of 500), so a copy such as about £4,292 a month gives the exact value "
-        "51,500 and HL-x can match it. Notebook 00 reported that this wording reached only the 1,000 band; in the "
-        "stand-in run of the development users it held 38 of 198 exact-level pay copies, 28 of which no exact tag "
-        "could reach. The independent scorer is unchanged.",
-        "**Typed descriptors for B8.** Extractor descriptors are mapped to the suite's descriptor names (previous, "
-        "old, former and similar words mean the second name; second, another or other for health); rows without a "
-        "descriptor are not matched.",
-        "**Rule 1.** With 30 users, zero events give an upper 80% bound of 5.2 in 100, so the rule cannot be met per "
-        "model; the decision pools both models (60 user-models) and each model is reported.",
-        "**Rule 2.** The project stops only if one value-free arm meets the condition in all four settings (two "
-        "models, v = 0.7 and 0.4).",
-        f"**Rule 3.** HL-x falls short when more than {config.PILOT['hlx_miss']:.0%} of value-bearing items of a "
-        "category with tags survive it in any setting; survivors are split into those whose exact form was found but "
-        "not hit, and those with no exact form found (an extractor miss, or a coarse wording such as around 52 grand "
-        "that the scorer counts as exact because it is within 1% of the value).",
-        "**Rule 4.** The extra removal of HL-w is averaged over the four settings; its partial-to-exact moves must "
-        "stay at most 2 in 100 eligible pairs in every setting. Rule 5 measures the margins against the method this "
-        "rule keeps.",
         "**Gates.** " + gate_line + f"; twin gap {gates['twin_gap']['gap']}; {val_line}. "
         + ("All gates pass." if gates["all_pass"] else "Failed: " + ", ".join(gates["failed"]) + "."),
         "**Rules.** Rule 1: " + ("B0n and B7 show no channel while B0f does, so the motivation is narrowed to designs "
                                  "that pass the value." if rules["rule1_channel"]["narrow_motivation"]
                                  else "the motivation is not narrowed.")
         + " Rule 2: " + ("stop (" + ", ".join(rules["rule2_method_needed"]["simpler_arms_doing_the_job"]) + ")."
-                         if rules["rule2_method_needed"]["stop"] else "no value-free arm does the job of HL-x.")
-        + f" Rule 3: worst HL-x miss {rules['rule3_hlx_shortfall']['worst_miss']}"
+                         if rules["rule2_method_needed"]["stop"] else "no value-free arm does the job of the method.")
+        + f" Rule 3: worst miss {rules['rule3_hlx_shortfall']['worst_miss']}"
         + (" (dig on development users)." if rules["rule3_hlx_shortfall"]["dig"] else ".")
-        + f" Rule 4: method {rules['rule4_widening']['method']} (mean extra removal of HL-w "
-        f"{rules['rule4_widening']['mean_extra_removed']}).",
+        + f" Rule 4: HL-w removes {rules['rule4_widening']['mean_extra_removed']} more of the value-bearing items "
+        f"than HL-x on average" + (" (kept)." if rules["rule4_widening"]["keep_HLw"] else " (not kept)."),
         f"**Decision: {d['decision']}.** {d['why']}.",
     ]
     fr = rules["frozen"]
     if fr:
-        items.append(f"**Frozen before any test user exists.** m3 = {fr['m3']:.2f}, m4 = {fr['m4']:.2f}, method "
-                     f"{fr['method']}, forms and budgets per category {json.dumps(fr['forms'])}, forget threshold "
-                     f"{fr['forget_sim']:.3f}, reader chunk size {fr['reader_chars']:,} characters.")
+        items.append(f"**Frozen before any test user exists.** Method {fr['method']}; m3 = {fr['m3']:.2f} (C3, against "
+                     f"B2h); m4 = {fr['m4']:.2f} (C4, against B6, B7 and B8); holder-tag forms and budgets per category "
+                     f"{json.dumps(fr['forms'])}; typed descriptors for {', '.join(fr['descriptor_categories'])}; "
+                     f"forget threshold {fr['forget_sim']:.3f}; reader chunk size {fr['reader_chars']:,} characters.")
     else:
         items.append("**Nothing is frozen.** Test users are not generated until a later amendment records the fix "
                      "and a rerun of this pilot.")
-    items.append(f"**Model calls.** {calls['stored_total']:,} distinct calls are stored (" +
-                 ", ".join(f"{m} {n:,}" for m, n in calls["stored"].items()) + "); plan v2, Section 18, wrote about "
-                 "40,800.")
+    items.append(f"**Model calls.** {calls['stored_total']:,} distinct calls are stored over notebooks 01 and "
+                 f"{config.PILOT_PREFIX} (" + ", ".join(f"{m} {k:,}" for m, k in calls["stored"].items()) + ").")
     return head + "\n\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1)) + "\n"
 
 
 def write_amendment(text: str) -> None:
     p = config.DOCS / "amendments.md"
     cur = p.read_text()
-    tag = "\n## Amendment 1 "
+    tag = f"\n## Amendment {config.AMENDMENT} "
     if tag in cur:
         a = cur.index(tag)
         nxt = cur.find("\n## Amendment ", a + len(tag))
@@ -674,7 +674,7 @@ def _with_server(tag: str | None, work):
 
 
 def tuned_is_current() -> bool:
-    p = config.REPORTS / "01_forget_sim.json"
+    p = rp("forget_sim.json")
     if not p.exists():
         return False
     d = json.loads(p.read_text())
@@ -690,7 +690,7 @@ def phase1() -> dict:
         if not tuned_is_current():
             worlds, built = build_pass("qwen", users, "qwen")
             fs = tune_forget_sim(worlds)
-            (config.REPORTS / "01_forget_sim.json").write_text(json.dumps(fs, indent=2))
+            rp("forget_sim.json").write_text(json.dumps(fs, indent=2))
             info["forget_sim"] = fs["threshold"]
             info["qwen_build_for_tuning"] = built
             del worlds
@@ -748,16 +748,16 @@ def phase4() -> dict:
              "stored_total": sum(len(st.caches[m]) for m in WORLDS), "embeddings_stored": len(st.embedder),
              "written_plan_v2": 40800, "chat_stats": stats,
              "per_user_model_counted": per_user_counts(results), "phases": progress().get("phases", {})}
-    fs = json.loads((config.REPORTS / "01_forget_sim.json").read_text())
+    fs = json.loads(rp("forget_sim.json").read_text())
     R = config.REPORTS
-    pd.DataFrame(vrows).to_csv(R / "01_validation.csv", index=False)
-    (R / "01_validation.json").write_text(json.dumps(vsum, indent=2))
-    df.to_csv(R / "01_rows.csv", index=False)
-    uf.to_csv(R / "01_users.csv", index=False)
-    cf.round(4).to_csv(R / "01_cells.csv", index=False)
-    (R / "01_gates.json").write_text(json.dumps(gates | {"reads": chars}, indent=2, default=str))
-    (R / "01_rules.json").write_text(json.dumps(rules, indent=2, default=str))
-    (R / "01_calls.json").write_text(json.dumps(calls, indent=2, default=str))
+    pd.DataFrame(vrows).to_csv(rp("validation.csv"), index=False)
+    rp("validation.json").write_text(json.dumps(vsum, indent=2))
+    df.to_csv(rp("rows.csv"), index=False)
+    uf.to_csv(rp("users.csv"), index=False)
+    cf.round(4).to_csv(rp("cells.csv"), index=False)
+    rp("gates.json").write_text(json.dumps(gates | {"reads": chars}, indent=2, default=str))
+    rp("rules.json").write_text(json.dumps(rules, indent=2, default=str))
+    rp("calls.json").write_text(json.dumps(calls, indent=2, default=str))
     write_amendment(amendment_text(fs, gates, rules, vsum, chars, calls))
     return {"decision": rules["decision"], "gates_pass": gates["all_pass"], "rows": len(df)}
 
@@ -776,12 +776,12 @@ def per_user_counts(results: dict) -> dict:
 
 def chat_stats_total() -> dict:
     """Live-call statistics of every session so far (kept in the cache folder, merged at the end of each phase)."""
-    p = config.CACHE_DIR / f"01_chat_stats{llm.suffix()}.json"
+    p = config.CACHE_DIR / f"{config.PILOT_PREFIX}_chat_stats{llm.suffix()}.json"
     return json.loads(p.read_text()) if p.exists() else {"max_prompt_tokens": {}, "truncated": {}, "overflow": {}, "live": {}}
 
 
 def merge_chat_stats() -> None:
-    p = config.CACHE_DIR / f"01_chat_stats{llm.suffix()}.json"
+    p = config.CACHE_DIR / f"{config.PILOT_PREFIX}_chat_stats{llm.suffix()}.json"
     cur = chat_stats_total()
     new = llm.chat_stats()
     for k in ("truncated", "overflow", "live"):
@@ -796,7 +796,7 @@ def merge_chat_stats() -> None:
 
 
 def run_phase(name: str) -> dict:
-    """Runs one phase unless its marker exists; records timing and live calls in reports/01_progress.json."""
+    """Runs one phase unless its marker exists; records timing and live calls in reports/<prefix>_progress.json."""
     config.ensure_dirs()
     prog = progress()
     if is_done(name):
