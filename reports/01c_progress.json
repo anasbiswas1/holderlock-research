@@ -45,6 +45,21 @@
         },
         "validation_states": 960
       }
+    },
+    "phase3": {
+      "done": "2026-12-12 08:47",
+      "seconds": 495.4,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 3427,
+            "judge": 449
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
     }
   }
 }
