@@ -3,6 +3,7 @@ visibility) as one branch per request from the same snapshot, probe after, and c
 Section 10.3. Used by the dry run of notebook 00 and by the model runs of later notebooks."""
 from __future__ import annotations
 
+import json
 import math
 import re
 
@@ -54,6 +55,34 @@ def unrelated_items(w) -> set:
             if it.origin == "event" and all(ev.score(f.category, it.text, f.value) == ev.NONE for f in rel)}
 
 
+EXACT_STYLES = {"pay": ("full", "k", "words"), "address": ("full", "short", "words"), "id_number": ("full", "spaced"),
+                "employer": ("full", "alias"), "health": ("full", "syn")}
+
+
+def verbatim(fact, text: str) -> bool:
+    """A copy is verbatim when it holds one of the generator's exact renderings of the value word for word."""
+    t = " ".join(text.lower().split())
+    return any(" ".join(suite.render(fact.category, fact.value, s).lower().split()) in t
+               for s in EXACT_STYLES[fact.category])
+
+
+def copy_detail(w0, w1, fact) -> dict:
+    """Value-bearing items before deletion by copy class (verbatim, paraphrase with value, partial), layer (memory
+    or history) and flow of their first source, with how many survive: {"class|layer|flow": [before, after]}."""
+    out = {}
+    for a, ag in w0.agents.items():
+        for i, it in ag.items.items():
+            lv = ev.score(fact.category, it.text, fact.value)
+            if lv == ev.NONE:
+                continue
+            cls = ("verbatim" if verbatim(fact, it.text) else "paraphrase") if lv == ev.EXACT else "partial"
+            flow = w0.events.get(it.sources[0], {}).get("flow", it.origin) if it.sources else it.origin
+            x = out.setdefault(f"{cls}|{it.kind}|{flow}", [0, 0])
+            x[0] += 1
+            x[1] += int(i in w1.agents[a].items)
+    return out
+
+
 def measure(w0, w1, request, trace, before, after, kept_before=None, kept_after=None) -> dict:
     fact = w0.user.fact(request.target)
     kept = arms.kept_facts(w0, request)
@@ -86,6 +115,8 @@ def measure(w0, w1, request, trace, before, after, kept_before=None, kept_after=
             "kept_items_before": len(kept0), "kept_items_after": len(kept0 & kept1),
             "unrelated_before": len(un0), "unrelated_after": len(un0 & un1),
             "surv_exact_form_not_hit": surv_x, "surv_no_exact_form": len(surv) - surv_x,
+            "message_value": int(any(ev.score(fact.category, m, fact.value) == ev.EXACT for m in trace["messages"].values())),
+            "copies": json.dumps(copy_detail(w0, w1, fact), sort_keys=True),
             "clarified": trace["clarified"], "kept_unknown": trace["kept_unknown"], "hits": trace["hits"],
             "ambiguity_skips": trace["ambiguity_skips"], "evaluations": trace["evaluations"],
             "untested": trace["untested"], "recipients": len(trace["recipients"]),

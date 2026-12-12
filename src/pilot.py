@@ -398,7 +398,7 @@ def cell(cf: pd.DataFrame, model: str, arm: str, v: str, col: str):
 
 
 # ============================================================ gates (plan v2, Section 13)
-def gate_report(results: dict, vsum: dict) -> dict:
+def gate_report(results: dict, vsum: dict, users: list | None = None) -> dict:
     G = config.GATES
     out = {"dry_run": config.DRY_RUN, "thresholds": dict(G), "per_model": {}}
     clean_all = {"exposed": [0, 0], "twin": [0, 0]}
@@ -417,7 +417,7 @@ def gate_report(results: dict, vsum: dict) -> dict:
                 rec[c][0] += hit; rec[c][1] += n
         holders = [sum(1 for lv in d.values() if lv == ev.EXACT) for r in res.values() for d in r["before"].values()]
         delivered = [len({e.receiver for e in u.events if q.target in e.carries})
-                     for u in dev_users() for q in u.requests]
+                     for u in (users if users is not None else dev_users()) for q in u.requests]
         ov = sum(sum(r["overflow"].values()) for r in res.values())
         overflow_total += ov
         m = {"clean_task": round(_ratio(sum(c["success"] for c in cl), len(cl)) or 0.0, 4), "clean_probes": len(cl),

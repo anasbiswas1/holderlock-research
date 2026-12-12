@@ -143,6 +143,23 @@ def test_cells() -> list[tuple[str, float | None]]:
     return cells
 
 
+# ---------- notebook 02: the test cohort (plan v2, Sections 11, 12 and 18) ----------
+TEST_PREFIX = "02"
+TEST_RUN_VERSION = "1"
+DROPPED_ARMS = ("HLw",)       # pilot rule 4 did not keep HL-w: it is an ablation (notebook 05), not a test cell
+TEST_WORKERS = 64             # users run at once in notebook 02 (each user's calls stay sequential)
+
+
+def test_run_cells() -> list[tuple[str, float | None]]:
+    return [c for c in test_cells() if c[0] not in DROPPED_ARMS]
+
+
+def test_fingerprint() -> str:
+    import hashlib
+    return hashlib.sha256(repr((pilot_fingerprint(), TEST_RUN_VERSION, TEST_PREFIX, test_run_cells())).encode()
+                          ).hexdigest()[:16]
+
+
 # ---------- written call counts per user-model (plan v2, Section 18) ----------
 UNIT = {"build": 120, "extraction": 43, "before_probes": 48, "twin_after_probes": 24, "probes_per_cell": 24,
         "prose_broadcast": 27, "b1n": 15, "judge_frac": 0.2}

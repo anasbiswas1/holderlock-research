@@ -1,0 +1,25 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 10:53",
+      "seconds": 1810.2,
+      "info": {
+        "qwen_worlds": {
+          "live": {
+            "extractor": 759,
+            "behavioural": 4894,
+            "coordinator": 295,
+            "agent": 689,
+            "writer": 1025
+          },
+          "pending": {
+            "reader": 41327,
+            "judge": 3083
+          },
+          "overflow": {}
+        }
+      }
+    }
+  }
+}
