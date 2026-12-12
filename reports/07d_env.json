@@ -1,0 +1,52 @@
+{
+  "python": "3.13.18",
+  "dry_run": false,
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "sentence-transformers": "5.7.0",
+  "openai": "2.54.0",
+  "pysodium": "0.7.19",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "models": {
+    "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+  },
+  "embedder": "BAAI/bge-base-en-v1.5",
+  "serve": {
+    "port": 8000,
+    "frac": 0.8,
+    "max_len": 8192,
+    "dtype": "float16",
+    "overhead_gib": 1.5
+  },
+  "kernel_lines": {
+    "qwen": [
+      "(APIServer pid=7250) INFO 12-12 22:50:52 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+      "ver pid=7250) INFO 12-12 22:50:52 [startup.py:96] non-default args: {'model': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', 'dtype': 'float16', 'max_model_len': 8192, 'served_model_name': ['qwen'], 'gpu_memory_utilization': 0.8}",
+      "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+      "(EngineCore pid=7555) INFO 12-12 22:51:52 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4: 17.781963 seconds",
+      "(EngineCore pid=7555) INFO 12-12 22:51:54 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4):",
+      "(EngineCore pid=7555) INFO 12-12 22:51:54 [utils.py:415]   linear    |   112 | MarlinLinearKernel      | model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}",
+      "(EngineCore pid=7555) INFO 12-12 22:51:55 [utils.py:428] Using LBNHC KV cache layout.",
+      "(EngineCore pid=7555) INFO 12-12 22:54:17 [gpu_worker.py:866] Available KV cache memory: 11.18 GiB"
+    ],
+    "llama": [
+      "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+      "(EngineCore pid=10897) INFO 12-12 23:02:41 [utils.py:415]   linear    |   128 | MarlinLinearKernel      | model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}",
+      "(EngineCore pid=10897) INFO 12-12 23:02:41 [utils.py:428] Using LBNHC KV cache layout.",
+      "(EngineCore pid=10897) INFO 12-12 23:03:18 [gpu_worker.py:866] Available KV cache memory: 11.11 GiB",
+      "y_utilization config with `--kv-cache-memory=11234029056` (10.46 GiB) to fit into requested memory, or `--kv-cache-memory=15693229568` (14.62 GiB) to fully utilize gpu memory. Current kv cache memory in use is 11.11 GiB.",
+      "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.",
+      "e KV cache, 1.0 GiB kept for transient activations (1.0 GiB allocated at peak, 0.27 GiB of torch reservation growth); 1352 KV cache blocks (10.56 GiB) fit within the requested 17.63 GiB. Torch may reserve up to 10.3 GiB.",
+      "(EngineCore pid=10897) INFO 12-12 23:03:37 [kv_cache_utils.py:1218] GPU KV cache size: 86,528 tokens, Maximum concurrency for 8,192 tokens per request: 10.56x"
+    ]
+  },
+  "git_head_before_commit": "ccdba01043055e9911a150fb0eaf2bd6c80a7763"
+}
