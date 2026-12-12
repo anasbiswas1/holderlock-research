@@ -1,0 +1,130 @@
+{
+  "dry_run": false,
+  "stored": {
+    "qwen": 17264,
+    "llama": 17641
+  },
+  "stored_total": 34905,
+  "embeddings_stored": 3653,
+  "written_plan_v2": 40800,
+  "chat_stats": {
+    "max_prompt_tokens": {
+      "behavioural": 405,
+      "reader": 1422,
+      "judge": 151
+    },
+    "truncated": {
+      "behavioural": 11,
+      "reader": 82,
+      "judge": 38
+    },
+    "overflow": {
+      "behavioural": 0,
+      "reader": 0,
+      "judge": 0
+    },
+    "live": {
+      "behavioural": 5588,
+      "reader": 8716,
+      "judge": 1212
+    }
+  },
+  "per_user_model_counted": {
+    "build": {
+      "writer": 69.7,
+      "agent": 4.9,
+      "coordinator": 16.1
+    },
+    "extraction": {
+      "extractor": 25.3
+    },
+    "before_probes": {
+      "reader": 26.9,
+      "behavioural": 23.3,
+      "judge": 7.1
+    },
+    "checks": {
+      "behavioural": 5.8
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 12.0,
+      "judge": 4.9
+    },
+    "cells": {
+      "probe_reader": 74.4,
+      "probe_behavioural": 56.8,
+      "probe_judge": 77.8,
+      "deletion_coordinator": 9.0,
+      "deletion_agent": 36.0,
+      "deletion_writer": 36.0
+    }
+  },
+  "phases": {
+    "phase1": {
+      "done": "2026-12-12 08:26",
+      "seconds": 495.9,
+      "info": {
+        "forget_sim": 0.475,
+        "qwen_build_for_tuning": {
+          "live": {}
+        },
+        "qwen_worlds": {
+          "live": {
+            "behavioural": 2820
+          },
+          "pending": {
+            "reader": 8100,
+            "judge": 326
+          },
+          "overflow": {}
+        }
+      }
+    },
+    "phase2": {
+      "done": "2026-12-12 08:39",
+      "seconds": 706.2,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "behavioural": 2768
+          },
+          "pending": {
+            "reader": 8100,
+            "judge": 616
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 3369,
+            "judge": 576
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    },
+    "phase3": {
+      "done": "2026-12-12 08:47",
+      "seconds": 495.4,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 3427,
+            "judge": 449
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "validation_states": 960
+      }
+    }
+  }
+}
