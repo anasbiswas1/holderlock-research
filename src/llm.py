@@ -322,13 +322,16 @@ class CallCache:
     def get(self, k: str):
         return self.mem.get(k)
 
-    def put(self, k: str, v: str) -> None:
+    def put(self, k: str, v: str) -> str:
+        """Stores v unless the key is already stored, and returns the stored value: when two threads ask the same
+        prompt at once, both continue with the first stored answer, so a later replay follows the same path."""
         with self.lock:
             if k in self.mem:
-                return
+                return self.mem[k]
             self.mem[k] = v
             if self.path is not None:
                 append_line(self.path, json.dumps({"k": k, "v": v}))
+            return v
 
     def __len__(self) -> int:
         return len(self.mem)
@@ -588,8 +591,7 @@ class LLMBackend(serving.Backend):
                     self.pending[role] += 1
                     return PENDING
                 raise CacheMiss(f"{role} on {tag} is not served and not in the cache")
-            text = chat.chat(messages, max_tokens, role)
-            self.caches[tag].put(k, text)
+            text = self.caches[tag].put(k, chat.chat(messages, max_tokens, role))
             self.live[role] += 1
         if text == OVERFLOW:
             self.overflow[role] += 1

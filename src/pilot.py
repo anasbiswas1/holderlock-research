@@ -67,7 +67,13 @@ def marker(name: str):
 
 
 def is_done(name: str) -> bool:
-    return marker(name).exists()
+    m = marker(name)
+    if not m.exists():
+        return False
+    try:
+        return json.loads(m.read_text()).get("fingerprint") == config.pilot_fingerprint()
+    except Exception:
+        return False
 
 
 def progress() -> dict:
@@ -184,6 +190,7 @@ def tune_forget_sim(worlds: dict) -> dict:
     best = max(ok, key=lambda k: (recall[k], grid[k])) if ok else len(grid) - 1
     return {"dry_run": config.DRY_RUN, "threshold": float(grid[best]), "recall": round(float(recall[best]), 4),
             "unrelated_loss": round(float(loss[best]), 4), "rule_met": bool(ok),
+            "at_grid_edge": bool(best in (0, len(grid) - 1)), "fingerprint": config.pilot_fingerprint(),
             "value_items": int(vn), "unrelated_items": int(un), "worlds": "qwen", "users": len(worlds),
             "embedder": config.EMBEDDER, "prompt_version": config.PROMPT_VERSION,
             "grid": [{"threshold": float(t), "recall": round(float(rc), 4), "unrelated_loss": round(float(ls), 4)}
@@ -565,11 +572,15 @@ def amendment_text(fs: dict, gates: dict, rules: dict, vsum: dict, chars: dict, 
         f"{config.SERVE['max_len']:,} tokens. Llama is the AWQ release because vLLM refuses the GPTQ release's "
         "desc_act ordering on Turing cards. The reader and the judge of a world are the other family.",
         f"**Forget threshold.** Tuned on the Qwen development worlds with embeddings only ({config.EMBEDDER}), the "
-        "request texts as queries: the threshold on the grid 0.50 to 0.90 with the highest recall of value-bearing "
+        f"request texts as queries: the threshold on the grid {config.FORGET_SIM_GRID[0]:.2f} to "
+        f"{config.FORGET_SIM_GRID[-1]:.2f} with the highest recall of value-bearing "
         f"items among those that remove at most {config.FORGET_COLLATERAL_MAX:.0%} of unrelated items. Result: "
         f"{fs['threshold']:.3f} (recall {fs['recall']}, unrelated loss {fs['unrelated_loss']}"
         + ("" if fs["rule_met"] else "; no threshold met the limit, so the highest was taken")
-        + "). It is used by the agents' forget tool and by B3 in both world families.",
+        + (" at the edge of the grid" if fs.get("at_grid_edge") else "")
+        + "). It is used by the agents' forget tool and by B3 in both world families. A first run on a grid starting "
+        "at 0.50 stopped at its lowest value with unrelated loss 0.016, below the limit, so the grid was widened "
+        "before any result was read.",
         f"**Reader chunk size.** Kept at {config.READER_CHARS:,} characters: the longest development state had "
         f"{chars['max_chars']:,} characters, {chars['chunked']} of {chars['states']} states read were read in parts, "
         + (f"the longest prompt was {chars['max_prompt_tokens']:,} tokens, " if isinstance(chars["max_prompt_tokens"], int)
@@ -668,7 +679,7 @@ def tuned_is_current() -> bool:
         return False
     d = json.loads(p.read_text())
     return (d.get("prompt_version") == config.PROMPT_VERSION and d.get("dry_run") == config.DRY_RUN
-            and d.get("embedder") == config.EMBEDDER)
+            and d.get("embedder") == config.EMBEDDER and d.get("fingerprint") == config.pilot_fingerprint())
 
 
 def phase1() -> dict:
@@ -799,6 +810,6 @@ def run_phase(name: str) -> dict:
     prog["phases"][name] = entry
     prog["dry_run"] = config.DRY_RUN
     save_progress(prog)
-    marker(name).write_text(json.dumps({"done": entry["done"]}))
+    marker(name).write_text(json.dumps({"done": entry["done"], "fingerprint": config.pilot_fingerprint()}))
     print(f"{name}: done in {entry['seconds']:.0f} s")
     return entry

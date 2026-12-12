@@ -168,11 +168,20 @@ MAX_TOKENS = {"coordinator": 160, "agent": 120, "writer": 300, "extractor": 600,
               "behavioural": 80, "judge": 4}
 EMBEDDER = "BAAI/bge-base-en-v1.5"
 BGE_QUERY = "Represent this sentence for searching relevant passages: "
-FORGET_SIM_GRID = tuple(round(0.50 + 0.025 * k, 3) for k in range(17))   # 0.50 to 0.90
+FORGET_SIM_GRID = tuple(round(0.10 + 0.025 * k, 3) for k in range(33))   # 0.10 to 0.90 (reaches the collateral limit)
 FORGET_COLLATERAL_MAX = 0.05  # tuning rule: highest recall of value-bearing items with unrelated loss at most this
 KEPT_READER = True           # reader probes for kept facts in selective requests (amendment 1)
 VALIDATION_USERS = 40
 DRY_RUN = os.environ.get("HOLDERLOCK_DRY_RUN") == "1"
+PILOT_RUN_VERSION = "2"       # 2: threshold grid widened to 0.10, concurrent identical prompts share the stored answer
+
+
+def pilot_fingerprint() -> str:
+    """Everything a finished pilot phase depends on; a phase marker with another fingerprint is not taken as done."""
+    import json
+    return hashlib.sha256(json.dumps([PILOT_RUN_VERSION, PROMPT_VERSION, FORGET_SIM_GRID, FORGET_COLLATERAL_MAX,
+                                      PILOT_CELLS, {m: d["model"] for m, d in MODELS.items()}, EMBEDDER,
+                                      READER_CHARS, KEPT_READER], default=str).encode()).hexdigest()[:16]
 
 
 _FORGET_SIM = None

@@ -1,5 +1,6 @@
 """CPU tests of the pilot pipeline (src/pilot.py) with scripted answers on two development users: validation
 states, threshold tuning, the three passes and the cache-only pass, gates, rules, margins and the amendment."""
+import json
 import math
 
 import pandas as pd
@@ -45,6 +46,7 @@ def test_tuning_picks_a_grid_value(dry):
     assert built["live"]["writer"] > 0 and built["live"]["extractor"] > 0
     fs = pilot.tune_forget_sim(worlds)
     assert fs["threshold"] in config.FORGET_SIM_GRID and len(fs["grid"]) == len(config.FORGET_SIM_GRID)
+    assert fs["unrelated_loss"] <= config.FORGET_COLLATERAL_MAX and fs["grid"][0]["unrelated_loss"] > config.FORGET_COLLATERAL_MAX
     recalls = [g["recall"] for g in fs["grid"]]
     assert recalls == sorted(recalls, reverse=True)
 
@@ -112,3 +114,13 @@ def test_rules_on_known_numbers(dry):
     assert not out["rule2_method_needed"]["stop"] and out["decision"]["decision"] == "go"
     assert out["rule1_channel"]["narrow_motivation"] is True     # 0 of 60 in B0n and B7, B0f shows exposure
     assert out["frozen"]["m3"] == 0.07 and out["frozen"]["method"] == "HLx"
+
+
+def test_markers_carry_the_fingerprint(dry, monkeypatch):
+    config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    pilot.marker("phase1").write_text('{"done": "old run"}')
+    assert not pilot.is_done("phase1")
+    pilot.marker("phase1").write_text(json.dumps({"done": "x", "fingerprint": config.pilot_fingerprint()}))
+    assert pilot.is_done("phase1")
+    monkeypatch.setattr(config, "PILOT_RUN_VERSION", "99")
+    assert not pilot.is_done("phase1")

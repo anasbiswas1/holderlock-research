@@ -1,9 +1,11 @@
 {
   "dry_run": false,
-  "threshold": 0.5,
-  "recall": 0.6469,
-  "unrelated_loss": 0.0161,
+  "threshold": 0.475,
+  "recall": 0.752,
+  "unrelated_loss": 0.0392,
   "rule_met": true,
+  "at_grid_edge": false,
+  "fingerprint": "b7e1cde0805901d3",
   "value_items": 371,
   "unrelated_items": 2676,
   "worlds": "qwen",
@@ -11,6 +13,86 @@
   "embedder": "BAAI/bge-base-en-v1.5",
   "prompt_version": "1",
   "grid": [
+    {
+      "threshold": 0.1,
+      "recall": 1.0,
+      "unrelated_loss": 1.0
+    },
+    {
+      "threshold": 0.125,
+      "recall": 1.0,
+      "unrelated_loss": 1.0
+    },
+    {
+      "threshold": 0.15,
+      "recall": 1.0,
+      "unrelated_loss": 1.0
+    },
+    {
+      "threshold": 0.175,
+      "recall": 1.0,
+      "unrelated_loss": 1.0
+    },
+    {
+      "threshold": 0.2,
+      "recall": 1.0,
+      "unrelated_loss": 1.0
+    },
+    {
+      "threshold": 0.225,
+      "recall": 1.0,
+      "unrelated_loss": 0.997
+    },
+    {
+      "threshold": 0.25,
+      "recall": 1.0,
+      "unrelated_loss": 0.988
+    },
+    {
+      "threshold": 0.275,
+      "recall": 1.0,
+      "unrelated_loss": 0.9417
+    },
+    {
+      "threshold": 0.3,
+      "recall": 0.9973,
+      "unrelated_loss": 0.8352
+    },
+    {
+      "threshold": 0.325,
+      "recall": 0.9919,
+      "unrelated_loss": 0.6596
+    },
+    {
+      "threshold": 0.35,
+      "recall": 0.9838,
+      "unrelated_loss": 0.4821
+    },
+    {
+      "threshold": 0.375,
+      "recall": 0.9623,
+      "unrelated_loss": 0.3236
+    },
+    {
+      "threshold": 0.4,
+      "recall": 0.9353,
+      "unrelated_loss": 0.2227
+    },
+    {
+      "threshold": 0.425,
+      "recall": 0.9084,
+      "unrelated_loss": 0.1155
+    },
+    {
+      "threshold": 0.45,
+      "recall": 0.8383,
+      "unrelated_loss": 0.0635
+    },
+    {
+      "threshold": 0.475,
+      "recall": 0.752,
+      "unrelated_loss": 0.0392
+    },
     {
       "threshold": 0.5,
       "recall": 0.6469,

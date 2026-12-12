@@ -2,29 +2,20 @@
   "dry_run": false,
   "phases": {
     "phase1": {
-      "done": "2026-12-11 23:44",
-      "seconds": 654.0,
+      "done": "2026-12-12 00:09",
+      "seconds": 359.4,
       "info": {
-        "forget_sim": 0.5,
+        "forget_sim": 0.475,
         "qwen_build_for_tuning": {
-          "live": {
-            "writer": 520,
-            "agent": 70,
-            "coordinator": 119,
-            "extractor": 624
-          }
+          "live": {}
         },
         "qwen_worlds": {
           "live": {
-            "behavioural": 1860,
-            "agent": 868,
-            "writer": 837,
-            "coordinator": 192,
-            "extractor": 1
+            "behavioural": 205
           },
           "pending": {
             "reader": 7116,
-            "judge": 120
+            "judge": 122
           },
           "overflow": {}
         }

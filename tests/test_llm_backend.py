@@ -2,6 +2,7 @@
 deferral and cache-only replay, overflow handling, descriptor mapping and the clean-task match."""
 import json
 import threading
+import time
 
 import numpy as np
 import pytest
@@ -153,3 +154,22 @@ def test_clean_task_match():
     assert run.names_value("Hotels close to the station.", "hotels near the station")
     assert not run.names_value("unknown", "haircut")
     assert run.names_value("Your car MOT is next week.", "car MOT")
+
+
+def test_concurrent_identical_prompts_share_the_stored_answer(dry):
+    import itertools
+    counter = itertools.count()
+
+    class Varying:                                  # a model whose answer differs from call to call
+        def chat(self, messages, max_tokens, role=""):
+            time.sleep(0.05)
+            return f"answer {next(counter)}"
+    caches = llm.make_caches()
+    b = [llm.LLMBackend("qwen", {"qwen": Varying()}, caches, llm.make_embedder(), set()) for _ in range(6)]
+    out = [None] * 6
+    ths = [threading.Thread(target=lambda i=i: out.__setitem__(i, b[i].coordinator_delegate("calendar", "same task")))
+           for i in range(6)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    assert len(set(out)) == 1
+    assert llm.LLMBackend("qwen", {}, llm.make_caches(), llm.make_embedder(), set()).coordinator_delegate(
+        "calendar", "same task") == out[0]
