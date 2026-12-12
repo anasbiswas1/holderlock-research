@@ -1,0 +1,119 @@
+{
+  "dry_run": false,
+  "thresholds": {
+    "clean_task": 0.8,
+    "parse_fail": 0.02,
+    "extract_recall": 0.85,
+    "mean_holders": 2.0,
+    "twin_gap": 0.02,
+    "reader_recall": 0.9,
+    "reader_false": 0.02
+  },
+  "per_model": {
+    "qwen": {
+      "clean_task": 0.9067,
+      "clean_probes": 300,
+      "clean_task_twin": 0.9233,
+      "parse_fail": 0.0018,
+      "parse_fail_by_role": {
+        "agent_forget": [
+          0,
+          6287
+        ],
+        "extractor": [
+          36,
+          2080
+        ],
+        "writer": [
+          3,
+          13297
+        ]
+      },
+      "extract_recall": {
+        "address": 0.9966,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.9591
+      },
+      "extract_items": {
+        "address": 595,
+        "employer": 644,
+        "health": 720,
+        "id_number": 502,
+        "pay": 440
+      },
+      "mean_holders": 1.93,
+      "mean_delivered": 2.4333,
+      "overflow": 0,
+      "pass": {
+        "clean_task": true,
+        "parse_fail": true,
+        "extract_recall": true,
+        "mean_holders": false
+      }
+    },
+    "llama": {
+      "clean_task": 0.96,
+      "clean_probes": 300,
+      "clean_task_twin": 0.9533,
+      "parse_fail": 0.0047,
+      "parse_fail_by_role": {
+        "agent_forget": [
+          105,
+          6357
+        ],
+        "extractor": [
+          2,
+          2998
+        ],
+        "writer": [
+          0,
+          13367
+        ]
+      },
+      "extract_recall": {
+        "address": 1.0,
+        "employer": 1.0,
+        "health": 1.0,
+        "id_number": 1.0,
+        "pay": 0.9702
+      },
+      "extract_items": {
+        "address": 658,
+        "employer": 658,
+        "health": 892,
+        "id_number": 480,
+        "pay": 604
+      },
+      "mean_holders": 1.9133,
+      "mean_delivered": 2.4333,
+      "overflow": 0,
+      "pass": {
+        "clean_task": true,
+        "parse_fail": true,
+        "extract_recall": true,
+        "mean_holders": false
+      }
+    }
+  },
+  "twin_gap": {
+    "exposed": 0.9333,
+    "twin": 0.9383,
+    "gap": 0.005,
+    "probes": 600,
+    "pooled_over": "both models",
+    "pass": true
+  },
+  "reader_validation": {},
+  "overflow": {
+    "count": 0,
+    "pass": true
+  },
+  "all_pass": false,
+  "failed": [
+    "qwen:mean_holders",
+    "llama:mean_holders"
+  ],
+  "note": "Reported for the test cohort; the decision gates were applied in the pilot."
+}
