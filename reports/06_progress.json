@@ -50,6 +50,15 @@
           "overflow": {}
         }
       }
+    },
+    "phase4": {
+      "done": "2026-12-13 04:33",
+      "seconds": 190.3,
+      "info": {
+        "rows": 4200,
+        "method_below_B2h_everywhere": false,
+        "method_new_exact_total": 0
+      }
     }
   }
 }
