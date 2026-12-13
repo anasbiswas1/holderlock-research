@@ -37,6 +37,19 @@
           "overflow": {}
         }
       }
+    },
+    "phase3": {
+      "done": "2026-12-13 04:30",
+      "seconds": 186.4,
+      "info": {
+        "llama_judged": {
+          "live": {
+            "judge": 294
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
