@@ -15,6 +15,28 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-13 04:27",
+      "seconds": 627.1,
+      "info": {
+        "llama": {
+          "live": {
+            "behavioural": 6362
+          },
+          "pending": {
+            "judge": 759
+          },
+          "overflow": {}
+        },
+        "qwen_judged": {
+          "live": {
+            "judge": 995
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
