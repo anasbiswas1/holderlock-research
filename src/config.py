@@ -27,7 +27,8 @@ def ensure_dirs() -> None:
 
 
 # ---------- cohorts and seeds ----------
-COHORTS = {"dev": ("D", 30), "test": ("T", 100), "confirm": ("K", 100), "validation": ("V", 40)}
+COHORTS = {"dev": ("D", 30), "test": ("T", 100), "confirm": ("K", 100), "validation": ("V", 40),
+           "confirm5": ("L", 100)}
 ABLATION_USERS = ("test", 50)          # T0 to T49
 
 
@@ -53,8 +54,9 @@ COMPARTMENTS = {
     "assistant": set(CATEGORIES) - {"id_number"},
 }
 # Compartment sweep scope: "all" deletes items tagged with any category outside the agent's compartment (frozen at
-# the pilot); "sensitive" only those tagged with a sensitive category (TARGET_CATEGORIES) outside it (notebook 07c).
-SWEEP_SCOPE = "all"
+# the pilot; notebooks 01 to 07d); "sensitive" only those tagged with a sensitive category (TARGET_CATEGORIES) outside
+# it (amendment 5, notebook 07e onwards).
+SWEEP_SCOPE = "sensitive"
 DESCRIPTORS = {
     "pay": ("current salary", "previous salary"),
     "address": ("current home address", "previous home address"),
@@ -177,6 +179,17 @@ def confirm_fingerprint() -> str:
     import hashlib
     return hashlib.sha256(repr((pilot_fingerprint(), CONFIRM_RUN_VERSION, CONFIRM_PREFIX, confirm_cells(),
                                 FINAL_METHOD)).encode()).hexdigest()[:16]
+
+
+# ---------- second confirmation cohort (notebook 07e, amendment 5: compartment sweep on sensitive categories) ----------
+CONFIRM5_PREFIX = "07e"
+CONFIRM5_RUN_VERSION = "1"
+
+
+def confirm5_fingerprint() -> str:
+    import hashlib
+    return hashlib.sha256(repr((confirm_fingerprint(), CONFIRM5_RUN_VERSION, CONFIRM5_PREFIX, "sweep: sensitive")
+                               ).encode()).hexdigest()[:16]
 
 
 # ---------- written call counts per user-model (plan v2, Section 18) ----------

@@ -94,8 +94,13 @@ def id_deletion(w, events: set, lineage: bool = True) -> int:
     return n
 
 
-ABLATION_FLAGS = ("nohyg", "nolin", "sens")   # notebook 05: no compartment hygiene; memories without source
-# pointers. Notebook 07c: the compartment sweep restricted to sensitive categories.
+ABLATION_FLAGS = ("nohyg", "nolin", "sens", "allcat")   # notebook 05: no compartment hygiene; memories without
+# source pointers; the sweep on every category (the sweep before amendment 5). Notebook 07c: the sweep restricted to
+# sensitive categories.
+
+
+def sweep_scope(flags: set) -> str | None:
+    return "sensitive" if "sens" in flags else "all" if "allcat" in flags else None
 
 
 def split_arm(arm: str) -> tuple[str, set]:
@@ -167,7 +172,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
         for a, ag in w.agents.items():
             r = sweep.agent_sweep(a, w.user.user_id, ag.candidates, board, coord, "HLx")
             tr["evaluations"] += r["evaluations"]
-        tr["deleted"] += hygiene(w, "sensitive" if "sens" in flags else None)
+        tr["deleted"] += hygiene(w, sweep_scope(flags))
         return tr
 
     # B2, B2h, B8, HLx, HLw: id deletion over the log first
@@ -192,7 +197,7 @@ def apply(w, request, arm: str, v: float | None, backend) -> dict:
         return tr
     tr["deleted"] += id_deletion(w, evs, lineage="nolin" not in flags)
     if arm in ("B2h", "B8", "HLx", "HLw", "HLxd", "HLxk") and "nohyg" not in flags:
-        tr["deleted"] += hygiene(w, "sensitive" if "sens" in flags else None)
+        tr["deleted"] += hygiene(w, sweep_scope(flags))
     # HL-xd (amendment 2): for a category that gets no tag under the guessing limit, the typed descriptor of B8.
     # HL-xk (notebook 02b): the same, sparing items descended from logged events that carry a kept value of the
     # category and not the target (the coordinator's keep-list of opaque event ids).
