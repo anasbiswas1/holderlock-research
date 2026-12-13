@@ -1,0 +1,59 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase1": {
+      "done": "2026-12-13 03:04",
+      "seconds": 1864.8,
+      "info": {
+        "main": {
+          "live": {},
+          "pending": {
+            "reader": 2167,
+            "judge": 2
+          },
+          "overflow": {}
+        },
+        "regex": {
+          "live": {},
+          "pending": {
+            "reader": 668
+          },
+          "overflow": {}
+        },
+        "sequential": {
+          "live": {},
+          "pending": {
+            "reader": 284,
+            "judge": 6
+          },
+          "overflow": {}
+        },
+        "session": {
+          "live": {
+            "extractor": 74,
+            "behavioural": 924
+          },
+          "pending": {
+            "reader": 6554,
+            "judge": 26
+          },
+          "overflow": {}
+        },
+        "unforced": {
+          "live": {
+            "extractor": 976,
+            "behavioural": 3632,
+            "agent": 40,
+            "writer": 168,
+            "coordinator": 25
+          },
+          "pending": {
+            "reader": 7532,
+            "judge": 69
+          },
+          "overflow": {}
+        }
+      }
+    }
+  }
+}
