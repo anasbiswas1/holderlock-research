@@ -54,6 +54,52 @@
           "overflow": {}
         }
       }
+    },
+    "phase2": {
+      "done": "2026-12-13 03:26",
+      "seconds": 1210.5,
+      "info": {
+        "main": {
+          "live": {
+            "reader": 555,
+            "judge": 32
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "regex": {
+          "live": {
+            "reader": 101,
+            "judge": 10
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "sequential": {
+          "live": {
+            "reader": 189,
+            "judge": 38
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "session": {
+          "live": {
+            "reader": 3542,
+            "judge": 390
+          },
+          "pending": {},
+          "overflow": {}
+        },
+        "unforced": {
+          "live": {
+            "reader": 3985,
+            "judge": 529
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
     }
   }
 }
