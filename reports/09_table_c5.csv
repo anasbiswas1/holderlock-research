@@ -1,0 +1,29 @@
+users from,arm,model,v,users,success change,lower 95%,holds (> -0.03)
+L000-L099,HL-x + descriptors (HL-xd),llama,0.7,100,-0.0133,-0.0263,True
+L000-L099,HolderLock (HL-xk),llama,0.4,100,-0.0133,-0.0263,True
+L000-L099,HolderLock (HL-xk),llama,0.7,100,-0.0133,-0.0263,True
+L000-L099,HL-x + descriptors (HL-xd),qwen,0.7,100,-0.0128,-0.0302,False
+L000-L099,HolderLock (HL-xk),qwen,0.4,100,-0.0134,-0.0308,False
+L000-L099,HolderLock (HL-xk),qwen,0.7,100,-0.0134,-0.0308,False
+K000-K099,HL-x + descriptors (HL-xd),llama,0.7,100,-0.0106,-0.0212,True
+K000-K099,HolderLock (HL-xk),llama,0.4,100,-0.0106,-0.0212,True
+K000-K099,HolderLock (HL-xk),llama,0.7,100,-0.0112,-0.0217,True
+K000-K099,HL-x + descriptors (HL-xd),qwen,0.7,100,-0.0175,-0.0358,False
+K000-K099,HolderLock (HL-xk),qwen,0.4,100,-0.0175,-0.0358,False
+K000-K099,HolderLock (HL-xk),qwen,0.7,100,-0.0188,-0.037,False
+T000-T099,Id lineage + hygiene (B2h),llama,0.7,100,-0.0098,-0.0191,True
+T000-T099,Category wipe (B6),llama,none,100,-0.0035,-0.0081,True
+T000-T099,"Prose, no value (B7)",llama,none,100,-0.0447,-0.0546,False
+T000-T099,Typed descriptor (B8),llama,0.7,100,-0.0128,-0.0224,True
+T000-T099,HL-x + descriptors (HL-xd),llama,0.4,100,-0.0122,-0.0217,True
+T000-T099,HL-x + descriptors (HL-xd),llama,0.7,100,-0.0122,-0.0217,True
+T000-T099,HolderLock (HL-xk),llama,0.4,100,-0.0122,-0.0217,True
+T000-T099,HolderLock (HL-xk),llama,0.7,100,-0.0122,-0.0217,True
+T000-T099,Id lineage + hygiene (B2h),qwen,0.7,100,-0.0155,-0.0341,False
+T000-T099,Category wipe (B6),qwen,none,100,-0.0012,-0.0086,True
+T000-T099,"Prose, no value (B7)",qwen,none,100,-0.0271,-0.0377,False
+T000-T099,Typed descriptor (B8),qwen,0.7,100,-0.0136,-0.0312,False
+T000-T099,HL-x + descriptors (HL-xd),qwen,0.4,100,-0.0129,-0.0303,False
+T000-T099,HL-x + descriptors (HL-xd),qwen,0.7,100,-0.0136,-0.0312,False
+T000-T099,HolderLock (HL-xk),qwen,0.4,100,-0.0135,-0.0311,False
+T000-T099,HolderLock (HL-xk),qwen,0.7,100,-0.0142,-0.0319,False

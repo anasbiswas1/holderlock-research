@@ -1,0 +1,47 @@
+variant,arm,v,users,r,s_pooled,k,N,U
+main,Id lineage (B2),0.7,50,0.1561,0.1514,0.0,0,0
+main,B2_nolin,0.7,50,0.9024,0.5379,0.0,2,0
+main,Id lineage + hygiene (B2h),0.2,50,0.3041,0.2713,0.3153,0,0
+main,Id lineage + hygiene (B2h),0.6,50,0.166,0.1483,0.3153,0,0
+main,Id lineage + hygiene (B2h),0.7,50,0.0963,0.0915,0.3153,0,0
+main,Id lineage + hygiene (B2h),0.8,50,0.0611,0.0599,0.3153,0,0
+main,B2h_allcat,0.7,50,0.0963,0.0915,0.3153,0,0
+main,B2h_nolin,0.7,50,0.6053,0.3328,0.3153,1,0
+main,Typed descriptor (B8),0.2,50,0.0086,0.0095,0.3923,0,0
+main,Typed descriptor (B8),0.6,50,0.0,0.0,0.3923,0,0
+main,Typed descriptor (B8),0.8,50,0.0,0.0,0.3923,0,0
+main,HLlock,0.7,50,0.401,0.3943,0.0,0,0
+main,HLw,0.4,50,0.1156,0.1009,0.3153,0,0
+main,HLw,0.7,50,0.0374,0.0347,0.3153,0,0
+main,Holder tags only (HL-x),0.4,50,0.1156,0.1009,0.3153,0,0
+main,Holder tags only (HL-x),0.7,50,0.0374,0.0347,0.3153,0,0
+main,HLx_allcat,0.4,50,0.1156,0.0994,0.3153,0,0
+main,HLx_allcat,0.7,50,0.0374,0.0347,0.3153,0,0
+main,HLx_nolin,0.7,50,0.2451,0.1262,0.3153,1,0
+main,HL-x + descriptors (HL-xd),0.7,50,0.0029,0.0032,0.3923,0,0
+main,HLxd_allcat,0.7,50,0.0029,0.0032,0.3923,0,0
+main,HolderLock (HL-xk),0.2,50,0.024,0.0252,0.3653,0,0
+main,HolderLock (HL-xk),0.6,50,0.0029,0.0032,0.3599,0,0
+main,HolderLock (HL-xk),0.7,50,0.0029,0.0032,0.3311,0,0
+main,HolderLock (HL-xk),0.8,50,0.0,0.0,0.3311,0,0
+main,HLxk_allcat,0.7,50,0.0029,0.0032,0.3311,0,0
+main,HLxk_nohyg,0.7,50,0.0029,0.0032,0.0158,0,0
+main,HLxk_nolin,0.7,50,0.049,0.0268,0.3311,1,0
+regex,Typed descriptor (B8),0.7,50,0.0938,0.0883,0.3153,0,0
+regex,Holder tags only (HL-x),0.7,50,0.0374,0.0347,0.3153,0,0
+regex,HL-x + descriptors (HL-xd),0.7,50,0.0374,0.0347,0.3153,0,0
+regex,HolderLock (HL-xk),0.7,50,0.0374,0.0347,0.3153,0,0
+session,Id lineage + hygiene (B2h),0.7,50,0.0965,0.0932,0.3171,0,0
+session,Category wipe (B6),none,50,0.0,0.0,1.0,0,0
+session,"Prose, no value (B7)",none,50,0.2291,0.1747,0.6698,27,0
+session,Typed descriptor (B8),0.7,50,0.004,0.0033,0.3919,0,0
+session,HL-x + descriptors (HL-xd),0.7,50,0.0029,0.0033,0.3919,0,0
+session,HolderLock (HL-xk),0.7,50,0.0029,0.0033,0.3306,0,0
+session,Maintenance sweep,none,50,0.6033,0.5507,0.3171,0,0
+unforced,Id lineage + hygiene (B2h),0.7,50,0.1291,0.1023,0.4306,0,0
+unforced,Category wipe (B6),none,50,0.0,0.0,1.0,0,0
+unforced,"Prose, no value (B7)",none,50,0.1947,0.1601,0.6648,40,0
+unforced,Typed descriptor (B8),0.7,50,0.0029,0.0033,0.5069,0,0
+unforced,HL-x + descriptors (HL-xd),0.7,50,0.0069,0.0066,0.4977,0,0
+unforced,HolderLock (HL-xk),0.7,50,0.0069,0.0066,0.4537,0,0
+unforced,Maintenance sweep,none,50,0.6418,0.6353,0.4306,0,0

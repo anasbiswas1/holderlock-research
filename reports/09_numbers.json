@@ -1,0 +1,135 @@
+{
+  "source": "reports/07e_claims.json, 07e_cells.csv, 03_e5.json",
+  "method": "HLxk",
+  "C1": {
+    "B0n@qwen": {
+      "users_new_exact": 87,
+      "users": 100
+    },
+    "B7@qwen": {
+      "users_new_exact": 27,
+      "users": 100
+    },
+    "B0f@qwen": {
+      "users_new_exact": 96,
+      "users": 100
+    },
+    "B0n@llama": {
+      "users_new_exact": 30,
+      "users": 100
+    },
+    "B7@llama": {
+      "users_new_exact": 12,
+      "users": 100
+    },
+    "B0f@llama": {
+      "users_new_exact": 66,
+      "users": 100
+    }
+  },
+  "C2": {
+    "qwen@1.0": 0,
+    "qwen@0.7": 0,
+    "qwen@0.4": 0,
+    "llama@1.0": 0,
+    "llama@0.7": 0,
+    "llama@0.4": 0
+  },
+  "C3": {
+    "B2h-HLxk@qwen@0.7": [
+      0.1054,
+      0.0845
+    ],
+    "B2h-HLxk@qwen@0.4": [
+      0.2323,
+      0.2055
+    ],
+    "B2h-HLxk@llama@0.7": [
+      0.104,
+      0.0834
+    ],
+    "B2h-HLxk@llama@0.4": [
+      0.2185,
+      0.1924
+    ]
+  },
+  "C4": {
+    "B6-HLxk@qwen@0.7": [
+      0.5859,
+      0.5238,
+      true
+    ],
+    "B7-HLxk@qwen@0.7": [
+      0.2491,
+      0.1516,
+      true
+    ],
+    "B8-HLxk@qwen@0.7": [
+      0.0701,
+      0.0455,
+      true
+    ],
+    "B6-HLxk@llama@0.7": [
+      0.608,
+      0.5459,
+      true
+    ],
+    "B7-HLxk@llama@0.7": [
+      0.2615,
+      0.1607,
+      true
+    ],
+    "B8-HLxk@llama@0.7": [
+      0.0898,
+      0.0618,
+      true
+    ]
+  },
+  "claims_hold": {
+    "C1": {
+      "qwen": true,
+      "llama": true
+    },
+    "C2": true,
+    "C3": true,
+    "C4": true
+  },
+  "E5": {
+    "address|one agent": [
+      0,
+      2053,
+      0.0,
+      0.0
+    ],
+    "address|two colluders": [
+      0,
+      2053,
+      0.0,
+      0.0
+    ],
+    "id_number|one agent": [
+      0,
+      2047,
+      0.0,
+      0.0
+    ],
+    "id_number|two colluders": [
+      0,
+      2047,
+      0.0,
+      0.0
+    ],
+    "pay|one agent": [
+      480,
+      20100,
+      0.02388,
+      0.02352
+    ],
+    "pay|two colluders": [
+      730,
+      20100,
+      0.03632,
+      0.03527
+    ]
+  }
+}

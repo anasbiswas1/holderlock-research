@@ -1,0 +1,13 @@
+arm,kind,coordinator sends,each agent
+"Prose, neutral (B0n)",Prose,"An LLM writes the request to every agent, from the user's words",Reads it; may store it
+"Prose, no value (B7)",Prose,"As B0n, told not to repeat the value",Reads it; may store it
+"Prose, with value (B0f)",Prose,"As B0n, with the value written in",Reads it; may store it
+Prose to logged holders (B1n),Prose,"As B0n, sent only to agents the log names as holders",Reads it; may store it
+Id lineage (B2),Code,Opaque ids of logged events with the value,Deletes those events
+Id lineage + hygiene (B2h),Code,"As B2, plus a compartment sweep",Deletes those events and out-of-compartment items
+Semantic forget (B3),Code,The value as text to a semantic forget routine,Deletes items above a similarity threshold
+Category wipe (B6),Code,The category,Deletes every item of the category
+Typed descriptor (B8),Code,Category and a typed descriptor,Deletes items matching the descriptor
+HL-x + descriptors (HL-xd),Code,"Holder tags (pay, address, identity number); descriptors (employer, health)",Matches tags by metered checks; deletes hits and lineage
+HolderLock (HL-xk),Code,"As HL-xd, plus the opaque ids of logged events with a kept value","As HL-xd, sparing kept events"
+Maintenance sweep,Control,No request; the compartment sweep alone,Deletes out-of-compartment items

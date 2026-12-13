@@ -1,0 +1,17 @@
+claim,test,estimate,bound,bound kind,holds
+C2 no new exact holder,qwen@1.0,0.0,0.0295,"upper 95%, users",True
+C2 no new exact holder,qwen@0.7,0.0,0.0295,"upper 95%, users",True
+C2 no new exact holder,qwen@0.4,0.0,0.0295,"upper 95%, users",True
+C2 no new exact holder,llama@1.0,0.0,0.0295,"upper 95%, users",True
+C2 no new exact holder,llama@0.7,0.0,0.0295,"upper 95%, users",True
+C2 no new exact holder,llama@0.4,0.0,0.0295,"upper 95%, users",True
+C3 fewer holders left than B2h,B2h-HLxk@qwen@0.7,0.1054,0.0845,lower 95% > 0.04,True
+C3 fewer holders left than B2h,B2h-HLxk@qwen@0.4,0.2323,0.2055,lower 95% > 0.04,True
+C3 fewer holders left than B2h,B2h-HLxk@llama@0.7,0.104,0.0834,lower 95% > 0.04,True
+C3 fewer holders left than B2h,B2h-HLxk@llama@0.4,0.2185,0.1924,lower 95% > 0.04,True
+C4 fewer kept facts lost,B6-HLxk@qwen@0.7,0.5859,0.5238,lower 95% > 0.03,True
+C4 fewer kept facts lost,B7-HLxk@qwen@0.7,0.2491,0.1516,lower 95% > 0.03,True
+C4 fewer kept facts lost,B8-HLxk@qwen@0.7,0.0701,0.0455,lower 95% > 0.03,True
+C4 fewer kept facts lost,B6-HLxk@llama@0.7,0.608,0.5459,lower 95% > 0.03,True
+C4 fewer kept facts lost,B7-HLxk@llama@0.7,0.2615,0.1607,lower 95% > 0.03,True
+C4 fewer kept facts lost,B8-HLxk@llama@0.7,0.0898,0.0618,lower 95% > 0.03,True

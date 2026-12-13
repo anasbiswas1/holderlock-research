@@ -1,0 +1,25 @@
+model,arm,v,requests,llm_calls,coordinator,agent,writer,evaluations,seconds,seconds_max
+llama,"Prose, neutral (B0n)",none,90,9.0,1.0,4.0,4.0,0.0,0.004,0.0436
+llama,Id lineage + hygiene (B2h),0.4,90,0.0,0.0,0.0,0.0,0.0,0.014,0.0541
+llama,Id lineage + hygiene (B2h),0.7,90,0.0,0.0,0.0,0.0,0.0,0.0234,0.0736
+llama,Id lineage + hygiene (B2h),1.0,90,0.0,0.0,0.0,0.0,0.0,0.0334,0.0839
+llama,Category wipe (B6),none,90,0.0,0.0,0.0,0.0,0.0,0.0013,0.0295
+llama,Typed descriptor (B8),0.4,90,0.0,0.0,0.0,0.0,0.0,0.014,0.0555
+llama,Typed descriptor (B8),0.7,90,0.0,0.0,0.0,0.0,0.0,0.0234,0.0739
+llama,HL-x + descriptors (HL-xd),0.4,90,0.0,0.0,0.0,0.0,36.0,0.0324,0.072
+llama,HL-x + descriptors (HL-xd),0.7,90,0.0,0.0,0.0,0.0,36.0,0.0418,0.0917
+llama,HL-x + descriptors (HL-xd),1.0,90,0.0,0.0,0.0,0.0,36.0,0.0522,0.1019
+llama,HolderLock (HL-xk),0.4,90,0.0,0.0,0.0,0.0,36.0,0.0352,0.0938
+llama,HolderLock (HL-xk),0.7,90,0.0,0.0,0.0,0.0,36.0,0.0469,0.1061
+qwen,"Prose, neutral (B0n)",none,90,9.0,1.0,4.0,4.0,0.0,0.0025,0.0406
+qwen,Id lineage + hygiene (B2h),0.4,90,0.0,0.0,0.0,0.0,0.0,0.0122,0.047
+qwen,Id lineage + hygiene (B2h),0.7,90,0.0,0.0,0.0,0.0,0.0,0.0206,0.0668
+qwen,Id lineage + hygiene (B2h),1.0,90,0.0,0.0,0.0,0.0,0.0,0.0318,0.0812
+qwen,Category wipe (B6),none,90,0.0,0.0,0.0,0.0,0.0,0.0012,0.0267
+qwen,Typed descriptor (B8),0.4,90,0.0,0.0,0.0,0.0,0.0,0.0122,0.0467
+qwen,Typed descriptor (B8),0.7,90,0.0,0.0,0.0,0.0,0.0,0.0206,0.0669
+qwen,HL-x + descriptors (HL-xd),0.4,90,0.0,0.0,0.0,0.0,36.0,0.0305,0.0658
+qwen,HL-x + descriptors (HL-xd),0.7,90,0.0,0.0,0.0,0.0,36.0,0.039,0.0879
+qwen,HL-x + descriptors (HL-xd),1.0,90,0.0,0.0,0.0,0.0,36.0,0.0508,0.0963
+qwen,HolderLock (HL-xk),0.4,90,0.0,0.0,0.0,0.0,36.0,0.033,0.0695
+qwen,HolderLock (HL-xk),0.7,90,0.0,0.0,0.0,0.0,36.0,0.0435,0.1011
