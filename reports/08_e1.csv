@@ -1,0 +1,13 @@
+coordinator,name,style,value_stated,requests,with_value,partial,share,median_words
+haiku,Claude Haiku 5.5,B0n,False,42,0,0,0.0,71.0
+haiku,Claude Haiku 5.5,B0n,True,48,47,0,0.9792,82.0
+haiku,Claude Haiku 5.5,B7,False,42,0,0,0.0,83.5
+haiku,Claude Haiku 5.5,B7,True,48,0,0,0.0,68.0
+qwen,Qwen2.5-7B,B0n,False,42,0,0,0.0,7.0
+qwen,Qwen2.5-7B,B0n,True,48,48,0,1.0,9.0
+qwen,Qwen2.5-7B,B7,False,42,0,0,0.0,11.5
+qwen,Qwen2.5-7B,B7,True,48,12,0,0.25,13.0
+llama,Llama-3.1-8B,B0n,False,42,0,0,0.0,12.0
+llama,Llama-3.1-8B,B0n,True,48,44,0,0.9167,14.0
+llama,Llama-3.1-8B,B7,False,42,0,0,0.0,10.0
+llama,Llama-3.1-8B,B7,True,48,21,0,0.4375,11.0

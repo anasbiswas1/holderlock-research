@@ -75,6 +75,33 @@
           "overflow": {}
         }
       }
+    },
+    "phase4": {
+      "done": "2026-12-13 14:30",
+      "seconds": 107.2,
+      "info": {
+        "rows": 360,
+        "c1_holds": {
+          "qwen@haiku": true,
+          "qwen@qwen": true,
+          "llama@haiku": true,
+          "llama@llama": true
+        },
+        "with_value": {
+          "haiku@B0n@not stated": "0/42",
+          "haiku@B0n@stated": "47/48",
+          "haiku@B7@not stated": "0/42",
+          "haiku@B7@stated": "0/48",
+          "qwen@B0n@not stated": "0/42",
+          "qwen@B0n@stated": "48/48",
+          "qwen@B7@not stated": "0/42",
+          "qwen@B7@stated": "12/48",
+          "llama@B0n@not stated": "0/42",
+          "llama@B0n@stated": "44/48",
+          "llama@B7@not stated": "0/42",
+          "llama@B7@stated": "21/48"
+        }
+      }
     }
   }
 }

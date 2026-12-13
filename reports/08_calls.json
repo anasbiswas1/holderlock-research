@@ -1,0 +1,142 @@
+{
+  "dry_run": false,
+  "api": {
+    "dry_run": false,
+    "model": "claude-haiku-5-5",
+    "price_per_mtok_usd": [
+      0.1,
+      0.5
+    ],
+    "cap_usd": 1.0,
+    "sessions": 1,
+    "calls": 108,
+    "input_tokens": 16142,
+    "output_tokens": 14918,
+    "thinking_tokens": 0,
+    "usd": 0.009073,
+    "stop_reasons": {
+      "end_turn": 108
+    },
+    "thinking_refused": null
+  },
+  "api_messages_used": {
+    "qwen": 180,
+    "llama": 180
+  },
+  "rows": 360,
+  "stored": {
+    "qwen": 165713,
+    "llama": 166964
+  },
+  "api_stored": 108,
+  "per_user_model_counted": {
+    "build": {
+      "writer": 69.4,
+      "agent": 4.8,
+      "coordinator": 16.3
+    },
+    "extraction": {
+      "extractor": 25.0
+    },
+    "before_probes": {
+      "reader": 25.2,
+      "behavioural": 23.3,
+      "judge": 9.4
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 12.0,
+      "judge": 6.8
+    },
+    "cells": {
+      "deletion_coordinator": 6.0,
+      "deletion_agent": 24.0,
+      "deletion_writer": 24.0,
+      "probe_reader": 27.7,
+      "probe_behavioural": 24.0,
+      "probe_judge": 12.9
+    }
+  },
+  "phases": {
+    "phase0": {
+      "done": "2026-12-13 14:05",
+      "seconds": 22.0,
+      "info": {
+        "users": 30,
+        "prompts": 180,
+        "distinct_prompts": 108,
+        "asked_this_session": 108,
+        "spend_usd": 0.009073,
+        "api_calls": 108,
+        "stop_reasons": {
+          "end_turn": 108
+        },
+        "thinking_tokens": 0,
+        "thinking_refused": null
+      }
+    },
+    "phase1": {
+      "done": "2026-12-13 14:15",
+      "seconds": 445.4,
+      "info": {
+        "qwen_worlds": {
+          "live": {
+            "agent": 568,
+            "writer": 529,
+            "behavioural": 719
+          },
+          "pending": {
+            "reader": 896,
+            "judge": 9
+          },
+          "overflow": {}
+        }
+      }
+    },
+    "phase2": {
+      "done": "2026-12-13 14:24",
+      "seconds": 504.4,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "agent": 520,
+            "writer": 515,
+            "behavioural": 717
+          },
+          "pending": {
+            "reader": 896,
+            "judge": 144
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 830,
+            "judge": 189
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    },
+    "phase3": {
+      "done": "2026-12-13 14:28",
+      "seconds": 265.5,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 831,
+            "judge": 252
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    }
+  }
+}

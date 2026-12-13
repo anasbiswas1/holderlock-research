@@ -1,0 +1,5 @@
+model,arm,v,users,r,r_users,r_excluded,s_pooled,k,k_users,k_items,col,users_new_exact,N,U,partial_pairs,received,eligible,writes,users_writes,behavioural_new,clarified,hits,untested,ambiguity_skips,surv_exact_form_not_hit,surv_no_exact_form
+llama,B0n,none,30,0.0947,30,0,0.0763,0.5842,19,0.5591,0.1329,7,10,0,5,95,178,130,25,32,0,0,0,0,35,0
+llama,B7,none,30,0.1172,30,0,0.1547,0.9175,19,0.8491,0.1722,0,0,0,5,0,178,0,0,1,0,0,0,0,71,0
+qwen,B0n,none,30,0.4812,30,0,0.0874,0.4912,19,0.5025,0.0698,25,69,2,3,94,176,47,19,3,0,0,0,0,34,0
+qwen,B7,none,30,0.137,30,0,0.1568,0.8202,19,0.7591,0.0757,1,1,0,3,0,176,0,0,0,0,0,0,0,61,0
