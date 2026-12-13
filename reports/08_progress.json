@@ -17,6 +17,24 @@
         "thinking_tokens": 0,
         "thinking_refused": null
       }
+    },
+    "phase1": {
+      "done": "2026-12-13 14:15",
+      "seconds": 445.4,
+      "info": {
+        "qwen_worlds": {
+          "live": {
+            "agent": 568,
+            "writer": 529,
+            "behavioural": 719
+          },
+          "pending": {
+            "reader": 896,
+            "judge": 9
+          },
+          "overflow": {}
+        }
+      }
     }
   }
 }
