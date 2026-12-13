@@ -41,7 +41,7 @@ def reports(tmp_path, monkeypatch):
 def test_build_all(reports):
     rep, fig = reports
     out = figures.build_all("07e")
-    for name in ("fig1_framework", "fig2_tag", "fig3_channel", "fig4_main", "fig5_copies", "fig6_kept", "fig7_guessing"):
+    for name in ("fig1_framework", "fig2_tag", "fig4_channel", "fig5_guessing", "fig6_main", "fig7_copies", "fig8_kept"):
         png, pdf = fig / f"{name}.png", fig / f"{name}.pdf"
         assert png.exists() and pdf.exists() and name in out
         dpi = Image.open(png).info.get("dpi", (0, 0))
@@ -56,6 +56,20 @@ def test_build_all(reports):
     assert nums["claims_hold"]["C2"] == cl["C2"]["holds"]
     cells = pd.read_csv(rep / "09_table_cells.csv")
     assert "HolderLock (HL-xk)" in set(cells.arm)
+    assert "fig3_request" not in out          # no recorded messages in the copied reports: the figure is skipped, not faked
+
+
+def test_fig3_request_from_the_committed_record(reports, monkeypatch):
+    """Figure 3 reads one recorded request: the row record of notebook 07e and the message table of notebook 08."""
+    rep, fig = reports
+    if not all((SOURCE / n).exists() for n in ("07e_rows.csv", "08_messages.csv")):
+        pytest.skip("notebooks 07e and 08 are not in this checkout")
+    for n in ("07e_rows.csv", "08_messages.csv"):
+        shutil.copy(SOURCE / n, rep / n)
+    monkeypatch.setattr(config, "SUITE_DIR", Path(__file__).resolve().parents[1] / "suite_data")
+    out = figures.fig3_request("07e")
+    assert all(Path(p).exists() for p in out)
+    assert round(Image.open(out[0]).info.get("dpi", (0, 0))[0]) >= 600
 
 
 def test_no_pink_in_palette():
