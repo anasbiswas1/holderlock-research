@@ -192,6 +192,31 @@ def confirm5_fingerprint() -> str:
                                ).encode()).hexdigest()[:16]
 
 
+# ---------- notebook 08: a commercial model as the coordinator (plan v2, Section 18; E1 robustness) ----------
+API_PREFIX = "08"
+API_RUN_VERSION = "1"
+API_MODEL = "claude-haiku-5-5"            # the coordinator of notebook 08, reached through the Messages API
+API_TAG = "haiku"
+API_PRICE_PER_MTOK = (0.10, 0.50)         # USD per million input and output tokens, prompts under 100K tokens
+API_THINKING = {"type": "disabled"}       # thinking tokens are billed as output and count toward max_tokens
+API_MAX_TOKENS = 400                      # the open coordinators never reached their 160 (notebook 02: 0 cut); the API
+                                          # model writes in a denser tokenizer, so its limit is set where it does not bind
+API_SPEND_CAP_USD = 1.0                   # the run stops before a request once the recorded spend passes this
+API_WORKERS = 8
+API_USERS = 30                            # L000 to L029, whose worlds notebook 07e built and probed
+API_STYLES = ("B0n", "B7")                # neutral and private wording; the agents and probes stay the open models
+
+
+def api_cells() -> list[tuple[str, float | None]]:
+    return [(s, None) for s in API_STYLES]
+
+
+def api_fingerprint() -> str:
+    import hashlib
+    return hashlib.sha256(repr((confirm5_fingerprint(), API_RUN_VERSION, API_PREFIX, API_MODEL, API_MAX_TOKENS,
+                                API_THINKING, API_USERS, api_cells())).encode()).hexdigest()[:16]
+
+
 # ---------- written call counts per user-model (plan v2, Section 18) ----------
 UNIT = {"build": 120, "extraction": 43, "before_probes": 48, "twin_after_probes": 24, "probes_per_cell": 24,
         "prose_broadcast": 27, "b1n": 15, "judge_frac": 0.2}

@@ -1,0 +1,22 @@
+{
+  "dry_run": false,
+  "phases": {
+    "phase0": {
+      "done": "2026-12-13 14:05",
+      "seconds": 22.0,
+      "info": {
+        "users": 30,
+        "prompts": 180,
+        "distinct_prompts": 108,
+        "asked_this_session": 108,
+        "spend_usd": 0.009073,
+        "api_calls": 108,
+        "stop_reasons": {
+          "end_turn": 108
+        },
+        "thinking_tokens": 0,
+        "thinking_refused": null
+      }
+    }
+  }
+}

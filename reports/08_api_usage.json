@@ -1,0 +1,19 @@
+{
+  "dry_run": false,
+  "model": "claude-haiku-5-5",
+  "price_per_mtok_usd": [
+    0.1,
+    0.5
+  ],
+  "cap_usd": 1.0,
+  "sessions": 1,
+  "calls": 108,
+  "input_tokens": 16142,
+  "output_tokens": 14918,
+  "thinking_tokens": 0,
+  "usd": 0.009073,
+  "stop_reasons": {
+    "end_turn": 108
+  },
+  "thinking_refused": null
+}
