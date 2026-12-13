@@ -63,6 +63,26 @@
           "overflow": {}
         }
       }
+    },
+    "phase4": {
+      "done": "2026-12-13 02:04",
+      "seconds": 1512.6,
+      "info": {
+        "rows": 15600,
+        "claims": {
+          "C1": {
+            "qwen": true,
+            "llama": true
+          },
+          "C2": true,
+          "C3": true,
+          "C4": true
+        },
+        "C5": {
+          "qwen": false,
+          "llama": true
+        }
+      }
     }
   }
 }

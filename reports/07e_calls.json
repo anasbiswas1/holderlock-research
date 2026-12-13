@@ -1,0 +1,109 @@
+{
+  "dry_run": false,
+  "stored": {
+    "qwen": 145984,
+    "llama": 147643
+  },
+  "stored_total": 293627,
+  "per_user_model_counted": {
+    "build": {
+      "writer": 71.5,
+      "agent": 4.8,
+      "coordinator": 16.6
+    },
+    "extraction": {
+      "extractor": 25.9
+    },
+    "before_probes": {
+      "reader": 26.4,
+      "behavioural": 23.4,
+      "judge": 8.7
+    },
+    "checks": {
+      "behavioural": 11.6
+    },
+    "twin_maintenance": {
+      "coordinator": 1.0,
+      "agent": 4.0,
+      "writer": 4.0
+    },
+    "twin_after_probes": {
+      "reader": 12.0,
+      "behavioural": 12.0,
+      "judge": 6.1
+    },
+    "cells": {
+      "deletion_coordinator": 18.0,
+      "deletion_agent": 58.9,
+      "deletion_writer": 58.9,
+      "probe_reader": 119.7,
+      "probe_behavioural": 94.6,
+      "probe_judge": 158.9
+    }
+  },
+  "phases": {
+    "phase1": {
+      "done": "2026-12-13 00:13",
+      "seconds": 1708.8,
+      "info": {
+        "amendment5_written": true,
+        "qwen_worlds": {
+          "live": {
+            "writer": 2297,
+            "agent": 1547,
+            "coordinator": 605,
+            "extractor": 2061,
+            "behavioural": 15673
+          },
+          "pending": {
+            "reader": 45962,
+            "judge": 1115
+          },
+          "overflow": {}
+        }
+      }
+    },
+    "phase2": {
+      "done": "2026-12-13 01:08",
+      "seconds": 3223.2,
+      "info": {
+        "llama_worlds": {
+          "live": {
+            "writer": 2417,
+            "extractor": 2504,
+            "behavioural": 16113,
+            "coordinator": 606,
+            "agent": 1650
+          },
+          "pending": {
+            "reader": 46074,
+            "judge": 3066
+          },
+          "overflow": {}
+        },
+        "qwen_worlds_read": {
+          "live": {
+            "reader": 15190,
+            "judge": 2253
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    },
+    "phase3": {
+      "done": "2026-12-13 01:39",
+      "seconds": 1841.4,
+      "info": {
+        "llama_worlds_read": {
+          "live": {
+            "reader": 16308,
+            "judge": 2191
+          },
+          "pending": {},
+          "overflow": {}
+        }
+      }
+    }
+  }
+}
